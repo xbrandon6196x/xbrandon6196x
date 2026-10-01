@@ -11,6 +11,12 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 | 004 | Más proyectos/secciones | Nuevos proyectos en la galería (usar `/nuevo-proyecto`) y/o sección de experiencia laboral. Contenido lo aporta Brandon. | Medio | Pendiente |
 | 005 | Formulario de contacto | Formulario funcional con servicio externo compatible con sitio estático (p. ej. Formspree). Riesgo: dependencia externa, spam, exposición del endpoint en repo público. | Alto | Pendiente |
 
+## Mejora priorizada por Brandon
+
+| # | Feature | Descripción | Riesgo | Estado |
+|---|---------|-------------|--------|--------|
+| 006 | Lectura simplificada | Reducir repeticiones y texto inicial; reunir formación y mostrar detalles bajo demanda. Ver spec/features/006-lectura-simplificada. Implementada y verificada localmente; pendiente revisión visual de Brandon/publicación. | Medio | Hecha |
+
 ## Estados
 
 `Pendiente` → `En spec` → `En implementación` → `En verificación` → `Hecha`

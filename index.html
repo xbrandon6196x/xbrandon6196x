@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260711-features-001-002">
+  <link rel="stylesheet" href="styles.css?v=20260917-lectura-simple">
 </head>
 <body>
 <canvas class="ambient-snake" id="ambientSnake" aria-hidden="true"></canvas>
@@ -97,79 +97,14 @@
 </button>
 
 <!-- Sidebar -->
-<nav class="sidebar" id="sidebar" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
-  <ul>
-    <li>
-      <a href="#hero" class="bk-icon">
-        <img src="bk_icon.png" alt="BK Logo">
-      </a>
-    </li>
-    <li>
-      <a href="#about" class="sidebar-logos">
-        <img src="contacto_icon.png" alt="">
-        <span class="i18n" data-es="Perfil" data-en="Profile">Perfil</span>
-      </a>
-    </li>
-    <li>
-      <a href="#achievements" class="sidebar-logos">
-        <span class="sidebar-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"></path>
-            <path d="M8 6H5a3 3 0 0 0 3 3"></path>
-            <path d="M16 6h3a3 3 0 0 1-3 3"></path>
-            <path d="M12 12v5"></path>
-            <path d="M9 21h6"></path>
-            <path d="M10 17h4"></path>
-          </svg>
-        </span>
-        <span class="i18n" data-es="Logros" data-en="Achievements">Logros</span>
-      </a>
-    </li>
-    <li>
-      <!-- NUEVO: acceso directo a la línea de tiempo de crecimiento -->
-      <a href="#experience" class="sidebar-logos">
-        <span class="sidebar-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M4 19h16"></path>
-            <path d="M6 16l4-5 4 3 5-8"></path>
-            <path d="M15 6h4v4"></path>
-          </svg>
-        </span>
-        <span class="i18n" data-es="Trayectoria" data-en="Career">Trayectoria</span>
-      </a>
-    </li>
-    <li>
-      <a href="#projects" class="sidebar-logos">
-        <img src="proyects_icon.png" alt="">
-        <span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span>
-      </a>
-    </li>
-    <li>
-      <a href="#skills" class="sidebar-logos">
-        <img src="work_icon.png" alt="">
-        <span class="i18n" data-es="Habilidades" data-en="Skills">Habilidades</span>
-      </a>
-    </li>
-    <li>
-      <a href="#certifications" class="sidebar-logos">
-        <span class="sidebar-symbol" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M4 10l8-4 8 4-8 4-8-4Z"></path>
-            <path d="M7 12v4c2 2 8 2 10 0v-4"></path>
-            <path d="M20 10v5"></path>
-          </svg>
-        </span>
-        <span class="i18n" data-es="Certificaciones" data-en="Certifications">Certificaciones</span>
-      </a>
-    </li>
-    <li>
-      <a href="#contact" class="sidebar-logos">
-        <img src="contact_icon.png" alt="">
-        <span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span>
-      </a>
-    </li>
-  </ul>
-</nav>
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation"><ul>
+<li><a href="#hero" class="bk-icon" aria-label="Inicio" data-aria-es="Inicio" data-aria-en="Home"><img src="bk_icon.png" alt="BK"></a></li>
+<li><a href="#projects" class="sidebar-logos"><img src="proyects_icon.png" alt=""><span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></a></li>
+<li><a href="#experience" class="sidebar-logos"><img src="contacto_icon.png" alt=""><span class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</span></a></li>
+<li><a href="#skills" class="sidebar-logos"><img src="work_icon.png" alt=""><span class="i18n" data-es="Habilidades" data-en="Skills">Habilidades</span></a></li>
+<li><a href="#certifications" class="sidebar-logos"><img src="platzi_logo_icon.png" alt=""><span class="i18n" data-es="Formación" data-en="Education">Formación</span></a></li>
+<li><a href="#contact" class="sidebar-logos"><img src="contact_icon.png" alt=""><span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span></a></li>
+</ul></nav>
 
 <div class="quick-actions" role="group" aria-label="Preferencias" data-aria-es="Preferencias" data-aria-en="Preferences">
   <button type="button" class="quick-action" id="langToggle" aria-label="Cambiar idioma a inglés">
@@ -184,194 +119,66 @@
 
 <!-- ── PAGE ── -->
 <div class="page-content">
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
+  <!-- Presentación: una idea, dos acciones. -->
+  <section class="hero compact-hero" id="hero">
     <div class="hero-text">
-      <!-- SECCIÓN: hero reposicionado a "Transformación Digital y Operaciones" -->
-      <div class="hero-tag i18n" data-es="Transformación Digital · Operaciones Telecom · Liderazgo" data-en="Digital Transformation · Telecom Operations · Leadership">Transformación Digital · Operaciones Telecom · Liderazgo</div>
-      <h1><span class="headline-name i18n" data-es="Brandon Keymolent" data-en="Brandon Keymolent">Brandon Keymolent</span><br><span class="green i18n" data-es="Transformación Digital y Operaciones" data-en="Digital Transformation & Operations">Transformación Digital y Operaciones</span></h1>
-      <p class="hero-lead i18n" data-es="7+ años en operaciones de cliente y telecom. Hoy dirijo operaciones y transformación digital en Figou Telecom: equipo híbrido de 10 personas + agentes de IA, +10,000 líneas activas, 97% de resolución de casos y 40% de mejora en velocidad de respuesta. Llevé de cero a producción la nueva app (iOS y Android) y plataforma web de la compañía." data-en="7+ years in customer and telecom operations. Today I lead operations and digital transformation at Figou Telecom: a hybrid team of 10 people + AI agents, +10,000 active lines, 97% case resolution and a 40% improvement in response speed. I took the company's new app (iOS and Android) and web platform from zero to production.">7+ años en operaciones de cliente y telecom. Hoy dirijo operaciones y transformación digital en Figou Telecom: equipo híbrido de 10 personas + agentes de IA, +10,000 líneas activas, 97% de resolución de casos y 40% de mejora en velocidad de respuesta. Llevé de cero a producción la nueva app (iOS y Android) y plataforma web de la compañía.</p>
-      <p class="hero-metric"><strong>+10,000</strong> <span class="i18n" data-es="líneas activas" data-en="active lines">líneas activas</span> · <strong>97%</strong> <span class="i18n" data-es="resolución de casos" data-en="case resolution">resolución de casos</span> · <strong>+40%</strong> <span class="i18n" data-es="velocidad de respuesta" data-en="response speed">velocidad de respuesta</span></p>
-      <a href="#achievements" class="hero-achievement">
-        <span aria-hidden="true">🏆</span>
-        <span class="i18n" data-es="Top Student México 2026 · Platzi · Top 100 a nivel nacional" data-en="Top Student Mexico 2026 · Platzi · National Top 100">Top Student México 2026 · Platzi · Top 100 a nivel nacional</span>
-      </a>
-      <div class="hero-skill-tags" role="group" aria-label="Enfoques profesionales" data-aria-es="Enfoques profesionales" data-aria-en="Professional focus areas">
-        <span>Digital Transformation</span>
-        <span>Tech Operations</span>
-        <span>Telecom</span>
-        <span>AI Automation</span>
-        <span>Digital Product</span>
-        <span>Customer Experience</span>
-        <span>Process Improvement</span>
-        <span>Leadership</span>
-      </div>
+      <div class="hero-tag i18n" data-es="Ingeniero de Software y Redes" data-en="Software &amp; Networks Engineer">Ingeniero de Software y Redes</div>
+      <h1>Brandon<br>Keymolent</h1>
+      <p class="hero-role i18n" data-es="Operaciones y transformación digital" data-en="Operations &amp; digital transformation">Operaciones y transformación digital</p>
+      <p class="hero-lead i18n" data-es="Dirijo operaciones en Figou Telecom. Combino equipos, automatización con IA y desarrollo de productos digitales." data-en="I lead operations at Figou Telecom, bringing together teams, AI automation and digital product development.">Dirijo operaciones en Figou Telecom. Combino equipos, automatización con IA y desarrollo de productos digitales.</p>
       <div class="hero-actions">
-        <a href="#experience" class="btn-primary i18n" data-es="Ver experiencia" data-en="View experience">Ver experiencia</a>
-        <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline i18n" data-es="Ver CV ejecutivo" data-en="View executive CV">Ver CV ejecutivo</a>
-        <a href="#projects" class="btn-outline i18n" data-es="Ver proyectos" data-en="View projects">Ver proyectos</a>
-        <a href="https://mx.linkedin.com/in/brandonkeymolent" target="_blank" rel="noopener noreferrer" class="btn-outline i18n" data-es="Contactar por LinkedIn" data-en="Contact on LinkedIn">Contactar por LinkedIn</a>
+        <a href="#projects" class="btn-primary"><span class="i18n" data-es="Ver proyectos" data-en="View projects">Ver proyectos</span> <span aria-hidden="true">↗</span></a>
+        <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
       </div>
-      <div class="social-icons">
-        <a href="https://mx.linkedin.com/in/brandonkeymolent" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Brand Keymolent" data-aria-es="LinkedIn de Brand Keymolent" data-aria-en="Brand Keymolent's LinkedIn"><img src="linkedin_icon.png" alt="LinkedIn"></a>
-        <a href="https://github.com/xbrandon6196x" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Brand Keymolent" data-aria-es="GitHub de Brand Keymolent" data-aria-en="Brand Keymolent's GitHub"><img src="github_icon.png" alt="GitHub"></a>
-        <a href="https://www.instagram.com/brandkeytrouble/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Brand Keymolent" data-aria-es="Instagram de Brand Keymolent" data-aria-en="Brand Keymolent's Instagram"><img src="instagram_icon.png" alt="Instagram"></a>
-        <a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" aria-label="Perfil de Platzi de Brand Keymolent" data-aria-es="Perfil de Platzi de Brand Keymolent" data-aria-en="Brand Keymolent's Platzi profile"><img src="platzi_logo_icon.png" alt="Platzi"></a>
-      </div>
+      <p class="hero-location i18n" data-es="CDMX · 7+ años de experiencia" data-en="Mexico City · 7+ years of experience">CDMX · 7+ años de experiencia</p>
     </div>
-    <div class="hero-image">
-      <img src="brand_perfil.webp" alt="Brand Keymolent" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
-    </div>
+    <div class="hero-image"><img src="brand_perfil.webp" alt="Brandon Keymolent" fetchpriority="high" decoding="async"></div>
   </section>
 
-  <!-- NUEVO: STATS BAR — métricas clave con contador animado (IntersectionObserver en JS/main.js) -->
-  <section id="stats" aria-label="Métricas clave" data-aria-es="Métricas clave" data-aria-en="Key metrics">
+  <section id="stats" class="compact-stats" aria-label="Resultados en Figou Telecom" data-aria-es="Resultados en Figou Telecom" data-aria-en="Results at Figou Telecom">
     <div class="stats-bar">
-      <div class="stat-item">
-        <span class="stat-number" data-target="10000" data-prefix="+">+10,000</span>
-        <span class="stat-label i18n" data-es="Líneas activas en la operación que dirijo: portabilidad, recargas, SIM/eSIM y soporte" data-en="Active lines in the operation I lead: portability, top-ups, SIM/eSIM and support">Líneas activas en la operación que dirijo: portabilidad, recargas, SIM/eSIM y soporte</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="97" data-suffix="%">97%</span>
-        <span class="stat-label i18n" data-es="Resolución de casos con picos de hasta 150 tickets/mes" data-en="Case resolution with peaks of up to 150 tickets/month">Resolución de casos con picos de hasta 150 tickets/mes</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="40" data-prefix="+" data-suffix="%">+40%</span>
-        <span class="stat-label i18n" data-es="Mejora en velocidad de respuesta con flujos automatizados de IA" data-en="Improvement in response speed with automated AI workflows">Mejora en velocidad de respuesta con flujos automatizados de IA</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="7" data-suffix="+">7+</span>
-        <span class="stat-label i18n" data-es="Años escalando en operaciones de cliente y telecom: de soporte N1 a dirección" data-en="Years scaling through customer and telecom operations: from N1 support to leadership">Años escalando en operaciones de cliente y telecom: de soporte N1 a dirección</span>
-      </div>
+      <div class="stat-item"><span class="stat-number" data-target="10000" data-prefix="+">+10,000</span><span class="stat-label i18n" data-es="líneas activas en mi operación" data-en="active lines in my operation">líneas activas en mi operación</span></div>
+      <div class="stat-item"><span class="stat-number" data-target="97" data-suffix="%">97%</span><span class="stat-label i18n" data-es="de resolución de casos" data-en="case resolution">de resolución de casos</span></div>
+      <div class="stat-item"><span class="stat-number" data-target="40" data-prefix="+" data-suffix="%">+40%</span><span class="stat-label i18n" data-es="en velocidad de respuesta" data-en="response speed">en velocidad de respuesta</span></div>
     </div>
   </section>
 
-  <div class="section-divider"></div>
-
-  <!-- IMPACT CASES -->
-  <section id="impact">
-    <h2><span class="i18n" data-es="Casos de " data-en="Impact ">Casos de </span><span class="green i18n" data-es="impacto" data-en="cases">impacto</span></h2>
-    <p class="section-subtitle i18n" data-es="Evidencia ejecutiva de cómo conecto operación, tecnología, IA y producto digital para generar impacto de negocio" data-en="Executive evidence of how I connect operations, technology, AI and digital product to create business impact">Evidencia ejecutiva de cómo conecto operación, tecnología, IA y producto digital para generar impacto de negocio</p>
-    <div class="impact-grid">
-      <article class="impact-card">
-        <span class="impact-kicker">12.5x</span>
-        <h3 class="i18n" data-es="Escalamiento operativo telecom" data-en="Telecom operational scaling">Escalamiento operativo telecom</h3>
-        <p class="i18n" data-es="Escalé una operación de ~800 a más de 10,000 usuarios gestionados, fortaleciendo soporte técnico avanzado, trazabilidad, procesos, coordinación operativa y atención." data-en="I scaled an operation from ~800 to over 10,000 managed users, strengthening advanced technical support, traceability, processes, operational coordination and service.">Escalé una operación de ~800 a más de 10,000 usuarios gestionados, fortaleciendo soporte técnico avanzado, trazabilidad, procesos, coordinación operativa y atención.</p>
+  <section id="projects" class="reading-section">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><div><h2 class="i18n" data-es="Proyectos destacados" data-en="Selected projects">Proyectos destacados</h2><p class="section-intro i18n" data-es="Del problema a una solución que se usa." data-en="From a problem to a solution people use.">Del problema a una solución que se usa.</p></div></div>
+    <div class="featured-grid">
+      <article class="reading-card featured-project">
+        <div class="project-label"><span>Figou Telecom</span><span class="status-label i18n" data-es="En producción" data-en="In production">En producción</span></div>
+        <h3 class="i18n" data-es="App y web de Figou" data-en="Figou app &amp; website">App y web de Figou</h3>
+        <p class="i18n" data-es="Lideré el desarrollo y lanzamiento de la app para iOS/Android y la plataforma web." data-en="I led development and launch of the iOS/Android app and web platform.">Lideré el desarrollo y lanzamiento de la app para iOS/Android y la plataforma web.</p>
+        <div class="project-tags"><span class="project-tag">iOS / Android</span><span class="project-tag">Web</span><span class="project-tag">APIs</span></div>
+        <a href="https://figou.mx" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Visitar Figou" data-en="Visit Figou">Visitar Figou</span> <span aria-hidden="true">↗</span></a>
+        <details class="disclosure" ><summary><span class="i18n" data-es="Ver el caso" data-en="Read the case">Ver el caso</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="case-block"><h4 class="i18n" data-es="El reto" data-en="The challenge">El reto</h4><p class="i18n" data-es="Renovar plataformas heredadas con poca trazabilidad y fricción para sus usuarios." data-en="Replace legacy platforms with limited traceability and friction for users.">Renovar plataformas heredadas con poca trazabilidad y fricción para sus usuarios.</p></div><div class="case-block"><h4 class="i18n" data-es="Mi papel" data-en="My role">Mi papel</h4><p class="i18n" data-es="Coordiné requerimientos, desarrollo, integración de APIs, migración de datos, pruebas y ciberseguridad con los equipos técnicos, comerciales y de soporte." data-en="I coordinated requirements, development, API integration, data migration, testing and cybersecurity with technical, commercial and support teams.">Coordiné requerimientos, desarrollo, integración de APIs, migración de datos, pruebas y ciberseguridad con los equipos técnicos, comerciales y de soporte.</p></div><div class="case-block"><h4 class="i18n" data-es="El resultado" data-en="The outcome">El resultado</h4><p class="i18n" data-es="App y web en producción, con seguimiento de incidentes, documentación y mejoras continuas." data-en="App and website in production, with incident tracking, documentation and continuous improvements.">App y web en producción, con seguimiento de incidentes, documentación y mejoras continuas.</p></div></div></details>
       </article>
-      <article class="impact-card">
-        <span class="impact-kicker">−40%</span>
-        <h3 class="i18n" data-es="Reducción de tiempos con IA" data-en="Time reduction with AI">Reducción de tiempos con IA</h3>
-        <p class="i18n" data-es="Impulsé flujos de automatización, documentación y asistentes de IA para reducir tiempos de atención, mejorar consistencia operativa y disminuir fricción en soporte." data-en="I drove automation flows, documentation and AI assistants to reduce response times, improve operational consistency and lower friction in support.">Impulsé flujos de automatización, documentación y asistentes de IA para reducir tiempos de atención, mejorar consistencia operativa y disminuir fricción en soporte.</p>
-      </article>
-      <article class="impact-card">
-        <span class="impact-kicker">App · Web</span>
-        <h3 class="i18n" data-es="De cero a producción: app y web Figou" data-en="From zero to production: Figou app and web">De cero a producción: app y web Figou</h3>
-        <p class="i18n" data-es="Lideré de 0 a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, ciberseguridad y releases continuos." data-en="I led the new Figou app (iOS and Android) and the new web platform from 0 to production: requirements, development, API integration, user and data migration, QA, cybersecurity and continuous releases.">Lideré de 0 a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, ciberseguridad y releases continuos.</p>
-      </article>
-      <article class="impact-card">
-        <span class="impact-kicker">CX + Telecom</span>
-        <h3 class="i18n" data-es="Operación multicanal y experiencia de cliente" data-en="Multichannel operations and customer experience">Operación multicanal y experiencia de cliente</h3>
-        <p class="i18n" data-es="Gestiono incidencias, seguimiento de casos, coordinación técnica y mejora de comunicación para optimizar puntos de contacto entre usuario, negocio y operación telecom." data-en="I manage incidents, case follow-up, technical coordination and communication improvements to optimize touchpoints between users, business and telecom operations.">Gestiono incidencias, seguimiento de casos, coordinación técnica y mejora de comunicación para optimizar puntos de contacto entre usuario, negocio y operación telecom.</p>
-      </article>
-      <article class="impact-card">
-        <span class="impact-kicker">R&amp;D</span>
-        <h3 class="i18n" data-es="Investigación tecnológica aplicada" data-en="Applied technology research">Investigación tecnológica aplicada</h3>
-        <p class="i18n" data-es="Evalúo herramientas, agentes de IA, automatizaciones y soluciones digitales orientadas a mejorar eficiencia, escalabilidad, toma de decisiones y producto." data-en="I evaluate tools, AI agents, automations and digital solutions aimed at improving efficiency, scalability, decision-making and product.">Evalúo herramientas, agentes de IA, automatizaciones y soluciones digitales orientadas a mejorar eficiencia, escalabilidad, toma de decisiones y producto.</p>
+      <article class="reading-card featured-project">
+        <div class="project-label"><span class="i18n" data-es="Proyecto personal" data-en="Personal project">Proyecto personal</span><span class="status-label i18n" data-es="En mejora" data-en="In progress">En mejora</span></div>
+        <h3 class="i18n" data-es="Punto de venta" data-en="Point of sale">Punto de venta</h3>
+        <p class="i18n" data-es="Un sistema en Python para automatizar ventas y control operativo de pequeños comercios." data-en="A Python system for automating sales and operations in small businesses.">Un sistema en Python para automatizar ventas y control operativo de pequeños comercios.</p>
+        <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">SQL</span></div>
+        <a href="https://github.com/xbrandon6196x/Punto-de-Venta-Abarrotes" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span> <span aria-hidden="true">↗</span></a>
       </article>
     </div>
+    <details class="disclosure" id="lab"><summary><span class="i18n" data-es="Explorar 3 proyectos personales" data-en="Explore 3 personal projects">Explorar 3 proyectos personales</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="lab-projects"><article class="lab-project"><h3 class="i18n" data-es="Portafolio Web" data-en="Web Portfolio">Portafolio Web</h3><p class="i18n" data-es="Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript." data-en="This site: responsive design, two languages and JavaScript interactions.">Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript.</p><span class="project-tech">HTML · CSS · JavaScript</span><a href="https://github.com/xbrandon6196x/xbrandon6196x" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver código" data-en="View code">Ver código</span></a></article>
+<article class="lab-project"><h3 class="i18n" data-es="Batatabit" data-en="Batatabit">Batatabit</h3><p class="i18n" data-es="Una página de producto diseñada primero para celular." data-en="A product landing page designed for mobile first.">Una página de producto diseñada primero para celular.</p><span class="project-tech">HTML · CSS</span><a href="https://batatabit-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Visitar sitio" data-en="Visit site">Visitar sitio</span></a><a href="https://github.com/xbrandon6196x/batatabit" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></article>
+<article class="lab-project"><h3 class="i18n" data-es="Monstermon" data-en="Monstermon">Monstermon</h3><p class="i18n" data-es="Un juego de batallas para practicar lógica y estados." data-en="A battle game to practice logic and state.">Un juego de batallas para practicar lógica y estados.</p><span class="project-tech">JavaScript</span><button type="button" class="text-link" onclick="abrirJuego()"><span class="i18n" data-es="Jugar Monstermon" data-en="Play Monstermon">Jugar Monstermon</span></button><a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></article></div></div></details>
   </section>
 
-  <div class="section-divider"></div>
-
-  <!-- ACHIEVEMENTS -->
-  <section id="achievements">
-    <h2><span class="i18n" data-es="Mis " data-en="My ">Mis </span><span class="green i18n" data-es="Logros" data-en="Achievements">Logros</span></h2>
-    <p class="section-subtitle i18n" data-es="Reconocimientos que respaldan mi constancia, aprendizaje y crecimiento profesional" data-en="Recognition that supports my consistency, learning and professional growth">Reconocimientos que respaldan mi constancia, aprendizaje y crecimiento profesional</p>
-    <article class="achievement-card">
-      <div class="achievement-media">
-        <img src="platzi_top_student_2026.webp" alt="Insignia Top Student 2026 de Platzi" loading="lazy" decoding="async">
-      </div>
-      <div class="achievement-content">
-        <span class="achievement-kicker i18n" data-es="Platzi Conf CDMX · 16 de mayo de 2026" data-en="Platzi Conf CDMX · May 16, 2026">Platzi Conf CDMX · 16 de mayo de 2026</span>
-        <h3 class="i18n" data-es="Top Student México 2026" data-en="Top Student Mexico 2026">Top Student México 2026</h3>
-        <p class="i18n" data-es="Fui reconocido por Platzi como uno de los 100 mejores estudiantes de México durante Platzi Conf 2026. Para mí representa disciplina, curiosidad y el compromiso de seguir creciendo en tecnología." data-en="I was recognized by Platzi as one of the top 100 students in Mexico during Platzi Conf 2026. To me, it represents discipline, curiosity and my commitment to keep growing in technology.">Fui reconocido por Platzi como uno de los 100 mejores estudiantes de México durante Platzi Conf 2026. Para mí representa disciplina, curiosidad y el compromiso de seguir creciendo en tecnología.</p>
-        <div class="achievement-meta" role="group" aria-label="Detalles del logro" data-aria-es="Detalles del logro" data-aria-en="Achievement details">
-          <span class="achievement-chip i18n" data-es="Top 100 México" data-en="Top 100 Mexico">Top 100 México</span>
-          <span class="achievement-chip">Platzi</span>
-          <span class="achievement-chip">World Trade Center CDMX</span>
-        </div>
-        <a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="achievement-link">
-          <img src="platzi_logo_icon.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <span class="i18n" data-es="Ver perfil de Platzi" data-en="View Platzi profile">Ver perfil de Platzi</span>
-        </a>
-      </div>
+  <section id="experience" class="reading-section">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div><h2 class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</h2><p class="section-intro i18n" data-es="De soporte técnico a dirigir operaciones." data-en="From technical support to leading operations.">De soporte técnico a dirigir operaciones.</p></div></div>
+    <article class="reading-card current-role">
+      <div class="role-meta"><span class="experience-company">Figou Telecom</span><span class="role-period i18n" data-es="Jun 2025 – actualidad" data-en="Jun 2025 – present">Jun 2025 – actualidad</span></div>
+      <h3 class="i18n" data-es="Gerente de Operaciones y Transformación Digital" data-en="Operations &amp; Digital Transformation Manager">Gerente de Operaciones y Transformación Digital</h3>
+      <ul class="brief-list">
+        <li><span class="i18n" data-es="Dirijo un equipo de 10 personas con agentes de IA integrados a la operación." data-en="I lead a team of 10 people with AI agents integrated into operations.">Dirijo un equipo de 10 personas con agentes de IA integrados a la operación.</span></li>
+        <li><span class="i18n" data-es="Coordino soporte, producto digital y mejora de procesos." data-en="I coordinate support, digital product and process improvement.">Coordino soporte, producto digital y mejora de procesos.</span></li>
+      </ul>
+      <p class="role-note i18n" data-es="Ascenso interno tras cuatro meses al frente de Soporte TI." data-en="Promoted internally after four months leading IT Support.">Ascenso interno tras cuatro meses al frente de Soporte TI.</p>
     </article>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- VALUE PROPOSITION -->
-  <section id="value">
-    <h2><span class="i18n" data-es="Propuesta de " data-en="Professional ">Propuesta de </span><span class="green i18n" data-es="Valor Profesional" data-en="Value Proposition">Valor Profesional</span></h2>
-    <p class="section-subtitle i18n" data-es="Ingeniería de software y redes aplicada a operación, tecnología e innovación para resolver problemas reales de negocio" data-en="Software and networks engineering applied to operations, technology and innovation to solve real business problems">Ingeniería de software y redes aplicada a operación, tecnología e innovación para resolver problemas reales de negocio</p>
-    <div class="value-grid">
-      <article class="value-card">
-        <span>01</span>
-        <h3 class="i18n" data-es="Lo que dirijo" data-en="What I lead">Lo que dirijo</h3>
-        <p class="i18n" data-es="La operación y la transformación digital de Figou Telecom: +10,000 líneas activas, un equipo híbrido de 10 personas + agentes de IA, y el ciclo completo de la app (iOS y Android) y la web, de requerimientos a releases continuos." data-en="Figou Telecom's operations and digital transformation: +10,000 active lines, a hybrid team of 10 people + AI agents, and the full cycle of the app (iOS and Android) and website, from requirements to continuous releases.">La operación y la transformación digital de Figou Telecom: +10,000 líneas activas, un equipo híbrido de 10 personas + agentes de IA, y el ciclo completo de la app (iOS y Android) y la web, de requerimientos a releases continuos.</p>
-      </article>
-      <article class="value-card">
-        <span>02</span>
-        <h3 class="i18n" data-es="Lo que resuelvo" data-en="What I solve">Lo que resuelvo</h3>
-        <p class="i18n" data-es="Procesos lentos, incidencias sin trazabilidad, desconexión entre áreas comerciales y técnicas, y flujos manuales que escalan mal. Identifico el cuello de botella y propongo la mejora." data-en="Slow processes, incidents without traceability, disconnection between commercial and technical areas, and manual workflows that do not scale well. I identify the bottleneck and propose the improvement.">Procesos lentos, incidencias sin trazabilidad, desconexión entre áreas comerciales y técnicas, y flujos manuales que escalan mal. Identifico el cuello de botella y propongo la mejora.</p>
-      </article>
-      <article class="value-card">
-        <span>03</span>
-        <h3 class="i18n" data-es="Lo que dejo en una empresa" data-en="What I leave in a company">Lo que dejo en una empresa</h3>
-        <p class="i18n" data-es="Procesos más rápidos, documentados y automatizables. Equipos con claridad operativa. Y una visión aplicada de cómo la tecnología —incluyendo IA— puede hacer más con menos." data-en="Faster, documented and automatable processes. Teams with operational clarity. And an applied vision of how technology, including AI, can do more with less.">Procesos más rápidos, documentados y automatizables. Equipos con claridad operativa. Y una visión aplicada de cómo la tecnología —incluyendo IA— puede hacer más con menos.</p>
-      </article>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- SECCIÓN: EXPERIENCIA PROFESIONAL — timeline reconstruido con 6 entradas verificables (2017 → actualidad) -->
-  <section id="experience">
-    <h2><span class="i18n" data-es="Experiencia " data-en="Professional ">Experiencia </span><span class="green i18n" data-es="Profesional" data-en="Experience">Profesional</span></h2>
-    <p class="section-subtitle i18n" data-es="7+ años escalando en operaciones de cliente y telecom: de soporte N1 a dirigir operaciones y transformación digital de un MVNO" data-en="7+ years scaling through customer and telecom operations: from N1 support to leading operations and digital transformation of an MVNO">7+ años escalando en operaciones de cliente y telecom: de soporte N1 a dirigir operaciones y transformación digital de un MVNO</p>
-
-    <div class="timeline">
-
-      <!-- 1) Figou Telecom — Gerente de Operaciones (rol actual) -->
-      <article class="timeline-item current">
-        <div class="timeline-period">
-          <span class="i18n" data-es="jun 2025 – actualidad · CDMX · MVNO sobre red Altán" data-en="Jun 2025 – Present · CDMX · MVNO on the Altán network">jun 2025 – actualidad · CDMX · MVNO sobre red Altán</span>
-          <span class="current-badge i18n" data-es="Rol actual" data-en="Current role">Rol actual</span>
-        </div>
-        <div class="timeline-card">
-          <span class="experience-company">Figou Telecom</span>
-          <h3 class="i18n" data-es="Gerente de Operaciones · Transformación Digital" data-en="Operations Manager · Digital Transformation">Gerente de Operaciones · Transformación Digital</h3>
-          <p class="timeline-note i18n" data-es="Ascenso interno en 4 meses por resultados en automatización y soporte." data-en="Internal promotion in 4 months for results in automation and support.">Ascenso interno en 4 meses por resultados en automatización y soporte.</p>
-          <ul>
-            <li class="i18n" data-es="Dirección de la operación de +10,000 líneas activas: portabilidad, recargas, SIM/eSIM, soporte y atención." data-en="Leading the operation of +10,000 active lines: portability, top-ups, SIM/eSIM, support and customer care.">Dirección de la operación de +10,000 líneas activas: portabilidad, recargas, SIM/eSIM, soporte y atención.</li>
-            <li class="i18n" data-es="Equipo híbrido a cargo: 10 personas + agentes de IA integrados a flujos operativos." data-en="Hybrid team under my leadership: 10 people + AI agents integrated into operational workflows.">Equipo híbrido a cargo: 10 personas + agentes de IA integrados a flujos operativos.</li>
-            <li class="i18n" data-es="97% de resolución de casos con picos de hasta 150 tickets/mes." data-en="97% case resolution with peaks of up to 150 tickets/month.">97% de resolución de casos con picos de hasta 150 tickets/mes.</li>
-            <li class="i18n" data-es="Lideré de 0 a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, hardening de ciberseguridad y releases continuos." data-en="I led the new Figou app (iOS and Android) and the new web platform from 0 to production: requirements, development, API integration, user and data migration, QA, cybersecurity hardening and continuous releases.">Lideré de 0 a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, hardening de ciberseguridad y releases continuos.</li>
-            <li class="i18n" data-es="Recuperación de caídas de sistema en minutos gracias a trazabilidad y documentación de extremo a extremo." data-en="System outage recovery in minutes thanks to end-to-end traceability and documentation.">Recuperación de caídas de sistema en minutos gracias a trazabilidad y documentación de extremo a extremo.</li>
-          </ul>
-          <div class="timeline-metrics">
-            <span class="metric-chip"><strong>+10,000</strong> <span class="i18n" data-es="líneas activas" data-en="active lines">líneas activas</span></span>
-            <span class="metric-chip"><strong>10</strong> <span class="i18n" data-es="personas + agentes de IA" data-en="people + AI agents">personas + agentes de IA</span></span>
-            <span class="metric-chip"><strong>97%</strong> <span class="i18n" data-es="resolución de casos" data-en="case resolution">resolución de casos</span></span>
-            <span class="metric-chip"><strong>+40%</strong> <span class="i18n" data-es="velocidad de respuesta" data-en="response speed">velocidad de respuesta</span></span>
-            <span class="metric-chip"><strong class="i18n" data-es="Minutos" data-en="Minutes">Minutos</strong> <span class="i18n" data-es="para recuperar incidentes" data-en="to recover from incidents">para recuperar incidentes</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2) Figou Telecom — Gerente de Soporte Técnico de TI -->
-      <article class="timeline-item">
+    <details class="disclosure" ><summary><span class="i18n" data-es="Ver trayectoria anterior · 2017–2025" data-en="View earlier experience · 2017–2025">Ver trayectoria anterior · 2017–2025</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="timeline"><article class="timeline-item">
         <div class="timeline-period">
           <span class="i18n" data-es="feb 2025 – jun 2025 · CDMX" data-en="Feb 2025 – Jun 2025 · CDMX">feb 2025 – jun 2025 · CDMX</span>
         </div>
@@ -389,9 +196,7 @@
           </div>
         </div>
       </article>
-
-      <!-- 3) One Cell (OMV) — Gerente de Soporte Técnico -->
-      <article class="timeline-item">
+<article class="timeline-item">
         <div class="timeline-period">
           <span class="i18n" data-es="nov 2023 – feb 2025 · Telecomunicaciones" data-en="Nov 2023 – Feb 2025 · Telecommunications">nov 2023 – feb 2025 · Telecomunicaciones</span>
         </div>
@@ -405,9 +210,7 @@
           </ul>
         </div>
       </article>
-
-      <!-- 4) Totalplay (vía KTM Solutions) — Soporte N1/N2 -->
-      <article class="timeline-item">
+<article class="timeline-item">
         <div class="timeline-period">
           <span class="i18n" data-es="ago 2023 – nov 2023" data-en="Aug 2023 – Nov 2023">ago 2023 – nov 2023</span>
         </div>
@@ -419,9 +222,7 @@
           </ul>
         </div>
       </article>
-
-      <!-- 5) Nu Bank (vía Alorica México) — Asesor Especializado -->
-      <article class="timeline-item">
+<article class="timeline-item">
         <div class="timeline-period">
           <span class="i18n" data-es="may 2022 – ago 2023 · Fintech" data-en="May 2022 – Aug 2023 · Fintech">may 2022 – ago 2023 · Fintech</span>
         </div>
@@ -433,9 +234,7 @@
           </ul>
         </div>
       </article>
-
-      <!-- 6) Etapa inicial (compacta) -->
-      <article class="timeline-item">
+<article class="timeline-item">
         <div class="timeline-period">
           <span class="i18n" data-es="2017 – 2022 · Etapa inicial" data-en="2017 – 2022 · Early stage">2017 – 2022 · Etapa inicial</span>
         </div>
@@ -449,445 +248,79 @@
             <li class="i18n" data-es="Asistente y desarrollador web privado (2017–2018) — primer contacto profesional con tecnología." data-en="Private web developer and assistant (2017–2018) — my first professional contact with technology.">Asistente y desarrollador web privado (2017–2018) — primer contacto profesional con tecnología.</li>
           </ul>
         </div>
-      </article>
+      </article></div></div></details>
+  </section>
 
+  <section id="skills" class="reading-section">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">03</span><div><h2 class="i18n" data-es="En qué puedo aportar" data-en="How I can help">En qué puedo aportar</h2></div></div>
+    <div class="expertise-grid">
+      <article><span class="expertise-number" aria-hidden="true">01 /</span><h3 class="i18n" data-es="Operaciones" data-en="Operations">Operaciones</h3><ul class="brief-list"><li><span class="i18n" data-es="Liderazgo de equipos" data-en="Team leadership">Liderazgo de equipos</span></li><li><span class="i18n" data-es="Procesos y métricas" data-en="Processes &amp; metrics">Procesos y métricas</span></li><li><span class="i18n" data-es="Gestión de proyectos" data-en="Project management">Gestión de proyectos</span></li></ul></article>
+      <article><span class="expertise-number" aria-hidden="true">02 /</span><h3 class="i18n" data-es="Tecnología" data-en="Technology">Tecnología</h3><ul class="brief-list"><li><span class="i18n" data-es="Automatización con IA" data-en="AI automation">Automatización con IA</span></li><li><span class="i18n" data-es="Python y desarrollo web" data-en="Python &amp; web development">Python y desarrollo web</span></li><li>APIs / CRM</li></ul></article>
+      <article><span class="expertise-number" aria-hidden="true">03 /</span><h3 class="i18n" data-es="Telecom" data-en="Telecom">Telecom</h3><ul class="brief-list"><li><span class="i18n" data-es="SIM/eSIM y portabilidad" data-en="SIM/eSIM &amp; number portability">SIM/eSIM y portabilidad</span></li><li><span class="i18n" data-es="Redes y conectividad" data-en="Networks &amp; connectivity">Redes y conectividad</span></li><li><span class="i18n" data-es="Soporte técnico" data-en="Technical support">Soporte técnico</span></li></ul></article>
     </div>
   </section>
 
-  <div class="section-divider"></div>
-
-  <!-- SECCIÓN: EDUCACIÓN (nueva) — formación que respalda el perfil -->
-  <section id="education">
-    <h2><span class="i18n" data-es="Educación y " data-en="Education & ">Educación y </span><span class="green i18n" data-es="formación" data-en="training">formación</span></h2>
-    <p class="section-subtitle i18n" data-es="Formación de ingeniería y aprendizaje continuo detrás de mi perfil de transformación digital y operaciones" data-en="Engineering education and continuous learning behind my digital transformation and operations profile">Formación de ingeniería y aprendizaje continuo detrás de mi perfil de transformación digital y operaciones</p>
-    <div class="foundation-grid">
-      <article class="foundation-card">
-        <span class="foundation-kicker">Universidad Insurgentes Tlalpan</span>
-        <h3 class="i18n" data-es="Ing. de Software y Redes" data-en="Software & Networks Engineering">Ing. de Software y Redes</h3>
-        <p class="i18n" data-es="Carrera concluida. La base formal de ingeniería detrás de mis decisiones de software, redes, infraestructura y operación tecnológica." data-en="Degree completed. The formal engineering foundation behind my software, networks, infrastructure and technology operations decisions.">Carrera concluida. La base formal de ingeniería detrás de mis decisiones de software, redes, infraestructura y operación tecnológica.</p>
-      </article>
-      <article class="foundation-card">
-        <span class="foundation-kicker">Platzi</span>
-        <h3 class="i18n" data-es="Inglés B2" data-en="English B2">Inglés B2</h3>
-        <p class="i18n" data-es="Nivel B2 alcanzado con Platzi: comunicación profesional en inglés para equipos, documentación y herramientas técnicas." data-en="B2 level achieved with Platzi: professional English for teams, documentation and technical tools.">Nivel B2 alcanzado con Platzi: comunicación profesional en inglés para equipos, documentación y herramientas técnicas.</p>
-      </article>
-      <article class="foundation-card">
-        <span class="foundation-kicker">Platzi</span>
-        <h3 class="i18n" data-es="Formación continua" data-en="Continuous learning">Formación continua</h3>
-        <p class="i18n" data-es="Ingeniería de software, frontend, comunicación y neurociencia aplicada al trabajo. Reconocido como Top Student México 2026 (Top 100 nacional)." data-en="Software engineering, frontend, communication and neuroscience applied to work. Recognized as Top Student Mexico 2026 (national Top 100).">Ingeniería de software, frontend, comunicación y neurociencia aplicada al trabajo. Reconocido como Top Student México 2026 (Top 100 nacional).</p>
-      </article>
+  <section id="certifications" class="reading-section">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">04</span><div><h2 class="i18n" data-es="Formación y aprendizaje" data-en="Education &amp; learning">Formación y aprendizaje</h2></div></div>
+    <div id="education" class="education-summary">
+      <div><h3 class="i18n" data-es="Ingeniería de Software y Redes" data-en="Software &amp; Networks Engineering">Ingeniería de Software y Redes</h3><p class="i18n" data-es="Carrera concluida · Universidad Insurgentes Tlalpan" data-en="Degree completed · Universidad Insurgentes Tlalpan">Carrera concluida · Universidad Insurgentes Tlalpan</p></div>
+      <div><h3 class="i18n" data-es="Inglés B2" data-en="English B2">Inglés B2</h3><p class="i18n" data-es="Formación con Platzi" data-en="Studied with Platzi">Formación con Platzi</p></div>
     </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- LINKEDIN PITCH -->
-  <section id="pitch">
-    <h2><span class="i18n" data-es="Pitch " data-en="Professional ">Pitch </span><span class="green i18n" data-es="Profesional" data-en="Pitch">Profesional</span></h2>
-    <p class="section-subtitle i18n" data-es="Una síntesis clara de mi enfoque profesional" data-en="A clear summary of my professional focus">Una síntesis clara de mi enfoque profesional</p>
-    <div class="pitch-card">
-      <p class="i18n" data-es="Mi carrera es una escalera completa por la operación: soporte N1/N2 en Totalplay, atención fintech para Nu, gerencia de soporte en el MVNO One Cell —donde presentaba resultados a inversionistas— y hoy dirección de operaciones y transformación digital en Figou Telecom." data-en="My career is a complete ladder through operations: N1/N2 support at Totalplay, fintech customer care for Nu, support management at the MVNO One Cell — where I presented results to investors — and today leading operations and digital transformation at Figou Telecom.">Mi carrera es una escalera completa por la operación: soporte N1/N2 en Totalplay, atención fintech para Nu, gerencia de soporte en el MVNO One Cell —donde presentaba resultados a inversionistas— y hoy dirección de operaciones y transformación digital en Figou Telecom.</p>
-      <p class="i18n" data-es="En Figou fui ascendido de Gerente de Soporte TI a Gerente de Operaciones en 4 meses, tras automatizar flujos de tickets con IA y reducir tiempos de atención 40%." data-en="At Figou I was promoted from IT Support Manager to Operations Manager in 4 months, after automating ticket flows with AI and cutting response times by 40%.">En Figou fui ascendido de Gerente de Soporte TI a Gerente de Operaciones en 4 meses, tras automatizar flujos de tickets con IA y reducir tiempos de atención 40%.</p>
-      <p class="i18n" data-es="Conozco la operación desde el ticket individual hasta el reporte ejecutivo. Por eso mis transformaciones digitales funcionan: no diseño desde la teoría, diseño desde el piso de operación." data-en="I know operations from the individual ticket to the executive report. That is why my digital transformations work: I do not design from theory, I design from the operations floor.">Conozco la operación desde el ticket individual hasta el reporte ejecutivo. Por eso mis transformaciones digitales funcionan: no diseño desde la teoría, diseño desde el piso de operación.</p>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- HIGH-VALUE PROFILE -->
-  <section id="specializations">
-    <h2><span class="i18n" data-es="Perfil híbrido de " data-en="High-value hybrid ">Perfil híbrido de </span><span class="green i18n" data-es="alto valor" data-en="profile">alto valor</span></h2>
-    <p class="section-subtitle i18n" data-es="Mi valor no está en una sola área, sino en conectar operación real, tecnología, producto digital, IA aplicada e investigación tecnológica" data-en="My value is not in one single area, but in connecting real operations, technology, digital product, applied AI and technology research">Mi valor no está en una sola área, sino en conectar operación real, tecnología, producto digital, IA aplicada e investigación tecnológica</p>
-    <div class="specialization-grid">
-      <article class="specialty-card"><span>🧭</span><h3 class="i18n" data-es="Operaciones tecnológicas" data-en="Technology operations">Operaciones tecnológicas</h3><p class="i18n" data-es="Gestión de procesos, incidencias, escalamiento, coordinación interáreas, reportes e indicadores para sostener operaciones críticas." data-en="Process management, incidents, escalation, cross-functional coordination, reports and indicators to sustain critical operations.">Gestión de procesos, incidencias, escalamiento, coordinación interáreas, reportes e indicadores para sostener operaciones críticas.</p></article>
-      <article class="specialty-card"><span>📡</span><h3 class="i18n" data-es="Telecomunicaciones" data-en="Telecommunications">Telecomunicaciones</h3><p class="i18n" data-es="Operación móvil, SIM/eSIM, líneas, recargas, configuración, proveedor mayorista, incidencias y experiencia de usuario telecom." data-en="Mobile operations, SIM/eSIM, lines, top-ups, configuration, wholesale provider, incidents and telecom user experience.">Operación móvil, SIM/eSIM, líneas, recargas, configuración, proveedor mayorista, incidencias y experiencia de usuario telecom.</p></article>
-      <article class="specialty-card"><span>📱</span><h3 class="i18n" data-es="Producto digital" data-en="Digital product">Producto digital</h3><p class="i18n" data-es="Lideré de 0 a producción la app y la web de Figou, y dirijo CRM, dashboards y flujos digitales orientados a autogestión, recargas y soporte." data-en="I led the Figou app and website from 0 to production, and I lead CRM, dashboards and digital flows focused on self-service, top-ups and support.">Lideré de 0 a producción la app y la web de Figou, y dirijo CRM, dashboards y flujos digitales orientados a autogestión, recargas y soporte.</p></article>
-      <article class="specialty-card"><span>⚙️</span><h3 class="i18n" data-es="Automatización e IA aplicada" data-en="Automation and applied AI">Automatización e IA aplicada</h3><p class="i18n" data-es="Uso y evaluación de IA para reducir tiempos, mejorar documentación, automatizar respuestas, analizar casos y optimizar soporte." data-en="Use and evaluation of AI to reduce time, improve documentation, automate responses, analyze cases and optimize support.">Uso y evaluación de IA para reducir tiempos, mejorar documentación, automatizar respuestas, analizar casos y optimizar soporte.</p></article>
-      <article class="specialty-card"><span>🧪</span><h3 class="i18n" data-es="I+D Tecnológico" data-en="Technology R&D">I+D Tecnológico</h3><p class="i18n" data-es="Evaluación de soluciones, herramientas, procesos y oportunidades para fortalecer operación, producto, escalabilidad y toma de decisiones." data-en="Evaluation of solutions, tools, processes and opportunities to strengthen operations, product, scalability and decision-making.">Evaluación de soluciones, herramientas, procesos y oportunidades para fortalecer operación, producto, escalabilidad y toma de decisiones.</p></article>
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- SECCIÓN: CASOS Y PROYECTOS — caso de transformación Figou + laboratorio POS -->
-  <section id="projects">
-    <h2><span class="i18n" data-es="Casos y " data-en="Cases & ">Casos y </span><span class="green i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></h2>
-    <p class="section-subtitle i18n" data-es="El caso de transformación digital que lideré en Figou y el proyecto técnico con el que sigo practicando" data-en="The digital transformation case I led at Figou and the technical project where I keep practicing">El caso de transformación digital que lideré en Figou y el proyecto técnico con el que sigo practicando</p>
-    <div class="projects-grid">
-
-      <!-- Caso estrella: transformación Figou (Problema → Mi rol → Resultado) -->
-      <div class="project-card project-card-featured case-study">
-        <div class="project-card-header"></div>
-        <div class="project-card-body">
-          <div class="project-card-top">
-            <span class="project-emoji">🚀</span>
-            <div class="project-card-links">
-              <a href="https://figou.mx" target="_blank" rel="noopener noreferrer" class="project-link project-link-web" title="Ver sitio">🔗</a>
-            </div>
-          </div>
-          <h3><span class="i18n" data-es="De plataformas heredadas a ecosistema digital: app iOS/Android + web Figou" data-en="From legacy platforms to a digital ecosystem: Figou iOS/Android app + web">De plataformas heredadas a ecosistema digital: app iOS/Android + web Figou</span></h3>
-          <div class="case-block">
-            <h4 class="i18n" data-es="Problema" data-en="Problem">Problema</h4>
-            <p class="i18n" data-es="Plataformas heredadas con fricción operativa, sin trazabilidad y con experiencia limitada para +10,000 líneas activas." data-en="Legacy platforms with operational friction, no traceability and a limited experience for +10,000 active lines.">Plataformas heredadas con fricción operativa, sin trazabilidad y con experiencia limitada para +10,000 líneas activas.</p>
-          </div>
-          <div class="case-block">
-            <h4 class="i18n" data-es="Mi rol" data-en="My role">Mi rol</h4>
-            <p class="i18n" data-es="Lideré el ciclo completo: requerimientos, desarrollo, integración de APIs, migración de usuarios y bases de datos, QA pre-lanzamiento, ciberseguridad y mejora continua post-release. Coordiné equipos técnicos, comerciales y de soporte." data-en="I led the full cycle: requirements, development, API integration, user and database migration, pre-launch QA, cybersecurity and post-release continuous improvement. I coordinated technical, commercial and support teams.">Lideré el ciclo completo: requerimientos, desarrollo, integración de APIs, migración de usuarios y bases de datos, QA pre-lanzamiento, ciberseguridad y mejora continua post-release. Coordiné equipos técnicos, comerciales y de soporte.</p>
-          </div>
-          <div class="case-block">
-            <h4 class="i18n" data-es="Resultado" data-en="Result">Resultado</h4>
-            <p class="i18n" data-es="Nueva app (iOS y Android) y web en producción, 40% más velocidad de respuesta, 97% de resolución de casos y recuperación de incidentes en minutos." data-en="New app (iOS and Android) and website in production, 40% faster response, 97% case resolution and incident recovery in minutes.">Nueva app (iOS y Android) y web en producción, 40% más velocidad de respuesta, 97% de resolución de casos y recuperación de incidentes en minutos.</p>
-          </div>
-          <div class="project-tags">
-            <span class="project-tag">iOS</span><span class="project-tag">Android</span><span class="project-tag">Web</span><span class="project-tag">CRM</span><span class="project-tag">Dashboards</span><span class="project-tag">APIs</span><span class="project-tag"><span class="i18n" data-es="Migración de datos" data-en="Data migration">Migración de datos</span></span><span class="project-tag">IA</span><span class="project-tag"><span class="i18n" data-es="Ciberseguridad" data-en="Cybersecurity">Ciberseguridad</span></span><span class="project-tag">🚀 <span class="i18n" data-es="En vivo" data-en="Live">En vivo</span></span>
-          </div>
-          <a href="https://figou.mx" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
-            🌐 <span class="i18n" data-es="Visitar sitio" data-en="Visit site">Visitar sitio</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Punto de Venta Abarrotes -->
-      <div class="project-card">
-        <div class="project-card-header header-abarrotes"></div>
-        <div class="project-card-body">
-          <div class="project-card-top">
-            <span class="project-emoji">🛒</span>
-            <div class="project-card-links">
-              <a href="https://github.com/xbrandon6196x/Punto-de-Venta-Abarrotes" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
-                <img src="github_icon.png" alt="GitHub" loading="lazy" decoding="async">
-              </a>
-            </div>
-          </div>
-          <h3><span class="i18n" data-es="Punto de Venta Abarrotes" data-en="Grocery Point of Sale">Punto de Venta Abarrotes</span></h3>
-          <p class="i18n" data-es="Sistema POS en Python: laboratorio personal de automatización y control operativo para PyMEs." data-en="Python POS system: my personal lab for automation and operational control for SMBs.">Sistema POS en Python: laboratorio personal de automatización y control operativo para PyMEs.</p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span><span class="project-tag">SQL</span><span class="project-tag">GitHub</span><span class="project-tag">🛠 <span class="i18n" data-es="En mejora" data-en="In progress">En mejora</span></span>
-          </div>
-          <a href="https://github.com/xbrandon6196x/Punto-de-Venta-Abarrotes" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
-            <img src="github_icon.png" alt="" aria-hidden="true" loading="lazy" decoding="async"> <span class="i18n" data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- ABOUT CHOICE -->
-  <div id="about" class="about-choice">
-    <h2><span class="i18n" data-es="Perfil " data-en="Professional ">Perfil </span><span class="green i18n" data-es="profesional y personal" data-en="and personal profile">profesional y personal</span></h2>
-    <p class="i18n" data-es="Primero lo profesional; si quieres conocer mi lado personal, también está aquí." data-en="Professional context first; if you want to know my personal side, it is here too.">Primero lo profesional; si quieres conocer mi lado personal, también está aquí.</p>
-    <div class="choice-buttons">
-      <button class="choice-btn" id="btn-personal" type="button" aria-controls="panel-personal" aria-pressed="false" onclick="showPanel('personal', event)">
-        🙋 <span class="i18n" data-es="Personalmente" data-en="Personally">Personalmente</span>
-      </button>
-      <button class="choice-btn active" id="btn-work" type="button" aria-controls="panel-work" aria-pressed="true" onclick="showPanel('work', event)">
-        💼 <span class="i18n" data-es="Laboralmente" data-en="Professionally">Laboralmente</span>
-      </button>
-      <button class="choice-btn" id="btn-both" type="button" aria-controls="panel-both" aria-pressed="false" onclick="showPanel('both', event)">
-        ✨ <span class="i18n" data-es="Ambos" data-en="Both">Ambos</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- ABOUT PERSONAL -->
-  <div id="panel-personal" class="about-panel">
-    <div class="about-panel-text">
-      <p><span class="i18n" data-es="Soy de CDMX. Fuera del trabajo disfruto los videojuegos, la música, el fútbol y las historias con mundos bien construidos; soy fan de " data-en="I am from CDMX. Outside work I enjoy video games, music, football and stories with well-built worlds; I am a fan of ">Soy de CDMX. Fuera del trabajo disfruto los videojuegos, la música, el fútbol y las historias con mundos bien construidos; soy fan de </span><strong>Batman</strong>, <strong>Harry Potter</strong><span class="i18n" data-es=" y el " data-en=" and "> y el </span><strong>Real Madrid</strong>.</p>
-      <p><span class="i18n" data-es="También me gusta mantener este portafolio con un toque propio: música, detalles interactivos y una forma de mostrar que la tecnología también puede sentirse cercana." data-en="I also like keeping this portfolio with a personal touch: music, interactive details and a way to show that technology can also feel close.">También me gusta mantener este portafolio con un toque propio: música, detalles interactivos y una forma de mostrar que la tecnología también puede sentirse cercana.</span></p>
-    </div>
-    <div class="about-panel-img">
-      <img src="fotos_collage.webp" alt="Collage de fotos" loading="lazy" decoding="async">
-    </div>
-  </div>
-
-  <!-- ABOUT WORK -->
-  <div id="panel-work" class="about-panel reverse visible">
-    <div class="about-panel-text">
-      <p><span class="i18n" data-es="Soy Ingeniero de Software y Redes con una trayectoria construida desde telecomunicaciones, soporte avanzado, experiencia de cliente y operación real. Esa base técnica me permite traducir problemas del negocio en procesos, plataformas y mejoras digitales." data-en="I am a Software and Networks Engineer with a career built across telecommunications, advanced support, customer experience and real operations. That technical base helps me translate business problems into processes, platforms and digital improvements.">Soy Ingeniero de Software y Redes con una trayectoria construida desde telecomunicaciones, soporte avanzado, experiencia de cliente y operación real. Esa base técnica me permite traducir problemas del negocio en procesos, plataformas y mejoras digitales.</span></p>
-      <p><span class="i18n" data-es="Desde junio de 2025 soy " data-en="Since June 2025 I am ">Desde junio de 2025 soy </span><strong><span class="i18n" data-es="Gerente de Operaciones en Figou Telecom" data-en="Operations Manager at Figou Telecom">Gerente de Operaciones en Figou Telecom</span></strong><span class="i18n" data-es=", tras un ascenso interno en 4 meses desde la gerencia de Soporte Técnico de TI. Dirijo la operación de +10,000 líneas activas y la transformación digital de la compañía con un equipo híbrido de 10 personas + agentes de IA." data-en=", after an internal promotion in 4 months from the IT Technical Support management. I lead the operation of +10,000 active lines and the company's digital transformation with a hybrid team of 10 people + AI agents.">, tras un ascenso interno en 4 meses desde la gerencia de Soporte Técnico de TI. Dirijo la operación de +10,000 líneas activas y la transformación digital de la compañía con un equipo híbrido de 10 personas + agentes de IA.</span></p>
-      <p class="i18n" data-es="Llevé de cero a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, ciberseguridad y releases continuos." data-en="I took the new Figou app (iOS and Android) and the new web platform from zero to production: requirements, development, API integration, user and data migration, QA, cybersecurity and continuous releases.">Llevé de cero a producción la nueva app Figou (iOS y Android) y la nueva plataforma web: requerimientos, desarrollo, integración de APIs, migración de usuarios y datos, QA, ciberseguridad y releases continuos.</p>
-      <p class="i18n" data-es="Mi criterio se formó en el piso de operación: soporte N1/N2 en Totalplay, atención fintech para Nu, gerencia de soporte en el OMV One Cell —donde presentaba resultados a inversionistas— y la automatización con IA que redujo 40% los tiempos de atención en Figou. No diseño desde la teoría: diseño desde la operación real." data-en="My judgment was built on the operations floor: N1/N2 support at Totalplay, fintech customer care for Nu, support management at the MVNO One Cell — where I presented results to investors — and the AI automation that cut response times by 40% at Figou. I do not design from theory: I design from real operations.">Mi criterio se formó en el piso de operación: soporte N1/N2 en Totalplay, atención fintech para Nu, gerencia de soporte en el OMV One Cell —donde presentaba resultados a inversionistas— y la automatización con IA que redujo 40% los tiempos de atención en Figou. No diseño desde la teoría: diseño desde la operación real.</p>
-    </div>
-    <div class="about-panel-img cv-panel">
-      <!-- Pendiente: actualizar mi PDF del CV con el rol de Gerente de Operaciones y Transformación Digital y las métricas del timeline antes de compartir el sitio con reclutadores. -->
-      <div class="cv-viewer">
-        <div class="cv-viewer-header">
-          <span>CV</span>
-          <div class="cv-actions">
-            <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="cv-action i18n" data-es="Abrir" data-en="Open">Abrir</a>
-            <a href="CV_Brandon_Keymolent.pdf" download class="cv-action i18n" data-es="Descargar" data-en="Download">Descargar</a>
-          </div>
-        </div>
-        <object data="CV_Brandon_Keymolent.pdf#view=FitH" type="application/pdf" class="cv-frame">
-          <p>
-            <span class="i18n" data-es="Tu navegador no puede mostrar el PDF aqui." data-en="Your browser cannot display the PDF here.">Tu navegador no puede mostrar el PDF aqui.</span>
-            <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Abrir CV" data-en="Open CV">Abrir CV</a>
-          </p>
-        </object>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT BOTH -->
-  <div id="panel-both" class="about-panel">
-    <div class="about-panel-text">
-      <p><span class="i18n" data-es="Soy de CDMX, fan de " data-en="I'm from CDMX, a fan of ">Soy de CDMX, fan de </span><strong>Harry Potter</strong>, <strong>Batman</strong><span class="i18n" data-es=" y el " data-en=" and "> y el </span><strong>Real Madrid</strong><span class="i18n" data-es=". Vivo rodeado de buena música, videojuegos y un perro llamado Voldy. 🐶" data-en=". I live surrounded by good music, video games and a dog named Voldy. 🐶">. Vivo rodeado de buena música, videojuegos y un perro llamado Voldy. 🐶</span></p>
-      <p><span class="i18n" data-es="Profesionalmente, combino " data-en="Professionally, I combine ">Profesionalmente, combino </span><strong><span class="i18n" data-es="ingeniería de software, redes, operaciones telecom, investigación tecnológica, CRM, análisis operativo y mejora continua" data-en="software engineering, networks, telecom operations, technology research, CRM, operational analysis and continuous improvement">ingeniería de software, redes, operaciones telecom, investigación tecnológica, CRM, análisis operativo y mejora continua</span></strong><span class="i18n" data-es=" para resolver problemas reales dentro de plataformas, procesos y experiencia del cliente." data-en=" to solve real problems across platforms, processes and customer experience."> para resolver problemas reales dentro de plataformas, procesos y experiencia del cliente.</span></p>
-      <p class="i18n" data-es="Mi objetivo es crecer como perfil estratégico entre negocio y tecnología: alguien capaz de entender la operación, traducir problemas en soluciones digitales y coordinar equipos para ejecutar mejoras con criterio." data-en="My goal is to grow as a strategic profile between business and technology: someone who understands operations, translates problems into digital solutions and coordinates teams to execute improvements with judgment.">Mi objetivo es crecer como perfil estratégico entre negocio y tecnología: alguien capaz de entender la operación, traducir problemas en soluciones digitales y coordinar equipos para ejecutar mejoras con criterio.</p>
-    </div>
-    <div class="about-panel-img">
-      <img src="fotos_collage.webp" alt="Collage" loading="lazy" decoding="async">
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <h2><span class="i18n" data-es="Mis " data-en="My ">Mis </span><span class="green i18n" data-es="Habilidades" data-en="Skills">Habilidades</span></h2>
-    <p class="section-subtitle i18n" data-es="Habilidades agrupadas para lectura rápida de reclutadores y líderes del sector telecom/tecnología" data-en="Skills grouped for quick reading by recruiters and leaders in telecom/technology">Habilidades agrupadas para lectura rápida de reclutadores y líderes del sector telecom/tecnología</p>
-    <div class="skills-categories">
-      <article class="skill-category">
-        <h3 class="i18n" data-es="Gestión y liderazgo" data-en="Management and leadership">Gestión y liderazgo</h3>
-        <ul>
-          <li class="i18n" data-es="Liderazgo operativo" data-en="Operational leadership">Liderazgo operativo</li>
-          <li class="i18n" data-es="Product Operations" data-en="Product Operations">Product Operations</li>
-          <li class="i18n" data-es="Coordinación de equipos" data-en="Team coordination">Coordinación de equipos</li>
-          <li class="i18n" data-es="Gestión de proyectos" data-en="Project management">Gestión de proyectos</li>
-          <li class="i18n" data-es="Gestión de procesos" data-en="Process management">Gestión de procesos</li>
-          <li class="i18n" data-es="Seguimiento de incidencias" data-en="Incident follow-up">Seguimiento de incidencias</li>
-          <li class="i18n" data-es="Comunicación interna" data-en="Internal communication">Comunicación interna</li>
-          <li class="i18n" data-es="Mejora continua" data-en="Continuous improvement">Mejora continua</li>
-          <li class="i18n" data-es="Atención y retención de clientes" data-en="Customer care and retention">Atención y retención de clientes</li>
-        </ul>
-      </article>
-      <article class="skill-category">
-        <h3 class="i18n" data-es="Tecnología y desarrollo" data-en="Technology and development">Tecnología y desarrollo</h3>
-        <ul>
-          <li class="i18n" data-es="Investigación y desarrollo tecnológico" data-en="Technology research and development">Investigación y desarrollo tecnológico</li>
-          <li class="i18n" data-es="Ingeniería de software aplicada" data-en="Applied software engineering">Ingeniería de software aplicada</li>
-          <li class="i18n" data-es="Automatización" data-en="Automation">Automatización</li>
-          <li class="i18n" data-es="Análisis de datos" data-en="Data analysis">Análisis de datos</li>
-          <li>Python</li>
-          <li>CRM</li>
-          <li>APIs</li>
-          <li class="i18n" data-es="Desarrollo web" data-en="Web development">Desarrollo web</li>
-          <li class="i18n" data-es="Plataformas digitales" data-en="Digital platforms">Plataformas digitales</li>
-          <li class="i18n" data-es="Inteligencia artificial aplicada" data-en="Applied artificial intelligence">Inteligencia artificial aplicada</li>
-          <li class="i18n" data-es="Soporte técnico avanzado" data-en="Advanced Technical Support">Soporte técnico avanzado</li>
-        </ul>
-      </article>
-      <article class="skill-category">
-        <h3 class="i18n" data-es="Telecomunicaciones" data-en="Telecommunications">Telecomunicaciones</h3>
-        <ul>
-          <li class="i18n" data-es="Portabilidad" data-en="Portability">Portabilidad</li>
-          <li class="i18n" data-es="Recargas" data-en="Top-ups">Recargas</li>
-          <li>SIM/eSIM</li>
-          <li>APN</li>
-          <li>VoLTE</li>
-          <li>Roaming</li>
-          <li>Altán</li>
-          <li class="i18n" data-es="Redes y conectividad" data-en="Networks & Connectivity">Redes y conectividad</li>
-          <li class="i18n" data-es="Servicios móviles" data-en="Mobile services">Servicios móviles</li>
-          <li class="i18n" data-es="Experiencia de usuario telecom" data-en="Telecom user experience">Experiencia de usuario telecom</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <h2><span class="i18n" data-es="Certificaciones " data-en="Featured ">Certificaciones </span><span class="green i18n" data-es="destacadas" data-en="certifications">destacadas</span></h2>
-    <p class="section-subtitle i18n" data-es="Ocho certificaciones curadas que respaldan mi posicionamiento técnico, operativo y de liderazgo" data-en="Eight curated certifications that support my technical, operational and leadership positioning">Ocho certificaciones curadas que respaldan mi posicionamiento técnico, operativo y de liderazgo</p>
-    <div class="cert-featured-grid">
-      <a href="certificados/diploma-git-github.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
-        <span>🐙</span>
-        <strong class="i18n" data-es="Git y GitHub" data-en="Git & GitHub">Git y GitHub</strong>
-        <small class="i18n" data-es="Curso Profesional · Platzi" data-en="Professional Course · Platzi">Curso Profesional · Platzi</small>
-      </a>
-      <a href="certificados/diploma-frontend-developer.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
-        <span>🖥️</span>
-        <strong>Frontend Developer</strong>
-        <small>Platzi</small>
-      </a>
-      <a href="certificados/diploma-ingenieria2017.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+    <article id="achievements" class="achievement-inline">
+      <img src="platzi_top_student_2026.webp" alt="Platzi · Top Student 2026" loading="lazy" decoding="async" width="96" height="96">
+      <div><h3 class="i18n" data-es="Top Student México 2026" data-en="Top Student Mexico 2026">Top Student México 2026</h3><p class="i18n" data-es="Reconocido entre los 100 mejores estudiantes del país por Platzi." data-en="Recognized by Platzi among the top 100 students in Mexico.">Reconocido entre los 100 mejores estudiantes del país por Platzi.</p><a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver perfil de Platzi" data-en="View Platzi profile">Ver perfil de Platzi</span> <span aria-hidden="true">↗</span></a></div>
+    </article>
+    <div class="cert-featured-grid"><a href="certificados/diploma-ingenieria2017.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
         <span>🧩</span>
         <strong class="i18n" data-es="Fundamentos de Ingeniería de Software" data-en="Software Engineering Fundamentals">Fundamentos de Ingeniería de Software</strong>
         <small>Platzi</small>
       </a>
-      <a href="certificados/diploma-redes.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+<a href="certificados/diploma-redes.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
         <span>📡</span>
         <strong class="i18n" data-es="Redes Informáticas de Internet" data-en="Internet Computer Networks">Redes Informáticas de Internet</strong>
         <small>Platzi</small>
       </a>
-      <a href="certificados/diploma-mobile-first-2020.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+<a href="certificados/diploma-comunicacion-equipos.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+        <span>🤝</span>
+        <strong class="i18n" data-es="Comunicación Efectiva para Equipos" data-en="Effective Team Communication">Comunicación Efectiva para Equipos</strong>
+        <small>Platzi</small>
+      </a></div>
+    <details class="disclosure" ><summary><span class="i18n" data-es="Ver más certificados" data-en="View more certificates">Ver más certificados</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="cert-featured-grid"><a href="certificados/diploma-git-github.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+        <span>🐙</span>
+        <strong class="i18n" data-es="Git y GitHub" data-en="Git & GitHub">Git y GitHub</strong>
+        <small class="i18n" data-es="Curso Profesional · Platzi" data-en="Professional Course · Platzi">Curso Profesional · Platzi</small>
+      </a>
+<a href="certificados/diploma-frontend-developer.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+        <span>🖥️</span>
+        <strong>Frontend Developer</strong>
+        <small>Platzi</small>
+      </a>
+<a href="certificados/diploma-mobile-first-2020.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
         <span>📱</span>
         <strong>Responsive Design: Mobile First</strong>
         <small>Platzi</small>
       </a>
-      <a href="certificados/diploma-comunicacion-equipos.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
-        <span>🤝</span>
-        <strong class="i18n" data-es="Comunicación Efectiva para Equipos" data-en="Effective Team Communication">Comunicación Efectiva para Equipos</strong>
-        <small>Platzi</small>
-      </a>
-      <a href="certificados/constancia_brandon_keymolent_olvera.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+<a href="certificados/constancia_brandon_keymolent_olvera.pdf" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
         <span>💼</span>
         <strong class="i18n" data-es="Rescate Financiero Empresarial" data-en="Corporate Financial Recovery">Rescate Financiero Empresarial</strong>
         <small class="i18n" data-es="Análisis y negocios" data-en="Analysis and business">Análisis y negocios</small>
       </a>
-      <a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
+<a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="cert-featured-card">
         <span>🇬🇧</span>
         <strong class="i18n" data-es="Inglés B2" data-en="English B2">Inglés B2</strong>
         <small>Platzi</small>
-      </a>
-    </div>
-    <p class="certifications-platzi">
-      <span class="i18n" data-es="+25 certificaciones adicionales en programación, herramientas y habilidades blandas → " data-en="+25 additional certifications in programming, tools and soft skills → ">+25 certificaciones adicionales en programación, herramientas y habilidades blandas → </span><a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="i18n" data-es="Ver perfil en Platzi" data-en="View Platzi profile">Ver perfil en Platzi</a>
-    </p>
+      </a></div><a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Más de 25 cursos adicionales en Platzi" data-en="More than 25 additional courses on Platzi">Más de 25 cursos adicionales en Platzi</span></a></div></details>
   </section>
 
-  <div class="section-divider"></div>
-
-  <!-- OPPORTUNITIES -->
-  <section id="opportunities">
-    <h2><span class="i18n" data-es="Tipo de oportunidades " data-en="Opportunities ">Tipo de oportunidades </span><span class="green i18n" data-es="que busco" data-en="I am looking for">que busco</span></h2>
-    <p class="section-subtitle i18n" data-es="Abierto a colaborar donde operación, tecnología e innovación se conecten para escalar resultados" data-en="Open to collaborating where operations, technology and innovation connect to scale results">Abierto a colaborar donde operación, tecnología e innovación se conecten para escalar resultados</p>
-    <div class="opportunities-card">
-      <p class="i18n" data-es="Me interesan oportunidades donde pueda aportar experiencia operativa, visión tecnológica, ingeniería de software, redes y mejora de procesos en empresas que construyen servicios digitales, telecomunicaciones o productos con alto componente operativo." data-en="I am interested in opportunities where I can contribute operational experience, technology vision, software engineering, networks and process improvement in companies building digital services, telecommunications or products with a strong operational component.">Me interesan oportunidades donde pueda aportar experiencia operativa, visión tecnológica, ingeniería de software, redes y mejora de procesos en empresas que construyen servicios digitales, telecomunicaciones o productos con alto componente operativo.</p>
-      <div class="opportunity-tags" role="group" aria-label="Áreas de oportunidad profesional" data-aria-es="Áreas de oportunidad profesional" data-aria-en="Professional opportunity areas">
-        <span class="i18n" data-es="Telecomunicaciones" data-en="Telecommunications">Telecomunicaciones</span>
-        <span class="i18n" data-es="Operaciones tecnológicas" data-en="Technology operations">Operaciones tecnológicas</span>
-        <span>Product Operations</span>
-        <span class="i18n" data-es="Innovación tecnológica" data-en="Technology innovation">Innovación tecnológica</span>
-        <span class="i18n" data-es="Automatización" data-en="Automation">Automatización</span>
-        <span class="i18n" data-es="IA aplicada" data-en="Applied AI">IA aplicada</span>
-        <span class="i18n" data-es="Transformación digital" data-en="Digital transformation">Transformación digital</span>
-        <span class="i18n" data-es="Escalamiento de procesos" data-en="Process scaling">Escalamiento de procesos</span>
-        <span class="i18n" data-es="Experiencia de cliente" data-en="Customer experience">Experiencia de cliente</span>
-        <span class="i18n" data-es="Negocio + tecnología" data-en="Business + technology">Negocio + tecnología</span>
-        <span class="i18n" data-es="Redes y servicios tecnológicos" data-en="Networks and technology services">Redes y servicios tecnológicos</span>
-      </div>
-      <div class="opportunities-actions">
-        <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary i18n" data-es="Ver CV ejecutivo" data-en="View executive CV">Ver CV ejecutivo</a>
-        <a href="#projects" class="btn-outline i18n" data-es="Ver proyectos" data-en="View projects">Ver proyectos</a>
-        <a href="https://mx.linkedin.com/in/brandonkeymolent" target="_blank" rel="noopener noreferrer" class="btn-outline i18n" data-es="Contactar por LinkedIn" data-en="Contact on LinkedIn">Contactar por LinkedIn</a>
-      </div>
+  <section id="contact" class="reading-section">
+    <div class="section-heading"><span class="section-number" aria-hidden="true">05</span><div><h2 class="i18n" data-es="¿Hablamos?" data-en="Let’s talk">¿Hablamos?</h2><p class="section-intro i18n" data-es="Abierto a proyectos de operaciones, telecom y producto digital." data-en="Open to projects in operations, telecom and digital product.">Abierto a proyectos de operaciones, telecom y producto digital.</p></div></div>
+    <div class="contact-actions">
+      <a href="mailto:contactobrandonkey@gmail.com" class="btn-primary"><span class="i18n" data-es="Escríbeme" data-en="Email me">Escríbeme</span> <span aria-hidden="true">↗</span></a>
+      <a href="https://mx.linkedin.com/in/brandonkeymolent" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn</a>
+      <a href="CV_Brandon_Keymolent.pdf" download class="text-link"><span class="i18n" data-es="Descargar CV" data-en="Download résumé">Descargar CV</span></a>
     </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- SECCIÓN: LABORATORIO Y APRENDIZAJE CONTINUO (nueva, discreta) -->
-  <section id="lab">
-    <h2><span class="i18n" data-es="Laboratorio y " data-en="Lab & ">Laboratorio y </span><span class="green i18n" data-es="aprendizaje continuo" data-en="continuous learning">aprendizaje continuo</span></h2>
-    <p class="section-subtitle i18n" data-es="Proyectos personales con los que practico frontend, lógica y producto" data-en="Personal projects where I practice frontend, logic and product">Proyectos personales con los que practico frontend, lógica y producto</p>
-    <div class="projects-grid lab-grid">
-
-      <!-- Portafolio Web -->
-      <div class="project-card">
-        <div class="project-card-header"></div>
-        <div class="project-card-body">
-          <div class="project-card-top">
-            <span class="project-emoji">🌐</span>
-            <div class="project-card-links">
-              <a href="https://github.com/xbrandon6196x/Portafolio_WEB" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
-                <img src="github_icon.png" alt="GitHub" loading="lazy" decoding="async">
-              </a>
-            </div>
-          </div>
-          <h3><span class="i18n" data-es="Portafolio Web" data-en="Web Portfolio">Portafolio Web</span></h3>
-          <p class="i18n" data-es="Plataforma personal para comunicar posicionamiento profesional, experiencia, proyectos y aprendizaje continuo. Incluye diseño responsivo, modo oscuro, multilenguaje y elementos interactivos." data-en="Personal platform to communicate professional positioning, experience, projects and continuous learning. It includes responsive design, dark mode, multilingual support and interactive elements.">Plataforma personal para comunicar posicionamiento profesional, experiencia, proyectos y aprendizaje continuo. Incluye diseño responsivo, modo oscuro, multilenguaje y elementos interactivos.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Batatabit -->
-      <div class="project-card">
-        <div class="project-card-header header-batatabit"></div>
-        <div class="project-card-body">
-          <div class="project-card-top">
-            <span class="project-emoji">₿</span>
-            <div class="project-card-links">
-              <a href="https://github.com/xbrandon6196x/batatabit" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
-                <img src="github_icon.png" alt="GitHub" loading="lazy" decoding="async">
-              </a>
-              <a href="https://batatabit-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link project-link-web" title="Ver sitio">🔗</a>
-            </div>
-          </div>
-          <h3>Batatabit</h3>
-          <p class="i18n" data-es="Landing mobile first orientada a producto digital. Refuerza maquetación responsive, jerarquía visual y presentación clara de información para usuarios." data-en="Mobile-first landing page focused on a digital product. It reinforces responsive layout, visual hierarchy and clear information presentation for users.">Landing mobile first orientada a producto digital. Refuerza maquetación responsive, jerarquía visual y presentación clara de información para usuarios.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">📱 Mobile First</span>
-          </div>
-          <a href="https://batatabit-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-visit-site">
-            🌐 <span class="i18n" data-es="Visitar sitio" data-en="Visit site">Visitar sitio</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Monstermon -->
-      <div class="project-card">
-        <div class="project-card-header"></div>
-        <div class="project-card-body">
-          <div class="project-card-top">
-            <span class="project-emoji">👾</span>
-            <div class="project-card-links">
-              <a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="project-link" title="GitHub">
-                <img src="github_icon.png" alt="GitHub" loading="lazy" decoding="async">
-              </a>
-            </div>
-          </div>
-          <h3>Monstermon</h3>
-          <p class="i18n" data-es="Juego web desarrollado con lógica en JavaScript, estados interactivos y experiencia visual. Refuerza pensamiento algorítmico, eventos y control de flujo." data-en="Web game built with JavaScript logic, interactive states and a visual experience. It reinforces algorithmic thinking, events and flow control.">Juego web desarrollado con lógica en JavaScript, estados interactivos y experiencia visual. Refuerza pensamiento algorítmico, eventos y control de flujo.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span><span class="project-tag">🎮 <span class="i18n" data-es="Juego" data-en="Game">Juego</span></span>
-          </div>
-          <button class="btn-play-game" type="button" onclick="abrirJuego()" >
-            🕹️ <span class="i18n" data-es="¡Jugar ahora!" data-en="Play now!">¡Jugar ahora!</span>
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="section-divider"></div>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2><span class="i18n" data-es="Vamos a " data-en="Let's ">Vamos a </span><span class="green i18n" data-es="colaborar" data-en="collaborate">colaborar</span></h2>
-    <p class="section-subtitle i18n" data-es="Estoy abierto a conversaciones profesionales, colaboración tecnológica y oportunidades de crecimiento en telecomunicaciones, operaciones, producto e innovación" data-en="I'm open to professional conversations, technology collaboration and growth opportunities in telecommunications, operations, product and innovation">Estoy abierto a conversaciones profesionales, colaboración tecnológica y oportunidades de crecimiento en telecomunicaciones, operaciones, producto e innovación</p>
-    <div class="contact-wrapper">
-      <div class="contact-info">
-        <p class="i18n" data-es="Si tu empresa necesita escalar operaciones tecnológicas, automatizar procesos críticos o conectar negocio, telecom e IA con la experiencia de cliente, podemos colaborar." data-en="If your company needs to scale technology operations, automate critical processes or connect business, telecom and AI with customer experience, we can collaborate.">Si tu empresa necesita escalar operaciones tecnológicas, automatizar procesos críticos o conectar negocio, telecom e IA con la experiencia de cliente, podemos colaborar.</p>
-        <div class="contact-links">
-          <a href="mailto:contactobrandonkey@gmail.com" class="contact-link">
-            <span class="contact-icon">✉️</span> contactobrandonkey@gmail.com
-          </a>
-          <!-- Pendiente: actualizar mi PDF del CV con el rol de Gerente de Operaciones y Transformación Digital y las métricas del timeline antes de compartir el sitio con reclutadores. -->
-          <a href="CV_Brandon_Keymolent.pdf" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <span class="contact-icon">📄</span> <span class="i18n" data-es="Ver CV ejecutivo" data-en="View executive CV">Ver CV ejecutivo</span>
-          </a>
-          <a href="https://mx.linkedin.com/in/brandonkeymolent" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="linkedin_icon.png" alt="LinkedIn" loading="lazy" decoding="async"> <span class="i18n" data-es="Contactar por LinkedIn" data-en="Contact on LinkedIn">Contactar por LinkedIn</span>
-          </a>
-          <a href="https://github.com/xbrandon6196x" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="github_icon.png" alt="GitHub" loading="lazy" decoding="async"> <span class="i18n" data-es="Ver GitHub" data-en="View GitHub">Ver GitHub</span>
-          </a>
-          <a href="https://www.instagram.com/brandkeytrouble/" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="instagram_icon.png" alt="Instagram" loading="lazy" decoding="async"> Instagram
-          </a>
-          <a href="https://platzi.com/p/xbrandon6196x/" target="_blank" rel="noopener noreferrer" class="contact-link">
-            <img src="platzi_logo_icon.png" alt="Platzi" loading="lazy" decoding="async"> Platzi
-          </a>
-        </div>
-      </div>
-    </div>
+    <div class="contact-secondary"><a href="mailto:contactobrandonkey@gmail.com">contactobrandonkey@gmail.com</a><a href="https://github.com/xbrandon6196x" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/brandkeytrouble/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    <details class="disclosure" id="about"><summary><span class="i18n" data-es="Un poco más sobre mí" data-en="A little more about me">Un poco más sobre mí</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="personal-profile"><div><p class="i18n" data-es="Soy de CDMX. Me gustan la música, los videojuegos, Harry Potter, Batman y el Real Madrid. Mi compañero de aventuras es Voldy, mi perro." data-en="I’m from Mexico City. I enjoy music, video games, Harry Potter, Batman and Real Madrid. My adventure companion is my dog Voldy.">Soy de CDMX. Me gustan la música, los videojuegos, Harry Potter, Batman y el Real Madrid. Mi compañero de aventuras es Voldy, mi perro.</p></div><img src="fotos_collage.webp" alt="Brandon Keymolent · Voldy" loading="lazy" decoding="async"></div></div></details>
   </section>
 
   <!-- MUSIC PLAYER -->
@@ -998,6 +431,6 @@
   </div>
 </div>
 
-<script src="JS/main.js?v=20260711-features-001-002"></script>
+<script src="JS/main.js?v=20260917-lectura-simple"></script>
 </body>
 </html>

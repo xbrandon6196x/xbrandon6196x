@@ -261,32 +261,23 @@ function applyLang(lang) {
 }
 
 
-// ── ABOUT PANELS ──────────────────────────────
-// "Laboralmente" is shown by default so the portfolio leads with professional context.
-function showPanel(type, e) {
-  ['personal', 'work', 'both'].forEach(id => {
-    document.getElementById('panel-' + id).classList.remove('visible');
-  });
-
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.classList.remove('active');
-    b.setAttribute('aria-pressed', 'false');
-  });
-
-  document.getElementById('panel-' + type).classList.add('visible');
-
-  // Mark the button that was clicked as active
-  const btn = document.getElementById('btn-' + type);
-  if (btn) {
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed', 'true');
+// ── ANCLAS EN CONTENIDO DESPLEGABLE ────────────
+function revelarDestino() {
+  let id;
+  try { id = decodeURIComponent(window.location.hash.slice(1)); }
+  catch { return; }
+  const destino = document.getElementById(id);
+  if (!destino) return;
+  let detalle = destino.closest('details');
+  let revelado = false;
+  while (detalle) {
+    if (!detalle.open) { detalle.open = true; revelado = true; }
+    detalle = detalle.parentElement.closest('details');
   }
-
-  setTimeout(() => {
-    document.getElementById('panel-' + type)
-      .scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 50);
+  if (revelado) destino.scrollIntoView({ block: 'start' });
 }
+window.addEventListener('hashchange', revelarDestino);
+revelarDestino();
 
 
 // ── MUSIC PLAYER ──────────────────────────────

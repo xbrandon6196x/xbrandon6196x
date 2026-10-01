@@ -17,6 +17,16 @@ de nada.
 | **Loops** | Bucles autónomos con freno | `/arregla-checks` (presupuesto 5 iteraciones, prohibido debilitar checks) · reglas de loop en `guia-ejecucion.md` |
 | **Seguridad** | No publicar lo que no debe ser público | `docs/checklist-seguridad.md` · `.gitignore` · escaneo bloqueante en `/deploy-check` |
 
+## Continuidad en Codex
+
+`AGENTS.md` contiene las mismas reglas que `CLAUDE.md`, como prevé el bootstrap.
+Las guías, skills, specs y bitácoras existentes siguen siendo la referencia. En
+Codex se siguen los pasos de los comandos documentados aunque los atajos de Claude
+no estén registrados como comandos de la aplicación.
+
+La simplificación de lectura se documenta en
+`spec/features/006-lectura-simplificada/`: spec → plan → tasks → revisión independiente.
+
 ## Comandos disponibles
 
 | Comando | Cuándo usarlo |
