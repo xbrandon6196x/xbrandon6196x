@@ -301,6 +301,10 @@ let isPlaying = false;
 music.volume  = 0.1;
 
 playBtn.addEventListener('click', togglePlay);
+const personalDetails = document.getElementById('about');
+personalDetails.addEventListener('toggle', () => {
+  if (!personalDetails.open) music.pause();
+});
 
 function setMusicButton(playing) {
   isPlaying = playing;

@@ -33,3 +33,4 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 | # | Feature | Descripción | Riesgo | Estado |
 |---|---------|-------------|--------|--------|
 | 007 | Portada y trayectoria de NEXO BK | Presentar el rol actual, tres proyectos y la experiencia previa en Figou. Ver spec/features/007-portada-nexo-bk. | Medio | Hecha |
+| 008 | Portafolio ejecutivo | Estructura bilingüe priorizada para clientes, aliados y prensa. Ver spec/features/008-portafolio-ejecutivo. | Medio | Hecha |
