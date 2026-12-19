@@ -27,3 +27,9 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
   veredicto «verde» no distingue errores nuevos de viejos.
 - Nuevas ideas entran aquí ANTES de implementarse (una fila + posición
   según riesgo/valor), no directo al código.
+
+## Perfil actual
+
+| # | Feature | Descripción | Riesgo | Estado |
+|---|---------|-------------|--------|--------|
+| 007 | Portada y trayectoria de NEXO BK | Presentar el rol actual, tres proyectos y la experiencia previa en Figou. Ver spec/features/007-portada-nexo-bk. | Medio | Hecha |

@@ -1,8 +1,8 @@
 # Portafolio Web | Brand Keymolent
 
-Portafolio personal de Brandon Keymolent Olvera, Ingeniero de Software y Redes y Gerente de Operaciones y Transformación Digital en Figou Telecom, con 7+ años de experiencia en operaciones de cliente y telecom, soporte técnico avanzado, automatización con IA y producto digital.
+Portafolio bilingüe de Brand Keymolent, fundador de NEXO BK, empresa mexicana de desarrollo de apps, videojuegos y soluciones tecnológicas.
 
-El sitio presenta mi perfil profesional, proyectos, habilidades, certificaciones, CV descargable, enlaces de contacto y un juego integrado llamado Monstermon.
+El sitio presenta Mi Ruta MX, Punto de Venta Periquita y Poliana Mexicana, además de mi trayectoria profesional, el caso de Figou Telecom, certificaciones, contacto y el minijuego Monstermon.
 
 ## Vista General
 
@@ -30,7 +30,6 @@ El sitio presenta mi perfil profesional, proyectos, habilidades, certificaciones
 ├── JS/
 │   └── main.js
 ├── certificados/
-├── CV_Brandon_Keymolent.pdf
 └── assets de imágenes, iconos y audio
 ```
 

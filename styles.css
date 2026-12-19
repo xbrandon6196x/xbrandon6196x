@@ -1822,8 +1822,10 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
     padding-top: 92px;
     padding-bottom: 128px;
     transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
   }
-  .sidebar.active { transform: translateX(0); z-index: 1003; }
+  .sidebar.active { transform: translateX(0); visibility: visible; z-index: 1003; }
   .sidebar ul li a,
   .sidebar ul li button {
     min-height: 74px;
@@ -2160,4 +2162,95 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
   .achievement-inline p { font-size: 0.84rem; }
   .personal-profile img { max-width: 280px; }
   .contact-actions .btn-primary, .contact-actions .btn-outline { padding: 12px 18px; font-size: 0.9rem; }
+}
+
+/* Contenido de NEXO BK con los componentes visuales del portafolio. */
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nexo-logo {
+  display: block;
+  flex: none;
+}
+
+.nexo-logo img {
+  display: block;
+  width: 116px;
+  height: auto;
+}
+
+.nexo-logo .nexo-logo-dark,
+[data-theme="dark"] .nexo-logo-light { display: none; }
+
+[data-theme="dark"] .nexo-logo .nexo-logo-dark { display: block; }
+
+.hero-brand .hero-motto {
+  margin: 0;
+  color: var(--green);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.featured-project > p + p { margin-top: 12px; }
+.featured-project > .text-link { margin-top: 12px; }
+.project-platforms { margin-top: 18px; }
+.project-platforms span { display: block; color: var(--muted); font-size: 0.77rem; }
+.current-role .role-period { font-weight: 500; }
+
+.figou-role {
+  margin-top: 18px;
+  scroll-margin-top: 88px;
+}
+
+.figou-role .role-note { margin-top: 12px; }
+.project-case { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.project-case .project-tags { margin: 14px 0 8px; }
+.project-case .case-block h5 { margin-bottom: 4px; font-size: 0.9rem; }
+.project-case .case-block + .case-block { margin-top: 14px; }
+
+.figou-results-link { margin-top: 12px; }
+
+#stats.career-summary { padding-top: 36px; }
+
+.career-summary-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.career-summary h2 {
+  color: var(--text);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+
+.career-summary h3 {
+  color: var(--text);
+  font-size: 1.05rem;
+  margin: 22px 0 6px;
+}
+
+.career-summary .stats-bar { margin-top: 20px; }
+
+.career-summary-achievement {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 24px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .hero-brand { justify-content: center; }
+  #stats.career-summary { padding-top: 28px; }
+  .career-summary .stat-item { padding: 0 4px; }
+  .career-summary .stat-number { font-size: clamp(1.13rem, 5vw, 1.5rem); }
 }
