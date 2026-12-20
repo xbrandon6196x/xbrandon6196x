@@ -2107,9 +2107,7 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .expertise-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
 .expertise-number { display: block; color: var(--green); font-size: 0.8rem; margin-bottom: 16px; }
 .expertise-grid h3 { font-size: 1.1rem; margin-bottom: 12px; }
-.education-summary { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 30px; }
-.education-summary h3 { font-size: 1.08rem; margin-bottom: 8px; line-height: 1.5; }
-.education-summary p, .achievement-inline p { color: var(--muted); line-height: 1.7; font-size: 0.9rem; }
+.achievement-inline p { color: var(--muted); line-height: 1.7; font-size: 0.9rem; }
 .achievement-inline { display: flex; align-items: center; gap: 24px; padding: 22px; background: var(--green-light); border-radius: 14px; margin-bottom: 30px; scroll-margin-top: 88px; }
 .achievement-inline img { object-fit: contain; flex-shrink: 0; border-radius: 8px; }
 .achievement-inline h3 { font-size: 1.08rem; margin-bottom: 6px; }
@@ -2158,7 +2156,7 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
   .section-heading { gap: 12px; margin-bottom: 24px; }
   .section-heading h2 { font-size: 1.55rem; }
   .section-intro { font-size: 0.9rem; }
-  .featured-grid, .lab-projects, .expertise-grid, .education-summary, .personal-profile { grid-template-columns: 1fr; }
+  .featured-grid, .lab-projects, .expertise-grid, .personal-profile { grid-template-columns: 1fr; }
   .reading-card { padding: 22px; }
   .reading-card h3 { font-size: 1.2rem; }
   .expertise-grid { gap: 24px; }
@@ -2298,7 +2296,9 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .course-list a { min-width: 0; }
 .course-list time { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
 .course-group + .course-group { margin-top: 22px; }
-.separate-credentials { margin: 24px 0 0; }
+.university-card .university-label { margin-bottom: 6px; color: var(--green); font-weight: 700; }
+.university-card h3 { margin-bottom: 6px; font-size: clamp(1.35rem, 2.8vw, 1.85rem); }
+.university-card strong { color: var(--text); }
 
 @media (max-width: 900px) {
   .course-list li { flex-wrap: wrap; gap: 0 12px; }

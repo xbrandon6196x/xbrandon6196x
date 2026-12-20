@@ -36,3 +36,4 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 | 008 | Portafolio ejecutivo | Estructura bilingüe priorizada para clientes, aliados y prensa. Ver spec/features/008-portafolio-ejecutivo. | Medio | Hecha |
 | 009 | Portada móvil y caso Figou | Compactar portada, reconocer trayectoria desde 2017 y priorizar caso Figou. Ver spec/features/009-portada-movil-figou. | Bajo | Hecha |
 | 010 | Formación e historia personal | Mostrar las credenciales documentadas y narrar la trayectoria profesional. Ver spec/features/010-formacion-e-historia. | Bajo | Hecha |
+| 011 | Formación universitaria y Poliana | Destacar la carrera e integrar la versión web de Poliana en la ficha existente. Ver spec/features/011-formacion-poliana. | Bajo | En verificación |

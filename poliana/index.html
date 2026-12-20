@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poliana Mexicana — Juego de mesa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ PANTALLA INICIAL ============ -->
+  <section id="pantalla-inicio" class="pantalla">
+    <div class="cuadro-inicio">
+      <header class="encabezado-inicio">
+        <span class="emblema-solar" aria-hidden="true"></span>
+        <h1 class="titulo">Poliana <span>Mexicana</span></h1>
+        <p class="subtitulo">Juego de mesa para 2 a 4 jugadores</p>
+      </header>
+
+      <div class="config-inicio">
+        <div class="campo">
+          <label>Modo de juego</label>
+          <div class="botones-modo">
+            <button class="btn-modo activo" data-modo="hotseat">👥 Local (2-4 jugadores)</button>
+            <button class="btn-modo" data-modo="ai">🤖 Contra la máquina</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Número de jugadores</label>
+          <div class="botones-num">
+            <button class="btn-num activo" data-num="2">2</button>
+            <button class="btn-num" data-num="3">3</button>
+            <button class="btn-num" data-num="4">4</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Jugadores</label>
+          <div id="lista-jugadores"></div>
+        </div>
+
+        <div class="campo reglas-inicio">
+          <label for="reglas">Reglas de la mesa</label>
+          <select id="reglas" aria-describedby="detalle-reglas">
+            <option value="policias">Cinco fichas con policías</option>
+            <option value="familiar">Cuatro fichas</option>
+          </select>
+          <p id="detalle-reglas" class="nota"></p>
+        </div>
+        <div class="campo botones-inicio">
+          <button id="btn-comenzar" class="btn-primario">¡A jugar!</button>
+          <button id="btn-continuar" class="btn-secundario oculto">Continuar partida</button>
+          <button id="btn-continuar-anterior" class="btn-secundario oculto">Continuar en el tablero anterior</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANTALLA DE JUEGO ============ -->
+  <section id="pantalla-juego" class="pantalla oculto">
+    <div class="contenedor-juego">
+      <!-- Tablero SVG -->
+      <div class="zona-tablero">
+        <svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tablero de Poleana"></svg>
+        <!-- Botonera flotante sobre el tablero (spec 001) -->
+        <div class="botonera-flotante">
+          <button id="btn-menu-flot" class="btn-flot" title="Menú principal">↩</button>
+          <button id="btn-lanzar-flot" class="btn-flot primario">🎲 Lanzar</button>
+        </div>
+      </div>
+
+      <!-- Panel lateral -->
+      <aside class="panel">
+        <div id="variante-activa" class="variante-activa"></div>
+        <div id="turno-actual" class="turno-actual">Turno: <span></span></div>
+
+        <div class="panel-dados">
+          <div class="dados-num">
+            <span id="dado-a">–</span>
+            <span id="dado-b">–</span>
+          </div>
+          <button id="btn-lanzar" class="btn-primario">🎲 Lanzar dados</button>
+        </div>
+
+        <div id="zona-dados-chips" class="zona-chips"></div>
+
+        <div id="acciones-mx" class="acciones-mx"></div>
+
+        <div id="mensaje-flash" class="mensaje-flash" role="status"></div>
+
+        <div class="marcador">
+          <h3>Fichas en meta</h3>
+          <div id="marcador-meta" class="marcador-meta"></div>
+        </div>
+
+        <div class="bitacora">
+          <h3>Bitácora</h3>
+          <ul id="log"></ul>
+        </div>
+
+        <button id="btn-menu" class="btn-secundario">↩ Menú principal</button>
+      </aside>
+    </div>
+
+    <!-- Overlay ganador -->
+    <div id="overlay-ganador" class="overlay oculto">
+      <div class="cuadro-ganador" role="dialog" aria-modal="true" aria-labelledby="texto-ganador">
+        <span class="emblema-solar" aria-hidden="true"></span>
+        <h2 id="texto-ganador">¡Ganó!</h2>
+        <button id="btn-revancha" class="btn-primario">Revancha</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
