@@ -2050,7 +2050,11 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .compact-hero .hero-role { color: var(--green); font-size: clamp(1.1rem, 1.6vw, 1.45rem); font-weight: 600; line-height: 1.4; }
 .compact-hero .hero-lead { max-width: 56ch; font-weight: 400; font-size: 1.05rem; }
 .compact-hero .hero-actions { margin-top: 28px; gap: 12px; }
-.compact-hero .hero-location { margin-top: 24px; margin-bottom: 0; font-size: 0.82rem; color: var(--muted); }
+.compact-hero .hero-experience { margin-bottom: 8px; color: var(--text); font-weight: 700; }
+.hero-heading .hero-role { margin-bottom: 14px; }
+.compact-hero .hero-brand { margin-top: 18px; }
+.hero-recognition.achievement-inline { max-width: 480px; margin: 18px 0 0; padding: 10px 14px; gap: 12px; }
+.hero-recognition img { width: 55px; height: 55px; }
 .compact-hero .hero-image { flex: 0 1 310px; width: 310px; min-height: 0; max-width: 310px; }
 .compact-hero .hero-image img { display: block; width: 100%; height: auto; border-radius: 24px; }
 #stats.compact-stats { padding: 0 64px 44px; background: var(--bg); }
@@ -2128,13 +2132,24 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 [data-theme="dark"] .ambient-snake { opacity: 0.13; }
 
 @media (max-width: 900px) {
-  .compact-hero { padding: 100px 24px 36px; gap: 28px; min-height: 0; }
-  .compact-hero .hero-image { order: -1; flex: 0 0 auto; width: 156px; max-width: 156px; }
-  .compact-hero h1 { font-size: 2.7rem; }
-  .compact-hero .hero-tag { font-size: 0.62rem; padding: 6px 10px; }
-  .compact-hero .hero-role { font-size: 1.15rem; }
-  .compact-hero .hero-lead { font-size: 0.98rem; margin-left: auto; margin-right: auto; }
-  .compact-hero .hero-actions a { padding: 12px 18px; font-size: 0.88rem; }
+  .compact-hero { min-height: 0; padding: 88px 20px 26px; gap: 0; text-align: left; }
+  .compact-hero .hero-text { width: 100%; }
+  .compact-hero .hero-heading { min-height: 102px; padding-right: 88px; }
+  .compact-hero .hero-image { position: absolute; top: 93px; right: 20px; width: 76px; max-width: 76px; }
+  .compact-hero .hero-image img { border-radius: 14px; }
+  .compact-hero h1 { font-size: clamp(1.9rem, 8vw, 2.55rem); line-height: 0.99; margin-bottom: 7px; }
+  .compact-hero .hero-tag { font-size: 0.58rem; padding: 4px 8px; margin-bottom: 9px; }
+  .compact-hero .hero-role { font-size: 1rem; margin: 0 0 10px; }
+  .compact-hero .hero-experience,
+  .compact-hero .hero-lead { font-size: 0.94rem; line-height: 1.45; margin-bottom: 9px; }
+  .compact-hero .hero-actions { justify-content: flex-start; margin-top: 13px; gap: 8px 10px; }
+  .compact-hero .hero-actions a { padding: 10px 13px; font-size: 0.86rem; }
+  .compact-hero .hero-actions .text-link { padding: 10px 0; }
+  .hero-recognition.achievement-inline { margin-top: 10px; padding: 9px 10px; gap: 9px; }
+  .hero-recognition img { width: 44px; height: 44px; }
+  .hero-recognition h2 { font-size: 0.89rem; line-height: 1.3; margin-bottom: 2px; }
+  .hero-recognition p { font-size: 0.78rem; line-height: 1.35; margin: 0; }
+  .hero-recognition .text-link { font-size: 0.78rem; margin-top: 3px; }
   #stats.compact-stats { padding: 0 20px 34px; }
   .compact-stats .stat-item { padding: 0 8px; }
   .compact-stats .stat-number { font-size: 1.5rem; }
@@ -2198,10 +2213,6 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .project-platforms span { display: block; color: var(--muted); font-size: 0.77rem; }
 .current-role .role-period { font-weight: 500; }
 
-.recognition.reading-section { padding-top: 22px; padding-bottom: 22px; }
-.recognition .achievement-inline { margin-bottom: 0; }
-.recognition h2 { font-size: 1.08rem; margin-bottom: 6px; }
-
 .executive-case .case-lead {
   color: var(--text);
   font-size: 1.18rem;
@@ -2209,6 +2220,7 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
   margin-bottom: 12px;
 }
 
+.executive-case .section-intro + .section-intro { margin-top: 8px; }
 .executive-case .role-period { display: block; margin-bottom: 10px; }
 .executive-case .case-block h3 { margin-bottom: 4px; font-size: 0.95rem; }
 .executive-case .case-block + .case-block { margin-top: 14px; }
@@ -2237,7 +2249,44 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 #press, #mi-ruta-mx { scroll-margin-top: 88px; }
 
 @media (max-width: 900px) {
-  .hero-brand { justify-content: center; }
+  .compact-hero .hero-brand { margin-top: 14px; }
   .case-metrics .stat-item { padding: 0 4px; }
   .case-metrics .stat-number { font-size: clamp(1.13rem, 5vw, 1.5rem); }
+}
+
+.story-card {
+  display: grid;
+  gap: 20px;
+}
+
+.story-card article { max-width: 78ch; }
+.story-card article h3 { margin-bottom: 6px; }
+.story-card article + article { border-top: 1px solid var(--border); padding-top: 18px; }
+.story-card .executive-links { margin-top: 0; }
+
+.course-card { margin-top: 18px; scroll-margin-top: 88px; }
+.course-card h4 { margin-bottom: 6px; }
+.course-card > .text-link { margin-top: 10px; }
+
+.course-list {
+  display: grid;
+  list-style: none;
+  margin: 10px 0 0;
+}
+
+.course-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-list a { min-width: 0; }
+.course-list time { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+.course-group + .course-group { margin-top: 22px; }
+
+@media (max-width: 900px) {
+  .course-list li { flex-wrap: wrap; gap: 0 12px; }
 }

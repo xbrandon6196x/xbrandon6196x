@@ -34,3 +34,5 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 |---|---------|-------------|--------|--------|
 | 007 | Portada y trayectoria de NEXO BK | Presentar el rol actual, tres proyectos y la experiencia previa en Figou. Ver spec/features/007-portada-nexo-bk. | Medio | Hecha |
 | 008 | Portafolio ejecutivo | Estructura bilingüe priorizada para clientes, aliados y prensa. Ver spec/features/008-portafolio-ejecutivo. | Medio | Hecha |
+| 009 | Portada móvil y caso Figou | Compactar portada, reconocer trayectoria desde 2017 y priorizar caso Figou. Ver spec/features/009-portada-movil-figou. | Bajo | Hecha |
+| 010 | Formación e historia personal | Mostrar las credenciales documentadas y narrar la trayectoria profesional. Ver spec/features/010-formacion-e-historia. | Bajo | Hecha |
