@@ -1236,20 +1236,16 @@ function updatePanel() {
 
 function updateControls() {
   const c = current(G);
-  const noLanza = !(G.phase === 'roll' && !c.isAI && !G.winner);
-  // Único punto que sincroniza AMBOS botones de lanzar (panel y flotante).
-  document.getElementById('btn-lanzar').disabled = noLanza;
-  document.getElementById('btn-lanzar-flot').disabled = noLanza;
+  document.getElementById('btn-lanzar').disabled = !(G.phase === 'roll' && !c.isAI && !G.winner);
 
   // Chips de dados (solo turno humano en fase de mover).
   const zona = document.getElementById('zona-dados-chips');
-  zona.innerHTML = '';
-  document.getElementById('acciones-mx').replaceChildren();
+  const acciones = document.getElementById('acciones-mx');
+  zona.replaceChildren();
+  acciones.replaceChildren();
   if (G.rules) {
     actualizarAccionesMX(G, !c.isAI);
-    return;
-  }
-  if (G.phase === 'move' && !c.isAI) {
+  } else if (G.phase === 'move' && !c.isAI) {
     G.pendingDice.forEach((v, i) => {
       const b = document.createElement('button');
       b.className = 'chip-dado' + (view.sel.mode === 'single' && view.sel.dieIndex === i ? ' sel' : '');
@@ -1265,6 +1261,7 @@ function updateControls() {
       zona.appendChild(b);
     }
   }
+  document.getElementById('jugadas').hidden = !zona.childElementCount && !acciones.childElementCount;
 }
 
 /** Resalta las fichas que el humano puede mover con la selección actual. */
@@ -1329,7 +1326,10 @@ function actualizarAccionesMX(g, humanas) {
   for (const id of ids) {
     const t = byId(g, id);
     const label = t.state === 'home' ? 'Sacar de la celda' : `Ficha ${idxOf(t) + 1}`;
-    const b = boton(zona, label, () => onTokenClick(id), 'chip-dado' + (id === view.tokenId ? ' sel' : ''));
+    const b = boton(zona, label, evento => {
+      onTokenClick(id);
+      if (evento.detail === 0) acciones.querySelector('select, [data-jugada-ficha]')?.focus();
+    }, 'chip-dado' + (id === view.tokenId ? ' sel' : ''));
     b.setAttribute('aria-pressed', String(id === view.tokenId));
   }
   for (const move of moves.filter(m => m.kind === 'police')) {
@@ -1354,7 +1354,11 @@ function actualizarAccionesMX(g, humanas) {
     if (!valores.includes(view.bonus)) view.bonus = valores.at(-1);
     valores.forEach(n => select.add(new Option(`${n} ${n === 1 ? 'paso' : 'pasos'} de bono`, n)));
     select.value = view.bonus;
-    select.onchange = () => { view.bonus = Number(select.value); updateControls(); };
+    select.onchange = () => {
+      view.bonus = Number(select.value);
+      updateControls();
+      acciones.querySelector('select')?.focus({ preventScroll: true });
+    };
     acciones.appendChild(select);
   }
   for (const move of opciones.filter(m => !m.bonus || m.bonus === view.bonus)) {
@@ -1364,7 +1368,8 @@ function actualizarAccionesMX(g, humanas) {
     if (move.segunda) label.push('torre');
     if (move.dest.corto) label.push('hasta el tope');
     if (move.dest.captures.length) label.push(move.policia ? 'captura policial' : 'captura');
-    boton(acciones, label.join(' · '), () => realizarJugada(move), 'opcion-mx');
+    const opcion = boton(acciones, label.join(' · '), () => realizarJugada(move), 'opcion-mx');
+    opcion.dataset.jugadaFicha = '';
   }
 
   if (g.rules === 'policias' && g.playedRoll && moves.length) {
@@ -1564,6 +1569,14 @@ function renderFilas() {
 }
 
 function wireInicio() {
+  // El juego conserva el idioma de la ficha para las etiquetas de navegación.
+  let idioma = 'es';
+  try { if (localStorage.getItem('lang') === 'en') idioma = 'en'; } catch {}
+  document.querySelectorAll('.i18n').forEach(elemento => {
+    elemento.textContent = elemento.dataset[idioma];
+    elemento.lang = idioma;
+  });
+
   document.querySelectorAll('.btn-modo').forEach(b => b.onclick = () => {
     document.querySelectorAll('.btn-modo').forEach(x => x.classList.remove('activo'));
     b.classList.add('activo');
@@ -1605,15 +1618,13 @@ function wireInicio() {
   actualizarContinuar();
 
   document.getElementById('btn-lanzar').onclick = onRoll;
-  // Botonera flotante (spec 001): mismos handlers que el panel lateral.
-  document.getElementById('btn-lanzar-flot').onclick = onRoll;
-  document.getElementById('btn-menu-flot').onclick = () => document.getElementById('btn-menu').click();
   document.getElementById('btn-menu').onclick = () => {
     document.getElementById('pantalla-juego').classList.add('oculto');
     document.getElementById('pantalla-inicio').classList.remove('oculto');
     clearTimeout(turnoTimer);
     G = null;
     actualizarContinuar();
+    document.getElementById('btn-comenzar').focus();
   };
   document.getElementById('btn-revancha').onclick = () => {
     startGame({ rules: G.rules, mode: G.mode, players: G.players.map(p =>

@@ -183,7 +183,6 @@ html, body {
 .zona-tablero {
   flex: 1 1 600px;
   min-width: 0;
-  position: relative;              /* ancla de la botonera flotante */
   perspective: 1400px;             /* profundidad (spec 001, norte híbrido) */
 }
 
@@ -199,34 +198,28 @@ html, body {
   filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .5));
 }
 
-/* ---------- Botonera flotante sobre el tablero (spec 001) ---------- */
-.botonera-flotante {
-  position: absolute;
-  left: 50%;
-  bottom: -6px;                    /* a caballo sobre el marco: no tapa casillas */
-  transform: translateX(-50%);
+.navegacion-partida {
   display: flex;
-  gap: 10px;
-  z-index: 5;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 8px;
 }
-.btn-flot {
-  border: 2px solid var(--tinta);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-family: inherit;
-  font-weight: bold;
-  font-size: .95rem;
-  background: var(--crema);
-  color: var(--tinta);
-  cursor: pointer;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .4);
+.enlace-portafolio {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--crema);
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: .2em;
 }
-.btn-flot.primario { background: var(--verde); border-color: #14483d; color: #fff; }
-.btn-flot:disabled { opacity: .5; cursor: default; }
-.btn-flot:not(:disabled):hover { filter: brightness(1.06); }
+.navegacion-partida .btn-secundario { flex: 0 1 auto; min-height: 44px; padding: 6px 10px; font-size: .85rem; }
 
 .panel {
   flex: 0 0 306px;
+  min-width: 0;
   background: var(--crema);
   border: 1px solid #d2ad74;
   border-radius: 14px;
@@ -236,6 +229,11 @@ html, body {
   gap: 14px;
   box-shadow: 0 10px 30px var(--sombra);
 }
+
+.estado-turno { display: grid; gap: 6px; }
+.jugadas { display: grid; gap: 8px; }
+.jugadas[hidden] { display: none; }
+.jugadas h3 { margin: 0; font-size: .95rem; }
 
 .turno-actual {
   font-weight: bold;
@@ -260,7 +258,8 @@ html, body {
 }
 #btn-lanzar { width: 100%; }
 
-.zona-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 4px; }
+.zona-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.zona-chips:empty { display: none; }
 .chip-dado {
   padding: 8px 14px;
   border: 3px solid var(--madera-1);
@@ -401,17 +400,18 @@ html, body {
   .encabezado-inicio .emblema-solar { width: 82px; }
   .titulo { margin-top: 13px; }
   .config-inicio { padding: 20px 16px; }
-  .contenedor-juego { flex-direction: column; align-items: stretch; }
-  .panel { flex: 1 1 auto; }
+  #pantalla-juego { padding: 8px 12px 20px; }
+  .contenedor-juego { flex-direction: column; align-items: stretch; gap: 8px; }
+  .panel { flex: 1 1 auto; padding: 10px; gap: 8px; }
   .zona-tablero { flex: 1 1 auto; }
-  /* En móvil la inclinación se suaviza para no perder área útil de clic. */
   #board { transform: rotateX(4deg); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .45)); }
-  /* La botonera baja al marco/exterior para no tapar la fila inferior
-     (reserva 1 del verificador, 2026-07-15); el margen evita chocar
-     con el panel. */
-  .zona-tablero { margin-bottom: 26px; }
-  .botonera-flotante { bottom: -24px; }
-  .btn-flot { padding: 6px 12px; font-size: .9rem; }
+  .estado-turno { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .turno-actual { padding: 4px 6px; font-size: .9rem; }
+  .panel-dados { display: flex; align-items: center; gap: 10px; }
+  .dados-num { margin: 0; gap: 6px; }
+  .dados-num span { width: 40px; height: 40px; }
+  #btn-lanzar { width: auto; min-height: 44px; }
+  .zona-chips { justify-content: flex-start; }
 }
 
 .reglas-inicio select, .acciones-mx select {
@@ -447,7 +447,7 @@ html, body {
 }
 
 
-button:focus-visible, select:focus-visible {
+button:focus-visible, select:focus-visible, .enlace-portafolio:focus-visible {
   outline: 3px solid #307e72;
   outline-offset: 3px;
 }

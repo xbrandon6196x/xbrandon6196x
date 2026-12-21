@@ -2232,6 +2232,8 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 
 .case-metrics h3 { font-size: 0.95rem; margin-bottom: 8px; }
 .case-metrics .stats-bar { padding-top: 16px; }
+.case-metrics .stat-context { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.55; }
+.case-metrics .support-metric { margin-top: 16px; }
 .method-proof { margin-top: 24px; }
 .method-proof > a { margin: 8px 16px 0 0; }
 .founder-role { margin-bottom: 10px; font-weight: 700; }
@@ -2259,7 +2261,12 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 
 @media (max-width: 900px) {
   .compact-hero .hero-brand { margin-top: 14px; }
-  .case-metrics .stat-item { padding: 0 4px; }
+  .case-metrics .stats-bar { grid-template-columns: 1fr; }
+  .case-metrics .stat-item { padding: 10px 0; text-align: left; }
+  .case-metrics .stat-item + .stat-item { border-left: 0; border-top: 1px solid var(--border); }
+  .case-metrics .stat-label { margin-left: 0; max-width: none; }
+  .case-metrics .stat-context { margin-top: 4px; }
+  .case-metrics .support-metric { margin-top: 12px; }
   .case-metrics .stat-number { font-size: clamp(1.13rem, 5vw, 1.5rem); }
 }
 
