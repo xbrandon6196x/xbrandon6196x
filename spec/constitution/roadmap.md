@@ -37,3 +37,4 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 | 009 | Portada móvil y caso Figou | Compactar portada, reconocer trayectoria desde 2017 y priorizar caso Figou. Ver spec/features/009-portada-movil-figou. | Bajo | Hecha |
 | 010 | Formación e historia personal | Mostrar las credenciales documentadas y narrar la trayectoria profesional. Ver spec/features/010-formacion-e-historia. | Bajo | Hecha |
 | 011 | Formación universitaria y Poliana | Destacar la carrera e integrar la versión web de Poliana en la ficha existente. Ver spec/features/011-formacion-poliana. | Bajo | En verificación |
+| 013 | Demo web de Monstermon | Publicar el juego de cartas en el portafolio con una partida individual reanudable. Ver spec/features/013-monstermon-demo. | Bajo | En verificación |

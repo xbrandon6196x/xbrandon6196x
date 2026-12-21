@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Monstermon · Béisbol de Cartas</title>
+  <meta name="description" content="Juego de cartas de béisbol con criaturas Monstermon, estética años 30." />
+  <!-- Fuentes de época (opcionales; si fallan, se usan las del sistema). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Limelight&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== PANTALLA: INICIO ===================== -->
+  <section id="pantalla-inicio" class="pantalla pantalla--activa">
+    <div class="marco-deco panel-inicio">
+      <h1 class="titulo">Monstermon</h1>
+      <p class="subtitulo">Béisbol de Cartas · Edición 1930</p>
+
+      <div class="reglas">
+        <h2>Cómo se juega</h2>
+        <ul>
+          <li>Bateas <strong>5 turnos</strong> y luego lanzas <strong>5 turnos</strong>. Gana quien anote más carreras.</li>
+          <li><strong>Swing &gt; Pitch</strong> = hit · <strong>&lt;</strong> = out · <strong>empate</strong> = volado · <strong>+3 o más</strong> = ¡jonrón!</li>
+          <li>En un hit, cada quien avanza <em>máx(1, velocidad − fildeo)</em> bases. Los veloces anotan; nadie rebasa al de adelante.</li>
+          <li>Juega 1 carta de jugador y, opcional, 1 <strong>táctica</strong> (puntual): Swing/Velocidad al batear; Pitch/Fildeo al lanzar.</li>
+          <li>Puedes <strong>descartar y robar hasta 2</strong> cartas por fase. Todas las cartas están desbloqueadas.</li>
+        </ul>
+      </div>
+
+      <div class="dificultad" role="group" aria-label="Dificultad de La Casa">
+        <span class="dificultad__label">Dificultad de La Casa:</span>
+        <button class="btn btn--chip" data-dif="facil" aria-pressed="false">Fácil</button>
+        <button class="btn btn--chip" data-dif="normal" aria-pressed="true">Normal</button>
+        <button class="btn btn--chip" data-dif="dificil" aria-pressed="false">Difícil</button>
+      </div>
+
+      <div class="acciones-inicio">
+        <button id="btn-continuar-partida" type="button" class="btn btn--principal" hidden>Continuar partida</button>
+        <button id="btn-jugar-rapido" class="btn btn--principal">Partida rápida (32 cartas)</button>
+        <button id="btn-tutorial" class="btn">Partida guiada</button>
+        <button id="btn-jugar-local" class="btn">2 jugadores local</button>
+        <button id="btn-deck" class="btn">Armar mazo</button>
+        <button id="btn-tienda" class="btn">Tienda</button>
+        <button class="btn" data-records="inicio">Récords</button>
+      </div>
+      <p id="victorias" class="victorias" aria-live="polite">Victorias: 0</p>
+      <p id="fichas-inicio" class="victorias">Fichas: 0</p>
+      <button class="btn btn--mini" data-sonido aria-pressed="false">Sonido</button>
+      <a class="btn btn--mini" href="../../index.html#monstermon-card-game">Volver al portafolio</a>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: DECK BUILDER ===================== -->
+  <section id="pantalla-deck" class="pantalla">
+    <div class="marco-deco panel-deck">
+      <h2 class="titulo titulo--sm">Armar mazo</h2>
+      <p class="ayuda">Toca las cartas para incluirlas o quitarlas. Necesitas al menos un bateador y un pitcher.</p>
+      <p id="deck-contador" class="deck-contador" aria-live="polite"></p>
+      <div class="deck-acciones">
+        <button id="btn-deck-completo" class="btn">Usar cartas disponibles</button>
+        <button id="btn-deck-jugar" class="btn btn--principal">Jugar</button>
+        <button id="btn-deck-volver" class="btn">Volver</button>
+      </div>
+      <div id="deck-rejilla" class="deck-rejilla"></div>
+    </div>
+  </section>
+
+  <section id="pantalla-tienda" class="pantalla" aria-labelledby="tienda-titulo">
+    <div class="marco-deco panel-tienda">
+      <header class="tienda-cabecera">
+        <div>
+          <h2 id="tienda-titulo" class="titulo titulo--sm" tabindex="-1">Tienda del Estadio</h2>
+          <p class="ayuda">Cada victoria te da una ficha para comprar cartas y mazos.</p>
+        </div>
+        <strong id="fichas-tienda" class="tienda-saldo">0 fichas</strong>
+      </header>
+      <label class="records-filtro">Ver en la tienda
+        <select id="tienda-filtro">
+          <option value="">Todo</option><option value="bateador">Bateadores</option>
+          <option value="tactica">Tácticas</option><option value="mazo">Mazos</option>
+        </select>
+      </label>
+      <p id="tienda-estado" class="tienda-estado" role="status"></p>
+      <div id="tienda-productos" class="tienda-productos"></div>
+      <button id="btn-tienda-volver" class="btn">Menú principal</button>
+    </div>
+  </section>
+
+  <section id="pantalla-records" class="pantalla" aria-labelledby="records-titulo">
+    <div class="marco-deco panel-records">
+      <header class="records-cabecera">
+        <div>
+          <h2 id="records-titulo" class="titulo titulo--sm" tabindex="-1">Récords del Estadio</h2>
+          <p class="ayuda">Tus resultados contra La Casa en este navegador.</p>
+        </div>
+        <button id="records-volver" class="btn">Volver</button>
+      </header>
+      <label class="records-filtro">Dificultad
+        <select id="records-dificultad" disabled>
+          <option value="">Todas</option>
+          <option value="facil">Fácil</option>
+          <option value="normal">Normal</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <p id="records-estado" class="records-mensaje" role="status"></p>
+      <p id="records-anteriores" class="records-mensaje" hidden></p>
+      <div id="records-datos" hidden>
+        <dl id="records-resumen" class="records-resumen"></dl>
+        <div class="records-paneles">
+          <section class="records-panel" aria-labelledby="records-ranking-titulo">
+            <h3 id="records-ranking-titulo">Ranking de partidas</h3>
+            <p class="records-mensaje">Por diferencia de carreras y anotación.</p>
+            <div class="records-tabla" role="region" aria-labelledby="records-ranking-titulo" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Pos.</th><th scope="col">Marcador</th><th scope="col">Dif.</th><th scope="col">Dificultad</th></tr></thead>
+                <tbody id="records-ranking"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="records-panel" aria-labelledby="records-historial-titulo">
+            <h3 id="records-historial-titulo">Historial de partidas</h3>
+            <div class="records-tabla" role="region" aria-labelledby="records-historial-titulo" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Fecha</th><th scope="col">Resultado</th><th scope="col">Marcador</th><th scope="col">Dificultad</th></tr></thead>
+                <tbody id="records-historial"></tbody>
+              </table>
+            </div>
+            <button id="records-mas" class="btn btn--mini" hidden>Ver más partidas</button>
+          </section>
+        </div>
+        <section class="records-panel" aria-labelledby="records-cartas-titulo">
+          <h3 id="records-cartas-titulo">Estadísticas por carta</h3>
+          <p class="records-mensaje">Jugada favorable: hit o jonrón al bate, out al lanzar.</p>
+          <label class="records-filtro">Tipo de carta
+            <select id="records-tipo">
+              <option value="">Todas</option>
+              <option value="bateador">Bateadores</option>
+              <option value="pitcher">Lanzadores</option>
+              <option value="tactica">Tácticas</option>
+            </select>
+          </label>
+          <div class="records-tabla" role="region" aria-labelledby="records-cartas-titulo" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Carta</th><th scope="col">Usos</th><th scope="col">Favorables</th><th scope="col">Detalle</th></tr></thead>
+              <tbody id="records-cartas"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="pantalla-entrega" class="pantalla" aria-labelledby="entrega-titulo">
+    <div class="marco-deco panel-entrega">
+      <p class="entrega-contexto" id="entrega-ronda"></p>
+      <h2 id="entrega-titulo" class="titulo titulo--sm" tabindex="-1"></h2>
+      <p id="entrega-indicacion"></p>
+      <div class="acciones-inicio">
+        <button id="btn-ver-mano" class="btn btn--principal">Ver mi mano</button>
+        <button id="btn-entrega-menu" class="btn">Menú principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: JUEGO ===================== -->
+  <section id="pantalla-juego" class="pantalla">
+    <div class="tapete">
+
+      <!-- Adornos tallados del borde (aproximación CSS/SVG, decorativo). -->
+      <div class="adornos" aria-hidden="true">
+        <svg class="adorno adorno--cuchillo" viewBox="0 0 200 40"><path d="M2 20 L120 8 L196 18 Q200 20 196 22 L120 32 Z M120 6 L150 6 L150 34 L120 34 Z"/></svg>
+        <svg class="adorno adorno--tenedor" viewBox="0 0 60 200"><path d="M22 2 L26 2 L26 60 L34 60 L34 2 L38 2 L38 60 L46 60 L46 2 L50 2 L50 70 Q50 86 36 90 L36 198 L24 198 L24 90 Q10 86 10 70 L10 2 L14 2 L14 60 L22 60 Z"/></svg>
+        <svg class="adorno adorno--botella" viewBox="0 0 70 200"><path d="M28 4 L42 4 L42 44 Q56 54 56 80 L56 188 Q56 196 48 196 L22 196 Q14 196 14 188 L14 80 Q14 54 28 44 Z"/></svg>
+        <svg class="adorno adorno--tarro" viewBox="0 0 120 130"><path d="M10 20 L90 20 Q104 20 104 38 L104 110 Q104 124 90 124 L24 124 Q10 124 10 110 Z M104 44 Q120 46 120 70 Q120 94 104 96"/></svg>
+        <svg class="adorno adorno--hacha" viewBox="0 0 120 120"><path d="M58 6 L66 6 L74 70 L52 70 Z M10 76 Q40 50 110 64 Q70 90 30 110 Q14 100 10 76 Z"/></svg>
+        <svg class="adorno adorno--farol" viewBox="0 0 90 150"><path d="M30 6 L60 6 L60 18 L78 40 L78 120 Q78 134 64 134 L26 134 Q12 134 12 120 L12 40 L30 18 Z"/></svg>
+        <svg class="adorno adorno--cerillos" viewBox="0 0 200 60"><path d="M4 8 H60 V52 H4 Z M70 8 H126 V52 H70 Z M136 8 H192 V52 H136 Z"/></svg>
+        <svg class="adorno adorno--fichas" viewBox="0 0 120 80"><path d="M10 40 Q10 28 35 28 Q60 28 60 40 Q60 52 35 52 Q10 52 10 40 Z M10 40 V52 Q10 64 35 64 Q60 64 60 52 V40 M64 32 Q64 22 86 22 Q108 22 108 32 Q108 42 86 42 Q64 42 64 32 Z M64 32 V44 Q64 54 86 54 Q108 54 108 44 V32"/></svg>
+      </div>
+
+      <!-- Scoreboard estilo béisbol vintage (esquina superior izquierda). -->
+      <header class="marcador">
+        <div class="marcador__caja">
+          <div class="marcador__filas">
+            <div id="lado-jugador" class="marcador__fila">
+              <span id="nombre-jugador" class="marcador__nombre">Tú</span>
+              <span id="carreras-jugador" class="marcador__carreras">0</span>
+            </div>
+            <div id="lado-casa" class="marcador__fila">
+              <span id="nombre-casa" class="marcador__nombre">La Casa</span>
+              <span id="carreras-casa" class="marcador__carreras">0</span>
+            </div>
+          </div>
+          <div class="marcador__pista-fila">
+            <span class="marcador__etq">Bateadores</span>
+            <span id="round-dots" class="dots"></span>
+          </div>
+          <div class="marcador__pista-fila">
+            <span class="marcador__etq">Descartes</span>
+            <span id="discard-dots" class="dots"></span>
+          </div>
+        </div>
+        <div class="marcador__estado">
+          <span id="entrada" class="marcador__entrada">1.ª entrada</span>
+          <span id="fase" class="marcador__fase">Tú bateas</span>
+          <span id="bateador-contador" class="marcador__contador">Bateador 1 de 5</span>
+          <span id="turno-local" class="marcador__turno-local" hidden></span>
+        </div>
+        <div class="marcador__acciones">
+          <button class="btn btn--mini" data-sonido aria-pressed="false">Sonido</button>
+          <button id="btn-menu" class="btn btn--mini">Menú</button>
+        </div>
+      </header>
+
+      <!-- Campo de béisbol central: la pieza estrella. -->
+      <div class="campo">
+        <!-- Líneas del campo: foul lines en V, diamante interior, montículo. -->
+        <svg class="campo__lineas" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="ln" d="M300 432 L46 56" />
+          <path class="ln" d="M300 432 L554 56" />
+          <path class="ln ln--arco" d="M70 78 Q300 -6 530 78" />
+          <polygon class="ln ln--infield" points="300,432 474,300 300,196 126,300" />
+          <circle class="ln ln--monticulo" cx="300" cy="312" r="26" />
+        </svg>
+
+        <!-- Pilas de cartas decorativas (mazos repartidos por la mesa). -->
+        <div class="pila pila--mazo" aria-hidden="true"></div>
+        <div class="pila pila--lado" aria-hidden="true"></div>
+
+        <!-- Bases (medallones). Las rellena render.js. -->
+        <div id="diamante" class="diamante" aria-label="Bases"></div>
+
+        <!-- Enfrentamiento: cartas sobre el campo + banner del resultado. -->
+        <div id="mesa" class="mesa">
+          <div class="mesa__lado mesa__lado--casa">
+            <span id="mesa-nombre-casa" class="mesa__rotulo">La Casa</span>
+            <div id="mesa-casa" class="mesa__zona"></div>
+          </div>
+          <div class="mesa__centro">
+            <div id="mesa-banner" class="mesa__banner"></div>
+          </div>
+          <div class="mesa__lado mesa__lado--jugador">
+            <span id="mesa-nombre-jugador" class="mesa__rotulo">Tú</span>
+            <div id="mesa-jugador" class="mesa__zona"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mesa__lectura">
+        <p id="pista" class="pista" aria-live="polite"></p>
+        <p id="mesa-sub" class="mesa__sub" role="status"></p>
+        <ul id="movimientos" class="movimientos" aria-label="Movimiento de corredores" hidden></ul>
+      </div>
+
+      <!-- Mano + acciones PLAY / DISCARD (estilo referencia). -->
+      <footer class="zona-mano">
+        <aside id="guia-partida" class="guia-partida" aria-label="Guía de partida" hidden>
+          <p id="guia-paso" role="status"></p>
+          <button id="btn-omitir-guia" class="btn btn--mini">Omitir guía</button>
+        </aside>
+        <div id="mano" class="mano" role="group" aria-label="Tu mano"></div>
+        <p class="mano__ayuda">Desliza la mano para ver más cartas.</p>
+        <div class="mano__acciones">
+          <div class="accion-tecla">
+            <kbd class="tecla" aria-hidden="true">R</kbd>
+            <button id="btn-descartar" class="btn" aria-keyshortcuts="R">Descartar (2)</button>
+          </div>
+          <div class="accion-tecla">
+            <kbd class="tecla" aria-hidden="true">F</kbd>
+            <button id="btn-jugar-carta" class="btn btn--principal" aria-keyshortcuts="F" disabled>Confirmar jugada</button>
+            <button id="btn-siguiente" class="btn btn--principal" aria-keyshortcuts="F" hidden>Siguiente</button>
+          </div>
+        </div>
+      </footer>
+
+      <details class="panel-historial">
+        <summary>Historial de jugadas</summary>
+        <ul id="historial" class="historial"></ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA: FIN ===================== -->
+  <section id="pantalla-fin" class="pantalla">
+    <div id="fin-panel" class="marco-deco panel-fin">
+      <h2 id="fin-titulo" class="titulo">¡Victoria!</h2>
+      <p id="fin-marcador" class="fin-marcador">0 — 0</p>
+      <p id="fin-sub" class="subtitulo"></p>
+      <p id="fin-recompensa" role="status"></p>
+      <div class="acciones-inicio">
+        <button id="btn-otra" class="btn btn--principal">Jugar otra</button>
+        <button id="btn-fin-tienda" class="btn">Tienda</button>
+        <button class="btn" data-records="fin">Récords</button>
+        <button id="btn-fin-menu" class="btn">Menú principal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OVERLAYS CINEMÁTICOS ===================== -->
+  <!-- Grano de película + parpadeo de proyector (puro decorado). -->
+  <div id="grano" class="grano" aria-hidden="true"></div>
+  <!-- Cartel dramático centrado: "PLAY BALL!", "NUEVA ENTRADA", "GANADOR"… -->
+  <div id="cartel" class="cartel" aria-hidden="true">
+    <div class="cartel__rayos" aria-hidden="true"></div>
+    <div class="cartel__marco">
+      <span id="cartel-texto" class="cartel__texto"></span>
+      <span id="cartel-sub" class="cartel__sub"></span>
+    </div>
+  </div>
+
+  <script type="module" src="ui/app.js"></script>
+</body>
+</html>

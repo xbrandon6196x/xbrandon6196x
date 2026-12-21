@@ -1,0 +1,6 @@
+Monstermon · Beta web
+
+Extrae los archivos. Desde la carpeta Monstermon-Beta, inicia:
+  python3 -m http.server 8766 --bind 127.0.0.1
+Abre http://127.0.0.1:8766/ en tu navegador.
+Para una primera partida, elige Partida guiada.
