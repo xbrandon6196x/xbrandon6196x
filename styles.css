@@ -2070,8 +2070,12 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .section-heading h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 8px; }
 .section-intro { font-size: 0.96rem; color: var(--muted); line-height: 1.6; }
 .featured-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; align-items: start; }
+.featured-games { margin-bottom: 28px; scroll-margin-top: 88px; }
+.featured-games > h3 { margin-bottom: 16px; font-size: 1.2rem; }
+.games-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.games-grid .btn-primary { text-align: left; }
 .reading-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 30px; }
-.reading-card h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
+.reading-card h3, .games-grid h4 { font-size: 1.3rem; font-weight: 700; line-height: 1.4; margin-bottom: 14px; }
 .reading-card p { font-size: 0.96rem; line-height: 1.7; color: var(--muted); }
 .project-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.75rem; margin-bottom: 24px; }
 .status-label { color: var(--green); }
@@ -2158,7 +2162,7 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
   .section-intro { font-size: 0.9rem; }
   .featured-grid, .lab-projects, .expertise-grid, .personal-profile { grid-template-columns: 1fr; }
   .reading-card { padding: 22px; }
-  .reading-card h3 { font-size: 1.2rem; }
+  .reading-card h3, .games-grid h4 { font-size: 1.2rem; }
   .expertise-grid { gap: 24px; }
   .expertise-grid > article + article { border-top: 1px solid var(--border); padding-top: 24px; }
   .expertise-number { display: none; }
@@ -2257,7 +2261,7 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 }
 
 .press-card { margin-top: 26px; }
-#press, .featured-project h3[id] { scroll-margin-top: 88px; }
+#press, .featured-project h3[id], .games-grid h4[id] { scroll-margin-top: 88px; }
 
 @media (max-width: 900px) {
   .compact-hero .hero-brand { margin-top: 14px; }

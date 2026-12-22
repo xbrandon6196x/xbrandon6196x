@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=jugadas-figou">
+  <link rel="stylesheet" href="styles.css?v=juegos-destacados">
 </head>
 <body>
 <canvas class="ambient-snake" id="ambientSnake" aria-hidden="true"></canvas>
@@ -143,6 +143,7 @@
         <a href="#figou" class="btn-primary"><span class="i18n" data-es="Ver caso Figou" data-en="View Figou case">Ver caso Figou</span></a>
         <a href="#projects" class="btn-outline"><span class="i18n" data-es="Explorar proyectos" data-en="Explore projects">Explorar proyectos</span></a>
         <a href="CV_Brandon_Keymolent.pdf?v=20261220-ejecutivo" class="btn-outline" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
+        <a href="#juegos" class="text-link"><span class="i18n" data-es="Juegos" data-en="Games">Juegos</span></a>
         <a href="#press" class="text-link"><span class="i18n" data-es="Prensa" data-en="Press">Prensa</span></a>
       </div>
       <div class="hero-brand">
@@ -204,6 +205,48 @@
 
   <section id="projects" class="reading-section" tabindex="-1">
     <div class="section-heading"><div><h2 class="i18n" data-es="Productos de NEXO BK y proyectos propios" data-en="NEXO BK products and personal projects">Productos de NEXO BK y proyectos propios</h2></div></div>
+    <section id="juegos" class="featured-games" aria-labelledby="juegos-heading">
+      <h3 id="juegos-heading" class="i18n" data-es="Juegos" data-en="Games">Juegos</h3>
+      <div class="featured-grid games-grid">
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
+          </div>
+          <h4 id="monstermon-batallas" class="i18n" data-es="Monstermon Batallas" data-en="Monstermon Battles">Monstermon Batallas</h4>
+          <p class="i18n" data-es="Elige tu monstruo y juega piedra, papel o tijera en el portafolio." data-en="Choose your monster and play rock, paper, scissors in the portfolio.">Elige tu monstruo y juega piedra, papel o tijera en el portafolio.</p>
+          <div class="executive-links">
+            <button type="button" class="btn-primary" aria-haspopup="dialog" onclick="abrirJuego()"><span class="i18n" data-es="Jugar Monstermon Batallas" data-en="Play Monstermon Battles">Jugar Monstermon Batallas</span></button>
+          </div>
+          <a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+        </article>
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
+          </div>
+          <h4 id="poliana-mexicana">Poliana Mexicana</h4>
+          <p class="i18n" data-es="Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora." data-en="A digital adaptation of Mexican Poliana for two to four players on the same device or against computer opponents.">Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora.</p>
+          <p class="i18n" data-es="Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar." data-en="It includes two rule sets: four pieces, or five pieces with police pieces. The board shows legal moves and preserves tabletop decisions such as splitting the dice, forming blockades and deciding when to capture.">Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar.</p>
+          <p class="i18n" data-es="Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno." data-en="When adapting the board, I prioritized familiar rules for people who already play Poliana and clear turns for new players.">Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno.</p>
+          <div class="executive-links">
+            <a href="./poliana/index.html" class="btn-primary"><span class="i18n" data-es="Jugar ahora" data-en="Play now">Jugar ahora</span></a>
+          </div>
+        </article>
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Demo web jugable" data-en="Playable web demo">Demo web jugable</span>
+          </div>
+          <h4 id="monstermon-card-game">Monstermon Card Game</h4>
+          <p class="i18n" data-es="Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada." data-en="A baseball card game for one player against the House. Build a deck of hitters, pitchers and tactics to compete for runs in each inning.">Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada.</p>
+          <p class="i18n" data-es="Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas." data-en="I worked on a prototype that separates the rules engine from the interface so moves can be tested and card balance refined.">Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas.</p>
+          <div class="executive-links">
+            <a href="./juegos/monstermon/index.html" class="btn-primary"><span class="i18n" data-es="Jugar Monstermon Card Game" data-en="Play Monstermon Card Game">Jugar Monstermon Card Game</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
     <div class="featured-grid">
       <article class="reading-card featured-project">
         <div class="project-label">
@@ -231,41 +274,10 @@
         <p class="i18n" data-es="En el desarrollo di prioridad a las tareas del mostrador y a que ventas, devoluciones y existencias quedaran conectadas con el cierre de caja." data-en="In development, I prioritized counter workflows and connecting sales, returns and inventory to cash reconciliation.">En el desarrollo di prioridad a las tareas del mostrador y a que ventas, devoluciones y existencias quedaran conectadas con el cierre de caja.</p>
         <a href="https://github.com/xbrandon6196x/Punto-de-Venta-Abarrotes" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver el proyecto en GitHub" data-en="View the project on GitHub">Ver el proyecto en GitHub</span></a>
       </article>
-      <article class="reading-card featured-project">
-        <div class="project-label">
-          <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
-          <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
-        </div>
-        <h3 id="poliana-mexicana">Poliana Mexicana</h3>
-        <p class="i18n" data-es="Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora." data-en="A digital adaptation of Mexican Poliana for two to four players on the same device or against computer opponents.">Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora.</p>
-        <p class="i18n" data-es="Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar." data-en="It includes two rule sets: four pieces, or five pieces with police pieces. The board shows legal moves and preserves tabletop decisions such as splitting the dice, forming blockades and deciding when to capture.">Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar.</p>
-        <p class="i18n" data-es="Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno." data-en="When adapting the board, I prioritized familiar rules for people who already play Poliana and clear turns for new players.">Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno.</p>
-        <div class="executive-links">
-          <a href="./poliana/index.html" class="btn-primary"><span class="i18n" data-es="Jugar ahora" data-en="Play now">Jugar ahora</span></a>
-        </div>
-      </article>
-      <article class="reading-card featured-project">
-        <div class="project-label">
-          <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
-          <span class="status-label i18n" data-es="Demo web jugable" data-en="Playable web demo">Demo web jugable</span>
-        </div>
-        <h3 id="monstermon-card-game">Monstermon Card Game</h3>
-        <p class="i18n" data-es="Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada." data-en="A baseball card game for one player against the House. Build a deck of hitters, pitchers and tactics to compete for runs in each inning.">Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada.</p>
-        <p class="i18n" data-es="Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas." data-en="I worked on a prototype that separates the rules engine from the interface so moves can be tested and card balance refined.">Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas.</p>
-        <div class="executive-links">
-          <a href="./juegos/monstermon/index.html" class="btn-primary"><span class="i18n" data-es="Jugar Monstermon Card Game" data-en="Play Monstermon Card Game">Jugar Monstermon Card Game</span></a>
-        </div>
-      </article>
     </div>
-    <details class="disclosure" id="lab"><summary><span class="i18n" data-es="Explorar 3 proyectos personales" data-en="Explore 3 personal projects">Explorar 3 proyectos personales</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="lab-projects"><article class="lab-project"><h3 class="i18n" data-es="Portafolio Web" data-en="Web Portfolio">Portafolio Web</h3><p class="i18n" data-es="Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript." data-en="This site: responsive design, two languages and JavaScript interactions.">Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript.</p><span class="project-tech">HTML · CSS · JavaScript</span><a href="https://github.com/xbrandon6196x/xbrandon6196x" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver código" data-en="View code">Ver código</span></a></article>
+    <details class="disclosure" id="lab"><summary><span class="i18n" data-es="Explorar 2 proyectos personales" data-en="Explore 2 personal projects">Explorar 2 proyectos personales</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="lab-projects"><article class="lab-project"><h3 class="i18n" data-es="Portafolio Web" data-en="Web Portfolio">Portafolio Web</h3><p class="i18n" data-es="Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript." data-en="This site: responsive design, two languages and JavaScript interactions.">Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript.</p><span class="project-tech">HTML · CSS · JavaScript</span><a href="https://github.com/xbrandon6196x/xbrandon6196x" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver código" data-en="View code">Ver código</span></a></article>
 <article class="lab-project"><h3 class="i18n" data-es="Batatabit" data-en="Batatabit">Batatabit</h3><p class="i18n" data-es="Una página de producto diseñada primero para celular." data-en="A product landing page designed for mobile first.">Una página de producto diseñada primero para celular.</p><span class="project-tech">HTML · CSS</span><a href="https://batatabit-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Visitar sitio" data-en="Visit site">Visitar sitio</span></a><a href="https://github.com/xbrandon6196x/batatabit" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></article>
-<article class="lab-project">
-  <h3 class="i18n" data-es="Monstermon Batallas" data-en="Monstermon Battles">Monstermon Batallas</h3>
-  <p class="i18n" data-es="Juego de batallas disponible dentro del portafolio. Elige un monstruo y combate con piedra, papel o tijera." data-en="A battle game you can play within the portfolio. Choose a monster and battle with rock, paper or scissors.">Juego de batallas disponible dentro del portafolio. Elige un monstruo y combate con piedra, papel o tijera.</p>
-  <span class="project-tech">JavaScript</span>
-  <button type="button" class="text-link" aria-haspopup="dialog" onclick="abrirJuego()"><span class="i18n" data-es="Jugar Monstermon Batallas" data-en="Play Monstermon Battles">Jugar Monstermon Batallas</span></button>
-  <a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
-</article></div></div></details>
+</div></div></details>
   </section>
 
   <section id="skills" class="reading-section" tabindex="-1">

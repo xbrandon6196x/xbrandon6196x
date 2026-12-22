@@ -1,4 +1,4 @@
-import { mazoTematico, productos } from "../data/tienda.js?v=20261221";
+import { mazoTematico, productos } from "../data/tienda.js?v=20261222b";
 import { crearCarta, el } from "./components.js?v=20261221";
 
 export function textoFichas(cantidad) {

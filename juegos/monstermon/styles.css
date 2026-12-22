@@ -219,7 +219,8 @@ body::after {
 .marcador__entrada { color: var(--tinta); font-family: var(--fuente-num); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
 .marcador__fase { font-family: var(--fuente-titulo); color: var(--crema); font-size: 0.95rem; text-shadow: 0 1px 0 #000; }
 .marcador__contador { color: var(--crema-tenue); font-size: 0.78rem; }
-.marcador__turno-local { color: var(--tinta); font-size: .78rem; margin-top: .15rem; }
+.marcador__rol { display: grid; gap: .2rem; justify-items: start; min-width: 0; }
+.marcador__turno-local { color: var(--tinta); font-size: .86rem; }
 .marcador__acciones { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
 .panel-entrega { width: min(600px, 100%); text-align: center; }
 .entrega-contexto { color: var(--tinta); font-family: var(--fuente-num); letter-spacing: .12em; text-transform: uppercase; }
@@ -724,6 +725,12 @@ body::after {
 .marcador__nombre { white-space: nowrap; letter-spacing: .09em; }
 .marcador__entrada, .marcador__turno-local { color: #e3c588; }
 .marcador__fase { font-size: clamp(1rem, 2vw, 1.4rem); }
+.rol-turno {
+  display: inline-block; margin: 0; padding: .26em .48em; border-radius: 2px;
+  background: #f0d6a0; color: #241910; font: 700 1rem/1.15 var(--fuente-cartel);
+  letter-spacing: .07em; text-shadow: none;
+}
+.panel-entrega .rol-turno { font-size: clamp(1.25rem, 4vw, 1.7rem); }
 .dot--on { background: #f0d6a0; border-color: #f0d6a0; }
 
 .campo {

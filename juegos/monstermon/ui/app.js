@@ -7,26 +7,26 @@
 // =============================================================================
 
 import { coleccion, mazoRecomendado, clonar } from "../data/cards.js";
-import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=20261221";
+import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=20261222b";
 import {
   borrarPartidaEnCurso, comprarProducto, guardarPartidaEnCurso,
   leerPartidaEnCurso, leerPerfil, registrarPartida,
-} from "../data/progreso.js?v=20261221";
+} from "../data/progreso.js?v=20261222b";
 import { resumirJugada, resumirPartida } from "../data/estadisticas.js";
 import {
-  iniciarPartida, prepararTurno, ejecutarTurno, descartarYRobar,
+  adaptarManosGuardadas, iniciarPartida, prepararTurno, ejecutarTurno, descartarYRobar,
   partidaTerminada, tipoCartaJugador, ladoActivo, manoActiva, nombreLado,
   confirmarJugadaLocal,
-} from "../engine/gameEngine.js";
+} from "../engine/gameEngine.js?v=20261222b";
 import {
-  renderMarcador, renderDiamante, renderPista, renderMano, renderControles, renderHistorial,
-} from "./render.js?v=20261221";
+  renderMarcador, renderDiamante, renderPista, renderMano, renderControles, renderHistorial, rotuloRol,
+} from "./render.js?v=20261222b";
 import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=20261221";
 import { initAudio, reproducirTurno } from "./audio.js";
-import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=20261221";
+import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=20261222b";
 import { mostrarCartel, lanzarBola, ocultarCartel } from "./efectos.js";
-import { renderTienda, textoFichas } from "./tienda.js?v=20261221";
-import { initRecords } from "./records.js?v=20261221";
+import { renderTienda, textoFichas } from "./tienda.js?v=20261222b";
+import { initRecords } from "./records.js?v=20261222b";
 
 // --- Estado de presentación (NO es el estado de juego) -----------------------
 let state = null;                       // estado del motor (la "verdad")
@@ -240,6 +240,7 @@ function continuarPartida() {
   const guardada = leerPartidaEnCurso();
   if (!guardada) return actualizarContinuar();
   state = { ...guardada.estado, rng: Math.random };
+  adaptarManosGuardadas(state);
   partidaId = guardada.id;
   jugadasPartida = guardada.jugadas;
   guiaActiva = guardada.guiaActiva;
@@ -333,7 +334,8 @@ function entregarDispositivo(cantidad) {
     ? "Desempate"
     : `${state.fase === "bateo" ? "1.ª" : "2.ª"} entrada · Turno ${state.bateadorActual} de ${state.maxBateadores}`;
   $("entrega-titulo").textContent = `Pasa el dispositivo a ${nombre}`;
-  $("entrega-indicacion").textContent = tipo === "pitcher" ? "Te toca lanzar. Elige tu jugada primero." : "Te toca batear. El pitcher ya confirmó su lanzamiento.";
+  $("entrega-rol").textContent = rotuloRol(tipo);
+  $("entrega-indicacion").textContent = tipo === "pitcher" ? "Elige tu lanzamiento primero." : "El pitcher ya confirmó su lanzamiento.";
   mostrarPantalla("entrega");
   $("entrega-titulo").focus();
 }

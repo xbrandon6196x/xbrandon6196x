@@ -34,55 +34,50 @@ export function barajar(cartas, rng = Math.random) {
   return a;
 }
 
-/** Si el mazo está vacío, recicla el descarte barajado como nuevo mazo. */
-function reciclarSiHaceFalta(state, lado, rng) {
-  const mazo = lado === "jugador" ? "mazoJugador" : "mazoCasa";
-  const descarte = lado === "jugador" ? "descarteJugador" : "descarteCasa";
-  if (state[mazo].length === 0 && state[descarte].length > 0) {
-    state[mazo] = barajar(state[descarte], rng);
-    state[descarte] = [];
+/** Roba una carta elegible. Las cartas de la otra fase esperan en el mazo. */
+function robarCarta(state, lado, aceptaCarta) {
+  const mazo = lado === "jugador" ? state.mazoJugador : state.mazoCasa;
+  const descarte = lado === "jugador" ? state.descarteJugador : state.descarteCasa;
+  let idx = mazo.findIndex(aceptaCarta);
+  if (idx === -1 && descarte.some(aceptaCarta)) {
+    const recicladas = barajar(descarte, state.rng);
+    idx = mazo.length + recicladas.findIndex(aceptaCarta);
+    mazo.push(...recicladas);
+    descarte.length = 0;
     registrar(state, `Se recicla el descarte de ${state.local ? nombreLado(state, lado) : lado} como nuevo mazo.`);
   }
-}
-
-/** Roba una carta del mazo a la mano (reciclando descarte si es necesario). */
-function robarCarta(state, lado, rng) {
-  reciclarSiHaceFalta(state, lado, rng);
-  const mazo = lado === "jugador" ? "mazoJugador" : "mazoCasa";
-  const mano = lado === "jugador" ? "manoJugador" : "manoCasa";
-  if (state[mazo].length === 0) return false; // ni mazo ni descarte: nada que robar
-  state[mano].push(state[mazo].shift());
+  if (idx === -1) return false;
+  manoDelLado(state, lado).push(mazo.splice(idx, 1)[0]);
   return true;
 }
 
-/** Rellena la mano hasta TAM_MANO (5). */
-function rellenarMano(state, lado, rng) {
-  const mano = lado === "jugador" ? "manoJugador" : "manoCasa";
-  while (state[mano].length < TAM_MANO) {
-    if (!robarCarta(state, lado, rng)) break; // sin cartas disponibles
+/** Actualiza la mano al rol actual y reparte hasta cinco cartas jugables. */
+function rellenarMano(state, lado) {
+  const mano = manoDelLado(state, lado);
+  const mazo = lado === "jugador" ? state.mazoJugador : state.mazoCasa;
+  const fase = faseTacticaJugador(state, lado);
+  const tipoCarta = tipoCartaJugador(state, lado);
+  const esCartaDeJugador = carta => carta.tipo === tipoCarta;
+  const esJugable = carta => esCartaDeJugador(carta) || tacticaAplicable(carta, fase);
+
+  for (let i = mano.length - 1; i >= 0; i--) {
+    if (!esJugable(mano[i])) mazo.push(mano.splice(i, 1)[0]);
+  }
+
+  if (!mano.some(esCartaDeJugador)) {
+    // Reserva un lugar para una carta de jugador incluso en un mazo con muchas tácticas.
+    if (mano.length === TAM_MANO) mazo.push(mano.pop());
+    robarCarta(state, lado, esCartaDeJugador);
+  }
+  while (mano.length < TAM_MANO) {
+    if (!robarCarta(state, lado, esJugable)) break;
   }
 }
 
-/**
- * Garantiza que la mano contenga al menos una carta del tipo necesario para el
- * turno (evita bloqueos: una mano de puras tácticas no podría jugar). Si falta,
- * descarta una táctica y roba, hasta encontrarla o agotar las cartas.
- * Esto preserva la jugabilidad respetando que el contenido sigue siendo aleatorio.
- */
-function asegurarTipoEnMano(state, lado, tipoCarta, rng) {
-  const mano = lado === "jugador" ? "manoJugador" : "manoCasa";
-  const descarte = lado === "jugador" ? "descarteJugador" : "descarteCasa";
-  let intentos = 0;
-  while (!state[mano].some((c) => c.tipo === tipoCarta) && intentos < 50) {
-    // Preferimos descartar una táctica; si no hay, cualquier carta del tipo
-    // equivocado, para garantizar que aparezca la carta de jugador necesaria.
-    let idx = state[mano].findIndex((c) => c.tipo === "tactica");
-    if (idx === -1) idx = state[mano].findIndex((c) => c.tipo !== tipoCarta);
-    if (idx === -1) break; // nada que cambiar
-    state[descarte].push(state[mano].splice(idx, 1)[0]);
-    if (!robarCarta(state, lado, rng)) break;
-    intentos++;
-  }
+export function adaptarManosGuardadas(state) {
+  if (partidaTerminada(state)) return;
+  rellenarMano(state, "jugador");
+  rellenarMano(state, "casa");
 }
 
 // --- Inicio de partida -------------------------------------------------------
@@ -114,8 +109,8 @@ export function iniciarPartida({ coleccionJugador, coleccionCasa, dificultad = "
     local: dosJugadores ? { lado: null, pendiente: null, descartes: DESCARTES_POR_FASE } : null,
     rng,
   };
-  rellenarMano(state, "jugador", rng);
-  rellenarMano(state, "casa", rng);
+  rellenarMano(state, "jugador");
+  rellenarMano(state, "casa");
   registrar(state, dosJugadores ? "Comienza la partida. Jugador 1 batea primero." : "Comienza la partida. El jugador batea primero.");
   return state;
 }
@@ -161,16 +156,13 @@ export function descartesActivos(state) {
 // --- Preparación de turno (calcula la jugada de la Casa para la pista) --------
 
 /**
- * Prepara el turno: garantiza cartas jugables en ambas manos y precomputa la
- * jugada de la Casa. Devuelve cuántas cartas jugará la Casa (1 = sin táctica,
+ * Prepara el turno y precomputa la jugada de la Casa.
+ * Devuelve cuántas cartas jugará la Casa (1 = sin táctica,
  * 2 = con táctica) para mostrarlo ANTES de que el jugador confirme.
  */
 export function prepararTurno(state) {
   if (state.fase === "fin" || state.local?.pendiente) return { cartasCasa: 0 };
   const rng = state.rng;
-  // Garantiza que el humano tenga su carta de jugador y la Casa la suya.
-  asegurarTipoEnMano(state, "jugador", tipoCartaJugador(state), rng);
-  asegurarTipoEnMano(state, "casa", tipoCartaJugador(state, "casa"), rng);
 
   if (state.local) {
     // En el modo local el lanzador compromete su jugada antes que el bateador.
@@ -197,10 +189,9 @@ export function descartarYRobar(state, cartaId) {
   const lado = ladoActivo(state);
   if (!manoDelLado(state, lado).some(c => c.id === cartaId)) return false;
   moverADescarte(state, lado, cartaId);
-  robarCarta(state, lado, state.rng);
+  rellenarMano(state, lado);
   if (lado === "jugador") state.descartesRestantes--;
   else state.local.descartes--;
-  asegurarTipoEnMano(state, lado, tipoCartaJugador(state, lado), state.rng);
   return true;
 }
 
@@ -271,13 +262,11 @@ function resolverJugadas(state, jugadaJugador, jugadaCasa) {
   else state.carrerasCasa += res.carreras;
   state.bases = res.nuevasBases;
 
-  // --- Mueve las cartas jugadas al descarte de cada lado y rellena manos ---
+  // --- Mueve las cartas jugadas al descarte de cada lado ---
   moverADescarte(state, "jugador", cartaJugador.id);
   if (tacticaJugador) moverADescarte(state, "jugador", tacticaJugador.id);
   moverADescarte(state, "casa", cartaCasa.id);
   if (tacticaCasa) moverADescarte(state, "casa", tacticaCasa.id);
-  rellenarMano(state, "jugador", rng);
-  rellenarMano(state, "casa", rng);
 
   // --- Registra el turno en el historial ---
   const entrada = construirEntradaHistorial(state, {
@@ -291,6 +280,10 @@ function resolverJugadas(state, jugadaJugador, jugadaCasa) {
   if (state.bateadorActual > state.maxBateadores) {
     avanzarFase(state);
     cambioDeFase = true;
+  }
+  if (state.fase !== "fin") {
+    rellenarMano(state, "jugador");
+    rellenarMano(state, "casa");
   }
   state.jugadaIAPendiente = null;
 

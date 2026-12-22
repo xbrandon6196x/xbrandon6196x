@@ -3,7 +3,7 @@
 // =============================================================================
 
 import { crearCarta, el } from "./components.js?v=20261221";
-import { nombreLado } from "../engine/gameEngine.js";
+import { nombreLado } from "../engine/gameEngine.js?v=20261222b";
 
 /** Muestra una pantalla por su nombre y oculta las demás. */
 export function mostrarPantalla(nombre) {

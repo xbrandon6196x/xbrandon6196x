@@ -1,12 +1,14 @@
 import { calcularEstadisticas } from "../data/estadisticas.js";
-import { leerResultados } from "../data/progreso.js?v=20261221";
+import { leerResultados } from "../data/progreso.js?v=20261222b";
+import { productos } from "../data/tienda.js?v=20261222b";
 import { el, ROTULO_TIPO } from "./components.js?v=20261221";
-import { mostrarPantalla } from "./screens.js?v=20261221";
+import { mostrarPantalla } from "./screens.js?v=20261222b";
 
 const DIFICULTADES = { facil: "Fácil", normal: "Normal", dificil: "Difícil" };
 const POR_PAGINA = 12;
 const porcentaje = new Intl.NumberFormat("es-MX", { style: "percent", maximumFractionDigits: 1 });
 const fechaLocal = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" });
+const nombresTienda = new Map(productos.map(({ carta }) => [carta.id, carta.nombre]));
 
 const marcador = p => `${p.aFavor}–${p.enContra}`;
 const diferencia = p => {
@@ -46,7 +48,7 @@ function pintarCartas(contenedor, cartas, tipo) {
       pitcher: `${carta.outs} outs · ${carta.permitidas} carreras permitidas`,
       tactica: "—",
     }[carta.tipo];
-    return fila(`${carta.nombre} · ${ROTULO_TIPO[carta.tipo]}`, carta.usos, carta.favorables, detalle);
+    return fila(`${nombresTienda.get(carta.id) ?? carta.nombre} · ${ROTULO_TIPO[carta.tipo]}`, carta.usos, carta.favorables, detalle);
   }));
 }
 
