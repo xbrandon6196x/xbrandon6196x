@@ -667,3 +667,166 @@ body::after {
   .grano { animation: none !important; }
   .carta[role="button"]:hover, .carta--seleccionada { transform: none; }
 }
+
+/* Portada de grada y mesa de exhibición */
+.panel-inicio {
+  width: min(1020px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: radial-gradient(ellipse at 12% 43%, #4b4031, transparent 59%), #181612;
+}
+.portada-arte { position: relative; align-self: stretch; overflow: hidden; min-height: 320px; isolation: isolate; }
+.portada-arte img {
+  position: absolute; left: 50%; top: 50%; width: 53%; height: auto;
+  border: 1px solid #766750; border-radius: 6px;
+  box-shadow: 0 18px 35px #090805c7; filter: saturate(.62);
+}
+.portada-arte img:nth-child(1) { transform: translate(-88%, -48%) rotate(-15deg); }
+.portada-arte img:nth-child(2) { transform: translate(-50%, -51%) rotate(-1deg); z-index: 2; }
+.portada-arte img:nth-child(3) { transform: translate(-9%, -48%) rotate(13deg); }
+.portada-menu { min-width: 0; }
+.portada-menu .titulo { text-align: left; font-size: clamp(2.2rem, 5vw, 4.4rem); letter-spacing: -.025em; }
+.portada-menu .subtitulo { text-align: left; color: #dcc5a0; margin: .5rem 0 1.2rem; }
+.portada-jugar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .6rem; }
+.portada-jugar .btn { min-height: 46px; padding-inline: .55rem; }
+.portada-jugar .btn--principal { grid-column: 1 / -1; }
+.portada-menu .dificultad, .portada-enlaces { justify-content: start; gap: .45rem; }
+.portada-menu .dificultad .btn, .portada-enlaces .btn { padding-inline: .66rem; font-size: .88rem; }
+.portada-menu .reglas { margin-top: 1.1rem; border-block: 1px solid #5a5041; padding-block: .66rem; }
+.portada-menu .reglas summary { cursor: pointer; color: #eed6af; }
+.portada-menu .reglas ul { margin-bottom: 0; }
+.portada-perfil { display: flex; align-items: center; gap: .65rem 1rem; flex-wrap: wrap; padding-top: 1rem; }
+.portada-perfil .victorias { margin: 0; }
+.portada-perfil [data-sonido] { margin-left: auto; }
+
+#pantalla-juego { background:
+  repeating-linear-gradient(0deg, transparent 0 72px, #140e0aad 73px 75px, #85634445 76px 77px),
+  repeating-linear-gradient(3deg, transparent 0 8px, #30201742 9px, transparent 11px 18px),
+  radial-gradient(ellipse at 48% 36%, #59402c, #291d16 74%, #18120e);
+}
+#pantalla-juego .adornos { opacity: .48; }
+.marcador {
+  color: #f2e6cf; border-color: #826a4e;
+  background: linear-gradient(155deg,#342b21,#171410);
+  box-shadow: 0 5px 19px #140b07ad;
+  border-radius: 4px;
+}
+.marcador__caja { background: #171511; border: 1px solid #7c6950; box-shadow: none; }
+.marcador__carreras {
+  color: #fbe2ac; min-width: 1.3em; padding: .03em .17em 0; text-align: center;
+  font-variant-numeric: tabular-nums; background: #080806; border-bottom: 1px solid #514536;
+}
+.marcador__fila.marcador__lado--activo { background: #453722; }
+.marcador__fila { gap: .35rem; }
+.marcador__nombre { white-space: nowrap; letter-spacing: .09em; }
+.marcador__entrada, .marcador__turno-local { color: #e3c588; }
+.marcador__fase { font-size: clamp(1rem, 2vw, 1.4rem); }
+.dot--on { background: #f0d6a0; border-color: #f0d6a0; }
+
+.campo {
+  background: radial-gradient(ellipse at 50% 47%, #594b36, #3b3024 55%, #302216);
+  border: 1px solid #a28156;
+  border-radius: 38% 38% 12% 12% / 23% 23% 14% 14%;
+  box-shadow: 0 12px 30px #120a07c0, inset 0 0 0 6px #201b17, inset 0 0 0 7px #66543d, inset 0 0 35px 8px #271d13;
+}
+.campo__lineas { filter: drop-shadow(0 1px 1px #16130d); }
+.campo__lineas .ln { stroke: #c6ae837a; stroke-width: 2.5; }
+.campo__lineas .ln--arco { stroke: #c5a97999; stroke-dasharray: 3 9; }
+.campo__lineas .ln--infield { fill: #9982662e; stroke: #ead3a599; }
+.campo__lineas .ln--monticulo { fill: #231c16; stroke: #b9986b8c; }
+.base, .base--home {
+  border-color: #b49a73; background: radial-gradient(circle at 38% 30%, #685945,#31271d);
+}
+.base:not(.base--home) { border-radius: 29%; }
+.base--ocupada { background: #f6e1a9; border-color: #fff5d2; box-shadow: 0 0 15px #ffe7a69e, 0 2px 7px #1b120c; }
+.mesa__rotulo {
+  color: #ffe8bf; font-size: .8rem; background: #221c15d9;
+  padding: .14rem .45rem; border: 1px solid #7c6648; border-radius: 2px; white-space: nowrap;
+}
+.mesa--lanzamiento .mesa__lado { filter: brightness(.88); }
+.mesa__zona:empty::before {
+  content: ""; width: 65px; height: 44px;
+  border: 1px dashed #e8cfa678; border-radius: 4px; background: #241c148c;
+}
+.mesa__centro { top: 48%; }
+.mesa__banner {
+  display: inline-block; min-height: 0; padding: .03em .38em .09em;
+  background: #170f0be8; border-block: 1px solid #ceb485;
+  color: #fff4d5; letter-spacing: .07em; text-shadow: 0 2px 2px #000;
+}
+.mesa__banner--out { color: #f5beac; }
+.mesa__banner--jonron { color: #fff0b6; }
+.mesa__slot { position: relative; }
+.mesa__tactica {
+  position: absolute; z-index: 4; top: 16%; left: calc(100% - 6px);
+  width: clamp(56px, 14vw, 92px); padding: .42rem .25rem; text-align: center;
+  background: #372c1e; color: #ffe7bd; border-color: #b59a71; transform: rotate(5deg);
+  box-shadow: 0 4px 9px #130d08a0; line-height: 1.15;
+}
+.mesa__tactica img {
+  display: block; margin: 0 auto .22rem; width: min(100%, 50px); aspect-ratio: 1;
+  object-fit: contain; border: 1px solid #a88e64;
+}
+
+.mesa__lectura { min-height: 4rem; background: #231b14; border: 1px solid #7d6446; border-radius: 3px; line-height: 1.35; }
+.pista { color: #eed29c; }
+.movimientos li { background: #3e3323; color: #fce9c7; }
+.zona-mano { background: linear-gradient(0deg,#1a130e 0%,#21170f 80%,transparent); padding-block: .5rem; border-radius: 3px; }
+.mano .carta[role="button"] { filter: saturate(.68); }
+.mano .carta--seleccionada { box-shadow: 0 0 0 3px #f1d191, 0 5px 16px #130c07; filter: none; }
+.mano__acciones .btn--principal, .portada-jugar .btn--principal {
+  background: linear-gradient(140deg,#f5dda7,#c7a873); border-color: #f3dba6; color: #21160d;
+}
+.mano__acciones .btn--principal:hover:not(:disabled), .portada-jugar .btn--principal:hover:not(:disabled) { background: #ffeabc; color: #21160d; }
+.panel-historial { background: #231a13; border-color: #7d6446; }
+.panel-historial summary { color: #ecd3a4; }
+.panel-tienda { background: radial-gradient(ellipse at 42% 0%,#392d1e,transparent 66%),#171410; }
+.tienda-producto { border-color: #7a664a; background: linear-gradient(155deg,#30281e,#1c1914); }
+.tienda-saldo { color: #f9dfaa; border-color: #ac8d59; }
+
+@media (min-width: 960px) {
+  .tapete {
+    display: grid; align-content: start; align-items: start; justify-items: center;
+    grid-template-columns: minmax(170px, .77fr) minmax(460px, 2.68fr) minmax(175px, .77fr);
+    grid-template-areas: "score field history" "score reading history" ". hand .";
+    gap: .55rem 1rem; padding: clamp(.8rem, 2vw, 1.55rem);
+  }
+  .marcador { grid-area: score; grid-template-columns: 1fr; gap: .62rem; }
+  .marcador__estado { padding: .35rem .15rem; }
+  .marcador__acciones { justify-content: space-between; }
+  .campo { grid-area: field; width: min(590px, 100%); margin: 0; }
+  .mesa__lectura { grid-area: reading; width: min(590px, 100%); }
+  .zona-mano { grid-area: hand; width: 100%; margin-top: 0; }
+  .panel-historial { grid-area: history; margin: 0; width: 100%; }
+  .historial { max-height: 55vh; }
+}
+
+@media (max-width: 580px) {
+  .panel-inicio { grid-template-columns: 1fr; gap: .25rem; margin-block: .25rem; }
+  .portada-arte { order: -1; min-height: 128px; height: clamp(128px, 37vw, 195px); }
+  .portada-arte img { width: min(33%, 118px); }
+  .portada-menu .titulo, .portada-menu .subtitulo { text-align: center; }
+  .portada-menu .subtitulo { margin-bottom: .85rem; letter-spacing: .13em; }
+  .portada-menu .dificultad, .portada-enlaces { justify-content: center; }
+  .marcador { padding: .42rem; gap: .42rem .55rem; }
+  .marcador__estado { gap: .1rem; }
+  .marcador__acciones .btn { min-height: 44px; }
+  .campo { min-height: 0; aspect-ratio: 600 / 460; margin-block: .55rem .2rem; }
+  .mesa__zona:empty::before { width: 49px; height: 30px; }
+  .mesa .carta, .mesa .carta--dorso { width: clamp(61px, 21vw, 87px); }
+  .mesa .carta--dorso { height: clamp(75px, 25vw, 110px); }
+  .mesa .carta--dorso-tactica { width: 32px; height: 45px; }
+  .mesa__rotulo { font-size: .7rem; }
+  .mesa__lectura { padding: .48rem; }
+  .pista, .mesa__sub { font-size: .83rem; }
+  .mano { padding-block: .68rem .35rem; }
+  .mano__acciones { gap: .4rem; }
+  .mano__acciones .btn { min-height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mano .carta[role="button"]:hover, .mano .carta--seleccionada { transform: none; }
+}

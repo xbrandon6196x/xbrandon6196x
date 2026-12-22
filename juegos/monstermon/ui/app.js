@@ -7,11 +7,11 @@
 // =============================================================================
 
 import { coleccion, mazoRecomendado, clonar } from "../data/cards.js";
-import { cartasDisponibles, mazoTematico } from "../data/tienda.js";
+import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=20261221";
 import {
   borrarPartidaEnCurso, comprarProducto, guardarPartidaEnCurso,
   leerPartidaEnCurso, leerPerfil, registrarPartida,
-} from "../data/progreso.js";
+} from "../data/progreso.js?v=20261221";
 import { resumirJugada, resumirPartida } from "../data/estadisticas.js";
 import {
   iniciarPartida, prepararTurno, ejecutarTurno, descartarYRobar,
@@ -20,13 +20,13 @@ import {
 } from "../engine/gameEngine.js";
 import {
   renderMarcador, renderDiamante, renderPista, renderMano, renderControles, renderHistorial,
-} from "./render.js";
-import { crearCarta, crearDorso, el } from "./components.js";
+} from "./render.js?v=20261221";
+import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=20261221";
 import { initAudio, reproducirTurno } from "./audio.js";
-import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js";
+import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=20261221";
 import { mostrarCartel, lanzarBola, ocultarCartel } from "./efectos.js";
-import { renderTienda, textoFichas } from "./tienda.js";
-import { initRecords } from "./records.js";
+import { renderTienda, textoFichas } from "./tienda.js?v=20261221";
+import { initRecords } from "./records.js?v=20261221";
 
 // --- Estado de presentación (NO es el estado de juego) -----------------------
 let state = null;                       // estado del motor (la "verdad")
@@ -125,10 +125,11 @@ async function abrirDeckBuilder(producto) {
     deckSeleccion.clear();
     mazoTematico(producto).forEach(carta => deckSeleccion.add(carta.id));
   }
+  const comprasVisibles = perfil.compras.join(",");
   pintarDeck();
   mostrarPantalla("deck");
   const actualizado = await leerPerfil();
-  const cambio = perfil.compras.join(",") !== actualizado.compras.join(",");
+  const cambio = comprasVisibles !== actualizado.compras.join(",");
   actualizarPerfil(actualizado);
   if (cambio && $("pantalla-deck").classList.contains("pantalla--activa")) pintarDeck();
 }
@@ -295,12 +296,12 @@ function pintarGuia(ronda = state) {
   const paso = faseResultado
     ? ronda.fase === "bateo"
       ? "2 de 4 · Lee el resultado y el avance de los corredores. Pulsa Siguiente turno."
-      : "4 de 4 · Un out frena la jugada. Tu fildeo reduce el avance en un hit. Sigue jugando."
+      : "4 de 4 · Un out deja a los corredores en su base. En un hit, el fildeo del pitcher reduce su avance."
     : ronda.fase === "bateo"
       ? seleccion.cartaId
         ? "1 de 4 · Si tienes una táctica de Swing o Velocidad, puedes añadirla. Confirma cuando estés listo."
         : "1 de 4 · Elige un bateador de tu mano. El Swing se compara con el Pitch de La Casa."
-      : "3 de 4 · Ahora lanzas. Elige un lanzador y, si quieres, una táctica de Pitch o Fildeo.";
+      : "3 de 4 · Ahora te toca pitchear. Elige un pitcher y, si quieres, añade una táctica de Pitch o Fildeo.";
   if ($("guia-paso").textContent !== paso) $("guia-paso").textContent = paso;
 }
 
@@ -330,9 +331,9 @@ function entregarDispositivo(cantidad) {
   const tipo = tipoCartaJugador(state, lado);
   $("entrega-ronda").textContent = state.desempate
     ? "Desempate"
-    : `${state.fase === "bateo" ? "1.ª" : "2.ª"} entrada · Ronda ${state.bateadorActual} de ${state.maxBateadores}`;
+    : `${state.fase === "bateo" ? "1.ª" : "2.ª"} entrada · Turno ${state.bateadorActual} de ${state.maxBateadores}`;
   $("entrega-titulo").textContent = `Pasa el dispositivo a ${nombre}`;
-  $("entrega-indicacion").textContent = tipo === "pitcher" ? "Te toca lanzar. Elige tu jugada primero." : "Te toca batear. El lanzador ya confirmó su jugada.";
+  $("entrega-indicacion").textContent = tipo === "pitcher" ? "Te toca lanzar. Elige tu jugada primero." : "Te toca batear. El pitcher ya confirmó su lanzamiento.";
   mostrarPantalla("entrega");
   $("entrega-titulo").focus();
 }
@@ -351,11 +352,11 @@ function verManoLocal() {
 function cartelDeFase(fase) {
   switch (fase) {
     case "pitcheo":
-      return { texto: "Cambio de Lado", sub: "Ahora lanzas — La Casa sube al bate", variante: "entrada" };
+      return { texto: "Segunda entrada", sub: "Tú lanzas y La Casa batea", variante: "entrada" };
     case "desempate_bateo":
-      return { texto: "Muerte Súbita", sub: "¡Empate! Tú bateas", variante: "desempate" };
+      return { texto: "Desempate", sub: "Tú tienes el primer turno al bate", variante: "desempate" };
     case "desempate_pitcheo":
-      return { texto: "La Casa Responde", sub: "Muerte súbita — tú lanzas", variante: "desempate" };
+      return { texto: "Desempate", sub: "La Casa tiene su turno al bate", variante: "desempate" };
     default:
       return null;
   }
@@ -503,6 +504,7 @@ function cancelarRevelado() {
   reveladoTimer = null;
   revelando = false;
   dom.mesa.querySelector(".bola")?.remove();
+  dom.mesa.classList.remove("mesa--lanzamiento");
 }
 
 function zonaJugador(lado) {
@@ -543,7 +545,7 @@ function mostrarSeleccion() {
     dom.mesaSub.textContent = `${nombre}. Confirma tu jugada cuando estés listo.`;
     zona.replaceChildren(envolverConTactica(carta, tactica, "carta--en-espera"));
   } else {
-    const tipo = tipoCartaJugador(state, lado) === "bateador" ? "un bateador" : "un lanzador";
+    const tipo = tipoCartaJugador(state, lado) === "bateador" ? "un bateador" : "un pitcher";
     dom.mesaSub.textContent = `Elige ${tipo}. La táctica es opcional.`;
     zona.replaceChildren();
   }
@@ -555,28 +557,33 @@ function revelarMesa(res, alRevelar) {
   const tacJugador = res.jugadorBateaAhora ? res.tacticaBat : res.tacticaPit;
   const tacCasa = res.jugadorBateaAhora ? res.tacticaPit : res.tacticaBat;
 
-  dom.mesaJugador.replaceChildren(envolverConTactica(cartaJugador, tacJugador, "anim-deal"));
-  dom.mesaCasa.replaceChildren(envolverConTactica(cartaCasa, tacCasa, "anim-flip"));
-
-  // La pelota viaja del pitcher al bateador (arriba=La Casa, abajo=Tú).
-  lanzarBola(dom.mesa, !res.jugadorBateaAhora);
-
-  // El banner del resultado aparece cuando la pelota "llega".
-  const etiqueta = { jonron: "¡JONRÓN!", hit: "HIT", out: "OUT" }[res.resultado];
+  const etiqueta = ROTULO_RESULTADO[res.resultado];
   const mostrarBanner = () => {
     reveladoTimer = null;
-    dom.mesaBanner.textContent = etiqueta;
+    dom.mesa.classList.remove("mesa--lanzamiento");
+    dom.mesaJugador.replaceChildren(envolverConTactica(cartaJugador, tacJugador, "anim-deal"));
+    dom.mesaCasa.replaceChildren(envolverConTactica(cartaCasa, tacCasa, "anim-flip"));
+    dom.mesaBanner.textContent = res.resultado === "jonron" ? `¡${etiqueta}!` : etiqueta;
     dom.mesaBanner.className = `mesa__banner mesa__banner--${res.resultado} visible`;
     const volado = res.volado ? " · Volado de moneda" : "";
     const carreras = res.carreras ? ` · +${res.carreras} ${res.carreras === 1 ? "carrera" : "carreras"}` : "";
     dom.mesaSub.textContent = `${etiqueta} · Swing ${res.swingFinal} vs Pitch ${res.pitchFinal}${volado}${carreras}`;
-    dom.movimientos.replaceChildren(...res.detalle.map(texto => el("li", { text: texto })));
-    dom.movimientos.hidden = res.detalle.length === 0;
+    const detalle = res.resultado === "jonron"
+      ? ["Anotan el bateador y todos los corredores en base."]
+      : res.detalle;
+    dom.movimientos.replaceChildren(...detalle.map(texto => el("li", { text: texto })));
+    dom.movimientos.hidden = detalle.length === 0;
     reproducirTurno(res.resultado, res.volado);
     alRevelar();
   };
   if (reduceMov()) mostrarBanner();
-  else reveladoTimer = setTimeout(mostrarBanner, 420);
+  else {
+    dom.mesaJugador.replaceChildren(crearDorso(state.local ? "Carta de Jugador 1" : "Tu carta"));
+    dom.mesaCasa.replaceChildren(crearDorso(`Carta de ${nombreLado(state, "casa")}`));
+    dom.mesa.classList.add("mesa--lanzamiento");
+    lanzarBola(dom.mesa, !res.jugadorBateaAhora);
+    reveladoTimer = setTimeout(mostrarBanner, 420);
+  }
 }
 
 /** ¿El usuario prefiere movimiento reducido? */
@@ -590,7 +597,11 @@ function envolverConTactica(carta, tactica, clase) {
   cartaEl.classList.add(clase);
   const hijos = [cartaEl];
   if (tactica) {
-    hijos.push(el("div", { class: "mesa__tactica", text: `${tactica.nombre} (+${tactica.valor} ${tactica.efecto})` }));
+    const imagen = tactica.sprite
+      ? el("img", { src: tactica.sprite, alt: "", decoding: "async", onerror: evento => evento.currentTarget.remove() })
+      : null;
+    const etiqueta = `${tactica.nombre} (+${tactica.valor} ${tactica.efecto[0].toUpperCase()}${tactica.efecto.slice(1)})`;
+    hijos.push(el("div", { class: "mesa__tactica" }, [imagen, el("span", { text: etiqueta })]));
   }
   return el("div", { class: "mesa__slot" }, hijos);
 }

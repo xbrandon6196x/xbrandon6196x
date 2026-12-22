@@ -26,7 +26,9 @@ function inicial(carta) {
 }
 
 /** Rótulo de tipo mostrado en la cinta superior de la carta (estilo "BATTER"). */
-const ROTULO_TIPO = { bateador: "Bateador", pitcher: "Pitcher", tactica: "Táctica" };
+export const ROTULO_TIPO = { bateador: "Bateador", pitcher: "Pitcher", tactica: "Táctica" };
+
+export const ROTULO_RESULTADO = { hit: "HIT", out: "OUT", jonron: "HOME RUN" };
 
 /** Valor que va en la insignia circular de la esquina. */
 function insigniaCarta(carta) {
@@ -38,7 +40,7 @@ function insigniaCarta(carta) {
 /** Texto de estadísticas según el tipo de carta. */
 function statsCarta(carta) {
   if (carta.tipo === "bateador") {
-    return [["SWING", carta.swing], ["VELOC", carta.velocidad]];
+    return [["SWING", carta.swing], ["VEL.", carta.velocidad]];
   }
   if (carta.tipo === "pitcher") {
     return [["PITCH", carta.pitch], ["FILDEO", carta.fildeo]];
@@ -113,6 +115,7 @@ export function crearCarta(carta, opts = {}) {
     imgFull.addEventListener("error", () => { imgFull.remove(); overlay.remove(); }, { once: true });
     imgFull.src = carta.sprite;
     node.append(imgFull, overlay);
+    if (imgFull.complete && imgFull.naturalWidth > 0) node.classList.add("carta--arte-completa");
   }
   return node;
 }

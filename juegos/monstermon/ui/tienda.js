@@ -1,8 +1,14 @@
-import { mazoTematico, productos } from "../data/tienda.js";
-import { crearCarta, el } from "./components.js";
+import { mazoTematico, productos } from "../data/tienda.js?v=20261221";
+import { crearCarta, el } from "./components.js?v=20261221";
 
 export function textoFichas(cantidad) {
   return `${cantidad} ${cantidad === 1 ? "ficha" : "fichas"}`;
+}
+
+function detalleCarta(carta) {
+  if (carta.tipo === "bateador") return `Swing ${carta.swing} · Velocidad ${carta.velocidad}`;
+  if (carta.tipo === "pitcher") return `Pitch ${carta.pitch} · Fildeo ${carta.fildeo}`;
+  return carta.descripcion;
 }
 
 export function renderTienda(dom, perfil, comprar, usarMazo, filtro = "") {
@@ -22,7 +28,7 @@ export function renderTienda(dom, perfil, comprar, usarMazo, filtro = "") {
     } else {
       detalle.append(
         el("h3", { text: carta.nombre }),
-        el("p", { text: tipo === "bateador" ? `Swing ${carta.swing} · Velocidad ${carta.velocidad}` : carta.descripcion }),
+        el("p", { text: detalleCarta(carta) }),
       );
     }
     if (adquirido && tipo === "mazo") {

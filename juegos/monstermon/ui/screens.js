@@ -2,7 +2,7 @@
 //  PANTALLAS — navegación e interfaz de Deck Builder y fin de partida
 // =============================================================================
 
-import { crearCarta, el } from "./components.js";
+import { crearCarta, el } from "./components.js?v=20261221";
 import { nombreLado } from "../engine/gameEngine.js";
 
 /** Muestra una pantalla por su nombre y oculta las demás. */

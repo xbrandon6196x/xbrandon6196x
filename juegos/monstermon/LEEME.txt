@@ -1,6 +1,6 @@
 Monstermon · Beta web
 
-Extrae los archivos. Desde la carpeta Monstermon-Beta, inicia:
+Extrae los archivos. Desde Monstermon-Beta ejecuta:
   python3 -m http.server 8766 --bind 127.0.0.1
-Abre http://127.0.0.1:8766/ en tu navegador.
+Abre http://127.0.0.1:8766/ o aloja esta carpeta en tu portafolio.
 Para una primera partida, elige Partida guiada.

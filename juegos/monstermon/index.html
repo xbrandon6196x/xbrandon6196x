@@ -9,47 +9,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Limelight&family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261221" />
 </head>
 <body>
 
   <!-- ===================== PANTALLA: INICIO ===================== -->
   <section id="pantalla-inicio" class="pantalla pantalla--activa">
     <div class="marco-deco panel-inicio">
-      <h1 class="titulo">Monstermon</h1>
-      <p class="subtitulo">Béisbol de Cartas · Edición 1930</p>
-
-      <div class="reglas">
-        <h2>Cómo se juega</h2>
+      <div class="portada-arte" aria-hidden="true">
+        <img src="assets/monstermon/kuri.webp" alt="" width="640" height="883" decoding="async">
+        <img src="assets/monstermon/rocky.webp" alt="" width="640" height="854" decoding="async">
+        <img src="assets/monstermon/manchas.webp" alt="" width="640" height="884" decoding="async">
+      </div>
+      <div class="portada-menu">
+        <h1 class="titulo">Monstermon</h1>
+        <p class="subtitulo">Béisbol de cartas · Edición 1930</p>
+        <div class="acciones-inicio portada-jugar">
+          <button id="btn-continuar-partida" type="button" class="btn btn--principal" hidden>Continuar partida</button>
+          <button id="btn-jugar-rapido" class="btn btn--principal">Partida rápida</button>
+          <button id="btn-jugar-local" class="btn">2 jugadores local</button>
+          <button id="btn-tutorial" class="btn">Partida guiada</button>
+        </div>
+        <div class="dificultad" role="group" aria-label="Dificultad de La Casa">
+          <span class="dificultad__label">La Casa</span>
+          <button class="btn btn--chip" data-dif="facil" aria-pressed="false">Fácil</button>
+          <button class="btn btn--chip" data-dif="normal" aria-pressed="true">Normal</button>
+          <button class="btn btn--chip" data-dif="dificil" aria-pressed="false">Difícil</button>
+        </div>
+        <div class="acciones-inicio portada-enlaces">
+          <button id="btn-deck" class="btn">Armar mazo</button>
+          <button id="btn-tienda" class="btn">Tienda</button>
+          <button class="btn" data-records="inicio">Récords</button>
+        </div>
+        <details class="reglas">
+          <summary>Cómo se juega</summary>
         <ul>
-          <li>Bateas <strong>5 turnos</strong> y luego lanzas <strong>5 turnos</strong>. Gana quien anote más carreras.</li>
-          <li><strong>Swing &gt; Pitch</strong> = hit · <strong>&lt;</strong> = out · <strong>empate</strong> = volado · <strong>+3 o más</strong> = ¡jonrón!</li>
-          <li>En un hit, cada quien avanza <em>máx(1, velocidad − fildeo)</em> bases. Los veloces anotan; nadie rebasa al de adelante.</li>
-          <li>Juega 1 carta de jugador y, opcional, 1 <strong>táctica</strong> (puntual): Swing/Velocidad al batear; Pitch/Fildeo al lanzar.</li>
-          <li>Puedes <strong>descartar y robar hasta 2</strong> cartas por fase. Todas las cartas están desbloqueadas.</li>
+          <li>Primera entrada al bate, segunda al pitcheo. Cada entrada dura <strong>5 turnos</strong>. Gana quien anote más carreras.</li>
+          <li>Si el Swing supera al Pitch por <strong>1 o 2</strong>, es <strong>hit</strong>. Por <strong>3 o más</strong>, es <strong>home run</strong>. Si queda por debajo, es <strong>out</strong>. Si empatan, un volado decide entre hit y out.</li>
+          <li>En un hit, el fildeo del pitcher reduce el avance de cada corredor. Avanzan al menos una base y nadie rebasa al corredor de adelante.</li>
+          <li>Juega un bateador o un pitcher según tu rol. Puedes añadir una táctica de Swing o Velocidad al batear, o de Pitch o Fildeo al lanzar.</li>
+          <li>Por entrada puedes <strong>descartar y robar hasta 2 cartas</strong>.</li>
         </ul>
+        </details>
+        <footer class="portada-perfil">
+          <p id="victorias" class="victorias" aria-live="polite">Victorias: 0</p>
+          <p id="fichas-inicio" class="victorias">Fichas: 0</p>
+          <button class="btn btn--mini" data-sonido aria-pressed="false">Sonido</button>
+          <a class="btn btn--mini" href="../../index.html#monstermon-card-game">Volver al portafolio</a>
+        </footer>
       </div>
-
-      <div class="dificultad" role="group" aria-label="Dificultad de La Casa">
-        <span class="dificultad__label">Dificultad de La Casa:</span>
-        <button class="btn btn--chip" data-dif="facil" aria-pressed="false">Fácil</button>
-        <button class="btn btn--chip" data-dif="normal" aria-pressed="true">Normal</button>
-        <button class="btn btn--chip" data-dif="dificil" aria-pressed="false">Difícil</button>
-      </div>
-
-      <div class="acciones-inicio">
-        <button id="btn-continuar-partida" type="button" class="btn btn--principal" hidden>Continuar partida</button>
-        <button id="btn-jugar-rapido" class="btn btn--principal">Partida rápida (32 cartas)</button>
-        <button id="btn-tutorial" class="btn">Partida guiada</button>
-        <button id="btn-jugar-local" class="btn">2 jugadores local</button>
-        <button id="btn-deck" class="btn">Armar mazo</button>
-        <button id="btn-tienda" class="btn">Tienda</button>
-        <button class="btn" data-records="inicio">Récords</button>
-      </div>
-      <p id="victorias" class="victorias" aria-live="polite">Victorias: 0</p>
-      <p id="fichas-inicio" class="victorias">Fichas: 0</p>
-      <button class="btn btn--mini" data-sonido aria-pressed="false">Sonido</button>
-      <a class="btn btn--mini" href="../../index.html#monstermon-card-game">Volver al portafolio</a>
     </div>
   </section>
 
@@ -80,6 +88,7 @@
       <label class="records-filtro">Ver en la tienda
         <select id="tienda-filtro">
           <option value="">Todo</option><option value="bateador">Bateadores</option>
+          <option value="pitcher">Pitchers</option>
           <option value="tactica">Tácticas</option><option value="mazo">Mazos</option>
         </select>
       </label>
@@ -134,12 +143,12 @@
         </div>
         <section class="records-panel" aria-labelledby="records-cartas-titulo">
           <h3 id="records-cartas-titulo">Estadísticas por carta</h3>
-          <p class="records-mensaje">Jugada favorable: hit o jonrón al bate, out al lanzar.</p>
+          <p class="records-mensaje">Jugada favorable: hit o home run al bate, out al lanzar.</p>
           <label class="records-filtro">Tipo de carta
             <select id="records-tipo">
               <option value="">Todas</option>
               <option value="bateador">Bateadores</option>
-              <option value="pitcher">Lanzadores</option>
+              <option value="pitcher">Pitchers</option>
               <option value="tactica">Tácticas</option>
             </select>
           </label>
@@ -196,7 +205,7 @@
             </div>
           </div>
           <div class="marcador__pista-fila">
-            <span class="marcador__etq">Bateadores</span>
+            <span class="marcador__etq">Turnos</span>
             <span id="round-dots" class="dots"></span>
           </div>
           <div class="marcador__pista-fila">
@@ -207,7 +216,7 @@
         <div class="marcador__estado">
           <span id="entrada" class="marcador__entrada">1.ª entrada</span>
           <span id="fase" class="marcador__fase">Tú bateas</span>
-          <span id="bateador-contador" class="marcador__contador">Bateador 1 de 5</span>
+          <span id="bateador-contador" class="marcador__contador">Turno 1 de 5</span>
           <span id="turno-local" class="marcador__turno-local" hidden></span>
         </div>
         <div class="marcador__acciones">
@@ -312,6 +321,6 @@
     </div>
   </div>
 
-  <script type="module" src="ui/app.js"></script>
+  <script type="module" src="ui/app.js?v=20261221"></script>
 </body>
 </html>

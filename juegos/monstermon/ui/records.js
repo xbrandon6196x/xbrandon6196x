@@ -1,10 +1,9 @@
 import { calcularEstadisticas } from "../data/estadisticas.js";
-import { leerResultados } from "../data/progreso.js";
-import { el } from "./components.js";
-import { mostrarPantalla } from "./screens.js";
+import { leerResultados } from "../data/progreso.js?v=20261221";
+import { el, ROTULO_TIPO } from "./components.js?v=20261221";
+import { mostrarPantalla } from "./screens.js?v=20261221";
 
 const DIFICULTADES = { facil: "Fácil", normal: "Normal", dificil: "Difícil" };
-const TIPOS = { bateador: "Bateador", pitcher: "Lanzador", tactica: "Táctica" };
 const POR_PAGINA = 12;
 const porcentaje = new Intl.NumberFormat("es-MX", { style: "percent", maximumFractionDigits: 1 });
 const fechaLocal = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short" });
@@ -43,11 +42,11 @@ function pintarCartas(contenedor, cartas, tipo) {
   }
   contenedor.replaceChildren(...visibles.map(carta => {
     const detalle = {
-      bateador: `${carta.hits} hits · ${carta.jonrones} jonrones`,
+      bateador: `${carta.hits} hits · ${carta.jonrones} ${carta.jonrones === 1 ? "home run" : "home runs"}`,
       pitcher: `${carta.outs} outs · ${carta.permitidas} carreras permitidas`,
       tactica: "—",
     }[carta.tipo];
-    return fila(`${carta.nombre} · ${TIPOS[carta.tipo]}`, carta.usos, carta.favorables, detalle);
+    return fila(`${carta.nombre} · ${ROTULO_TIPO[carta.tipo]}`, carta.usos, carta.favorables, detalle);
   }));
 }
 

@@ -1,4 +1,4 @@
-import { productos } from "./tienda.js";
+import { productos } from "./tienda.js?v=20261221";
 
 const BASE = "monstermon";
 const ALMACEN = "progreso";

@@ -5,7 +5,7 @@
 //  reenviar las interacciones del usuario a app.js (que llama al motor).
 // =============================================================================
 
-import { crearCarta, crearDiamante } from "./components.js";
+import { crearCarta, crearDiamante, ROTULO_RESULTADO } from "./components.js?v=20261221";
 import { jugadorBatea, tacticaAplicable } from "../engine/rules.js";
 import {
   tipoCartaJugador, faseTacticaJugador, ladoActivo, manoActiva, descartesActivos, nombreLado,
@@ -31,7 +31,7 @@ export function renderMarcador(state, dom, rondaResuelta = false) {
     bateo: "1.ª entrada", pitcheo: "2.ª entrada",
     desempate_bateo: "Desempate", desempate_pitcheo: "Desempate", fin: "Final",
   }[state.fase];
-  dom.bateadorContador.textContent = `Bateador ${Math.min(state.bateadorActual, state.maxBateadores)} de ${state.maxBateadores}`;
+  dom.bateadorContador.textContent = `Turno ${Math.min(state.bateadorActual, state.maxBateadores)} de ${state.maxBateadores}`;
   // Resalta quién batea ahora.
   dom.ladoJugador.classList.toggle("marcador__lado--activo", jugadorAlBate);
   dom.ladoCasa.classList.toggle("marcador__lado--activo", !jugadorAlBate && state.fase !== "fin");
@@ -132,12 +132,12 @@ export function renderHistorial(state, dom) {
       dom.historial.appendChild(crearLinea(`· ${h.texto}`, "historial__nota"));
       continue;
     }
-    const texto = `#${h.turno} ${h.quienBatea}: ${h.bateador} (Sw ${h.swingFinal}` +
+    const texto = `#${h.turno} ${h.quienBatea}: ${h.bateador} (Swing ${h.swingFinal}` +
       (h.tacticaBateo !== "—" ? ` +${h.tacticaBateo}` : "") +
-      `) vs ${h.pitcher} (Pi ${h.pitchFinal}` +
+      `) vs ${h.pitcher} (Pitch ${h.pitchFinal}` +
       (h.tacticaPitcheo !== "—" ? ` +${h.tacticaPitcheo}` : "") +
-      `) → ${h.resultado.toUpperCase()}` +
-      (h.carreras ? `, +${h.carreras}` : "") + `  [${h.marcador}]`;
+      `) → ${ROTULO_RESULTADO[h.resultado]}` +
+      (h.carreras ? `, +${h.carreras}` : "") + ` · Marcador ${h.marcador}`;
     dom.historial.appendChild(crearLinea(texto, `historial__turno historial--${h.resultado}`));
   }
   dom.historial.scrollTop = dom.historial.scrollHeight;
