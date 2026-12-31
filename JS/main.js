@@ -317,7 +317,7 @@ const progressBar  = document.getElementById('musicProgress');
 const timeDisplay  = document.getElementById('musicTime');
 const volumeSlider = document.getElementById('musicVolume');
 
-let isPlaying = false;
+const autoplayFallback = new AbortController();
 music.volume  = 0.1;
 
 function updateMusicExpansion() {
@@ -338,33 +338,36 @@ document.getElementById('musicExpand').addEventListener('click', event => {
   updateMusicExpansion();
 });
 
-playBtn.addEventListener('click', togglePlay);
 function setMusicButton(playing) {
-  isPlaying = playing;
   playBtn.textContent = playing ? '⏸' : '▶';
   playBtn.setAttribute('aria-label', ariaText(playing ? 'pause' : 'play'));
 }
 
-async function togglePlay() {
-  if (isPlaying) {
-    music.pause();
-    setMusicButton(false);
-  } else {
-    // Music starts only after the user explicitly presses the player button.
-    try {
-      await music.play();
-      setMusicButton(!music.paused);
-      setTimeout(() => {
-        if (music.paused) setMusicButton(false);
-      }, 500);
-    } catch {
-      setMusicButton(false);
-    }
-  }
+playBtn.addEventListener('click', () => {
+  autoplayFallback.abort();
+  if (music.paused) music.play().catch(() => setMusicButton(false));
+  else music.pause();
+});
+
+music.addEventListener('play', () => {
+  autoplayFallback.abort();
+  setMusicButton(true);
+});
+music.addEventListener('pause', () => setMusicButton(false));
+
+function startMusicAfterInteraction(event) {
+  if (!event.isTrusted || playBtn.contains(event.target)) return;
+  if (event.type === 'keydown' && (event.repeat || !['Enter', ' '].includes(event.key))) return;
+  autoplayFallback.abort();
+  if (music.paused) music.play().catch(() => setMusicButton(false));
 }
 
-music.addEventListener('play', () => setMusicButton(true));
-music.addEventListener('pause', () => setMusicButton(false));
+music.play().catch(error => {
+  if (error.name !== 'NotAllowedError' || autoplayFallback.signal.aborted) return;
+  const options = { signal: autoplayFallback.signal };
+  document.addEventListener('click', startMusicAfterInteraction, options);
+  document.addEventListener('keydown', startMusicAfterInteraction, options);
+});
 
 // Update progress bar as song plays
 music.addEventListener('timeupdate', () => {
