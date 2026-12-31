@@ -60,17 +60,17 @@ export function crearCarta(carta, opts = {}) {
   const nombre = el("div", { class: "carta__nombre", text: carta.nombre });
   const rotulo = el("div", { class: "carta__rotulo", text: tipo });
   const retrato = el("div", { class: "carta__retrato" });
-  const mostrarMarco = () => ilustracion.replaceChildren(rotulo, retrato, nombre);
-  if (carta.arteCompleto) {
-    ilustracion.append(imagen);
-  } else {
-    mostrarMarco();
-    retrato.append(imagen);
+  if (carta.arteCompleto) imagen.dataset.retrato = carta.id;
+  else if (carta.sprite && carta.tipo !== "tactica") {
+    // Extiende el fondo de los retratos cuadrados sin estirar al personaje.
+    const fondo = imagen.cloneNode(false);
+    fondo.className = "carta__fondo";
+    fondo.src = carta.sprite;
+    retrato.append(fondo);
   }
-  const mostrarInicial = () => {
-    retrato.textContent = inicial(carta);
-    mostrarMarco();
-  };
+  retrato.append(imagen);
+  ilustracion.append(rotulo, retrato, nombre);
+  const mostrarInicial = () => { retrato.textContent = inicial(carta); };
   imagen.addEventListener("error", mostrarInicial, { once: true });
   if (carta.sprite) imagen.src = carta.sprite;
   else mostrarInicial();
@@ -155,7 +155,9 @@ export function crearDiamante(bases) {
 export function crearFicha(carta) {
   const ficha = el("span", { class: "ficha-corredor", "aria-hidden": "true", text: inicial(carta) });
   if (carta.sprite) {
-    ficha.append(el("img", { src: carta.sprite, alt: "", onerror: e => e.target.remove() }));
+    const imagen = el("img", { src: carta.sprite, alt: "", onerror: e => e.target.remove() });
+    if (carta.arteCompleto) imagen.dataset.retrato = carta.id;
+    ficha.append(imagen);
   }
   return ficha;
 }

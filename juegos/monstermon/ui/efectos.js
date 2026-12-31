@@ -1,4 +1,4 @@
-import { crearFicha } from "./components.js?v=estadio1";
+import { crearFicha } from "./components.js?v=estadio2";
 
 // =============================================================================
 //  EFECTOS — capa cinemática (puro decorado, no toca el estado de juego)

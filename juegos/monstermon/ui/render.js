@@ -5,11 +5,11 @@
 //  reenviar las interacciones del usuario a app.js (que llama al motor).
 // =============================================================================
 
-import { crearCarta, crearDiamante, ROTULO_RESULTADO } from "./components.js?v=estadio1";
-import { jugadorBatea, tacticaAplicable } from "../engine/rules.js?v=estadio1";
+import { crearCarta, crearDiamante, ROTULO_RESULTADO } from "./components.js?v=estadio2";
+import { jugadorBatea, tacticaAplicable } from "../engine/rules.js?v=estadio2";
 import {
   tipoCartaJugador, faseTacticaJugador, ladoActivo, manoActiva, descartesActivos, nombreLado,
-} from "../engine/gameEngine.js?v=estadio1";
+} from "../engine/gameEngine.js?v=estadio2";
 
 export function rotuloRol(tipo) {
   return tipo === "pitcher" ? "PITCHER" : "BATEADOR";

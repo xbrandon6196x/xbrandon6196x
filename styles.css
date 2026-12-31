@@ -2212,3 +2212,19 @@ body { padding-bottom: calc(var(--player-height) + env(safe-area-inset-bottom));
   .compact-hero h1 { line-height: 1; }
   .compact-hero .hero-actions { margin-top: 14px; }
 }
+
+/* Distinguish top-level sections while keeping nested content on its parent surface. */
+[data-theme="dark"] .page-content > .reading-section { border-top: 1px solid var(--border); }
+[data-theme="dark"] .ambient-snake { opacity: .04; }
+.featured-games, #stats.case-metrics { background: transparent; }
+.featured-games { border-top: 1px solid var(--border); padding-top: 24px; }
+.games-grid { align-items: stretch; }
+.games-grid .featured-project { display: flex; flex-direction: column; }
+.games-grid .featured-project .executive-links { margin-top: auto; padding-top: 16px; }
+.course-grid { grid-template-columns: minmax(0, 1fr); }
+.course-grid .course-group { background: var(--bg2); }
+.course-group .course-qualification { font-weight: 600; color: var(--text); }
+@media (min-width: 901px) {
+  .course-group .course-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .course-group .course-list li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+}

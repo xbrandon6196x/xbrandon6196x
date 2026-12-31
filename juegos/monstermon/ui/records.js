@@ -1,8 +1,8 @@
-import { calcularEstadisticas } from "../data/estadisticas.js?v=estadio1";
-import { leerResultados } from "../data/progreso.js?v=estadio1";
-import { productos } from "../data/tienda.js?v=estadio1";
-import { el, ROTULO_TIPO } from "./components.js?v=estadio1";
-import { mostrarPantalla } from "./screens.js?v=estadio1";
+import { calcularEstadisticas } from "../data/estadisticas.js?v=estadio2";
+import { leerResultados } from "../data/progreso.js?v=estadio2";
+import { productos } from "../data/tienda.js?v=estadio2";
+import { el, ROTULO_TIPO } from "./components.js?v=estadio2";
+import { mostrarPantalla } from "./screens.js?v=estadio2";
 
 const DIFICULTADES = { facil: "Fácil", normal: "Normal", dificil: "Difícil" };
 const POR_PAGINA = 12;

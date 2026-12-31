@@ -6,25 +6,25 @@
 //  vive estado de PRESENTACIÓN (qué carta está seleccionada, modo descarte…).
 // =============================================================================
 
-import { efectivoBateador, efectivoPitcher } from "../engine/rules.js?v=estadio1";
-import { coleccion, mazoRecomendado, clonar } from "../data/cards.js?v=estadio1";
-import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=estadio1";
-import { leerPartidaEnCurso, guardarPartidaEnCurso, borrarPartidaEnCurso, comprarProducto, leerPerfil, registrarPartida } from "../data/progreso.js?v=estadio1";
-import { resumirJugada, resumirPartida } from "../data/estadisticas.js?v=estadio1";
+import { efectivoBateador, efectivoPitcher } from "../engine/rules.js?v=estadio2";
+import { coleccion, mazoRecomendado, clonar } from "../data/cards.js?v=estadio2";
+import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=estadio2";
+import { leerPartidaEnCurso, guardarPartidaEnCurso, borrarPartidaEnCurso, comprarProducto, leerPerfil, registrarPartida } from "../data/progreso.js?v=estadio2";
+import { resumirJugada, resumirPartida } from "../data/estadisticas.js?v=estadio2";
 import {
   adaptarManosGuardadas, iniciarPartida, prepararTurno, ejecutarTurno, descartarYRobar,
   partidaTerminada, tipoCartaJugador, ladoActivo, manoActiva, nombreLado,
   confirmarJugadaLocal,
-} from "../engine/gameEngine.js?v=estadio1";
+} from "../engine/gameEngine.js?v=estadio2";
 import {
   renderMarcador, renderDiamante, renderPista, renderMano, renderControles, renderHistorial, rotuloRol,
-} from "./render.js?v=estadio1";
-import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=estadio1";
-import { initAudio, reproducirTurno } from "./audio.js?v=estadio1";
-import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=estadio1";
-import { animarBases, mostrarCartel, lanzarBola, ocultarCartel, tiempoContacto } from "./efectos.js?v=estadio1";
-import { renderTienda, textoFichas } from "./tienda.js?v=estadio1";
-import { initRecords } from "./records.js?v=estadio1";
+} from "./render.js?v=estadio2";
+import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=estadio2";
+import { initAudio, reproducirTurno } from "./audio.js?v=estadio2";
+import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=estadio2";
+import { animarBases, mostrarCartel, lanzarBola, ocultarCartel, tiempoContacto } from "./efectos.js?v=estadio2";
+import { renderTienda, textoFichas } from "./tienda.js?v=estadio2";
+import { initRecords } from "./records.js?v=estadio2";
 
 // --- Estado de presentación (NO es el estado de juego) -----------------------
 let state = null;                       // estado del motor (la "verdad")
@@ -739,6 +739,9 @@ function initFin() {
 // =============================================================================
 function init() {
   cachearDom();
+  document.querySelector(".portada-arte").replaceChildren(
+    ...["pit_02", "bat_13", "bat_17"].map(id => crearCarta(coleccion.find(c => c.id === id)))
+  );
   initAudio();
   initRecords();
   initInicio();

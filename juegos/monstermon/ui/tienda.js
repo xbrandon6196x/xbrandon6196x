@@ -1,5 +1,5 @@
-import { mazoTematico, productos } from "../data/tienda.js?v=estadio1";
-import { botonAmpliar, crearCarta, el } from "./components.js?v=estadio1";
+import { mazoTematico, productos } from "../data/tienda.js?v=estadio2";
+import { botonAmpliar, crearCarta, el } from "./components.js?v=estadio2";
 
 export function textoFichas(cantidad) {
   return `${cantidad} ${cantidad === 1 ? "ficha" : "fichas"}`;
