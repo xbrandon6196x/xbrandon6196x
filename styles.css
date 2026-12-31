@@ -1849,8 +1849,8 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
 .personal-profile { display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 36px; }
 .personal-profile p { color: var(--muted); line-height: 1.8; max-width: 50ch; }
 .personal-profile img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.ambient-snake { opacity: 0.16; }
-[data-theme="dark"] .ambient-snake { opacity: 0.13; }
+.ambient-snake { opacity: .29; }
+[data-theme="dark"] .ambient-snake { opacity: .16; }
 
 @media (max-width: 900px) {
   .compact-hero { min-height: 0; padding: 22px 20px 26px; gap: 0; text-align: left; }
@@ -2215,7 +2215,6 @@ body { padding-bottom: calc(var(--player-height) + env(safe-area-inset-bottom));
 
 /* Distinguish top-level sections while keeping nested content on its parent surface. */
 [data-theme="dark"] .page-content > .reading-section { border-top: 1px solid var(--border); }
-[data-theme="dark"] .ambient-snake { opacity: .04; }
 .featured-games, #stats.case-metrics { background: transparent; }
 .featured-games { border-top: 1px solid var(--border); padding-top: 24px; }
 .games-grid { align-items: stretch; }

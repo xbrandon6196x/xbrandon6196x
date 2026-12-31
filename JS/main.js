@@ -399,7 +399,7 @@ function formatTime(secs) {
 const snakeCanvas = document.getElementById('ambientSnake');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if (snakeCanvas && !reduceMotion.matches) {
+if (snakeCanvas) {
   const ctx = snakeCanvas.getContext('2d');
   const directions = [
     { x: 1, y: 0 },
@@ -408,267 +408,288 @@ if (snakeCanvas && !reduceMotion.matches) {
     { x: 0, y: -1 },
   ];
 
-  let snake = [];
-  let direction = directions[0];
-  let target = { x: 0, y: 0 };
-  let targetPulse = 1;
   let cols = 0;
   let rows = 0;
   let grid = 18;
-  let snakeLength = 28;
   let lastStep = 0;
+  let startedAt = null;
   let snakeFrame = null;
   let resizeTimer = null;
-  let stuckSteps = 0;
-  let maxSnakeLength = 42;
+  let secondaryVisible = false;
+
+  function createSnake(secondary) {
+    let snake = [];
+    let direction = directions[0];
+    let target = { x: 0, y: 0 };
+    let targetPulse = 1;
+    let snakeLength = 28;
+    let stuckSteps = 0;
+    let maxSnakeLength = 42;
+
+    function wrap(value, max) {
+      return (value + max) % max;
+    }
+
+    function cellKey(cell) {
+      return `${cell.x},${cell.y}`;
+    }
+
+    function chooseTarget() {
+      const occupied = new Set(snake.map(part => `${part.x},${part.y}`));
+      const head = snake[0] || { x: 0, y: 0 };
+      let nextTarget = target;
+      let bestDistance = -1;
+
+      for (let attempts = 0; attempts < 90; attempts++) {
+        const candidate = {
+          x: Math.floor(Math.random() * cols),
+          y: Math.floor(Math.random() * rows),
+        };
+        const key = cellKey(candidate);
+        const distance = wrappedDistance(head, candidate);
+
+        if (!occupied.has(key) && distance > bestDistance) {
+          nextTarget = candidate;
+          bestDistance = distance;
+        }
+
+        if (bestDistance > Math.max(cols, rows) * 0.45) break;
+      }
+
+      target = nextTarget;
+      targetPulse = 1;
+    }
+
+    function nextCell(from, move) {
+      return {
+        x: wrap(from.x + move.x, cols),
+        y: wrap(from.y + move.y, rows),
+      };
+    }
+
+    function isOpposite(a, b) {
+      return a.x + b.x === 0 && a.y + b.y === 0;
+    }
+
+    function wrappedDistance(a, b) {
+      const dx = Math.min(Math.abs(a.x - b.x), cols - Math.abs(a.x - b.x));
+      const dy = Math.min(Math.abs(a.y - b.y), rows - Math.abs(a.y - b.y));
+      return dx + dy;
+    }
+
+    function findPathToTarget() {
+      const head = snake[0];
+      const startKey = cellKey(head);
+      const targetKey = cellKey(target);
+      const blocked = new Set(snake.slice(0, -1).map(cellKey));
+      const queue = [head];
+      const visited = new Set([startKey]);
+      const cameFrom = new Map([[startKey, null]]);
+
+      for (let index = 0; index < queue.length; index++) {
+        const current = queue[index];
+        const currentKey = cellKey(current);
+
+        if (currentKey === targetKey) break;
+
+        directions.forEach(move => {
+          if (currentKey === startKey && isOpposite(move, direction)) return;
+
+          const cell = nextCell(current, move);
+          const key = cellKey(cell);
+          if (visited.has(key) || blocked.has(key)) return;
+
+          visited.add(key);
+          cameFrom.set(key, { prev: currentKey, move });
+          queue.push(cell);
+        });
+      }
+
+      if (!cameFrom.has(targetKey)) return null;
+
+      let stepKey = targetKey;
+      let step = cameFrom.get(stepKey);
+
+      while (step && step.prev !== startKey) {
+        stepKey = step.prev;
+        step = cameFrom.get(stepKey);
+      }
+
+      return step ? step.move : null;
+    }
+
+    function bodyClearance(cell) {
+      const body = snake.slice(0, -1);
+      if (!body.length) return cols + rows;
+
+      return body.reduce((best, part) => {
+        return Math.min(best, wrappedDistance(cell, part));
+      }, cols + rows);
+    }
+
+    function chooseSafeMove() {
+      const head = snake[0];
+      const body = new Set(snake.slice(0, -1).map(cellKey));
+      const choices = directions
+        .filter(move => !isOpposite(move, direction))
+        .map(move => ({ move, cell: nextCell(head, move) }))
+        .filter(choice => !body.has(cellKey(choice.cell)));
+
+      if (!choices.length) return null;
+
+      return choices.sort((a, b) => {
+        const targetScore = wrappedDistance(a.cell, target) - wrappedDistance(b.cell, target);
+        const clearanceScore = bodyClearance(b.cell) - bodyClearance(a.cell);
+        return targetScore || clearanceScore;
+      })[0].move;
+    }
+
+    function resetSnake() {
+      const start = {
+        x: Math.floor(cols * (0.2 + Math.random() * 0.35)),
+        y: Math.floor(rows * (0.2 + Math.random() * 0.35)),
+      };
+
+      direction = directions[Math.floor(Math.random() * directions.length)];
+      snake = Array.from({ length: snakeLength }, (_, index) => ({
+        x: wrap(start.x - direction.x * index, cols),
+        y: wrap(start.y - direction.y * index, rows),
+      }));
+      stuckSteps = 0;
+      chooseTarget();
+    }
+
+    function moveSnake() {
+      if (!snake.length) resetSnake();
+
+      const head = snake[0];
+      const body = new Set(snake.slice(0, -1).map(cellKey));
+      const plannedMove = findPathToTarget() || chooseSafeMove();
+
+      if (!plannedMove) {
+        stuckSteps++;
+        if (stuckSteps > 2) resetSnake();
+        return;
+      }
+
+      direction = plannedMove;
+      const nextHead = nextCell(head, direction);
+
+      if (body.has(cellKey(nextHead))) {
+        stuckSteps++;
+        if (stuckSteps > 2) resetSnake();
+        return;
+      }
+
+      snake.unshift(nextHead);
+      stuckSteps = 0;
+
+      if (snake[0].x === target.x && snake[0].y === target.y) {
+        snakeLength = Math.min(maxSnakeLength, snakeLength + 1);
+        chooseTarget();
+      }
+      while (snake.length > snakeLength) snake.pop();
+    }
+
+    function drawSnake(showTarget) {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const bodyColor = isDark ? 'rgba(120, 255, 142,' : 'rgba(0, 116, 35,';
+      const headColor = isDark ? 'rgba(170, 255, 185, 0.45)' : 'rgba(0, 112, 32, 0.55)';
+      const targetColor = isDark ? 'rgba(155, 255, 170, 0.48)' : 'rgba(0, 132, 42, 0.45)';
+      const targetCoreColor = isDark ? 'rgba(230, 255, 235, 0.78)' : 'rgba(255, 255, 255, 0.82)';
+      const targetGlowColor = isDark ? 'rgba(120, 255, 142, 0.14)' : 'rgba(0, 198, 1, 0.12)';
+      const gap = Math.max(3, Math.floor(grid * 0.18));
+      const size = grid - gap;
+
+      if (showTarget) {
+        const pulse = (Math.sin(targetPulse) + 1) / 2;
+        const pulseSize = grid * (1.25 + pulse * 0.42);
+        const targetX = target.x * grid;
+        const targetY = target.y * grid;
+        ctx.fillStyle = targetGlowColor;
+        ctx.fillRect(targetX + (grid - pulseSize) / 2, targetY + grid * 0.34, pulseSize, grid * 0.32);
+        ctx.fillRect(targetX + grid * 0.34, targetY + (grid - pulseSize) / 2, grid * 0.32, pulseSize);
+
+        ctx.fillStyle = targetColor;
+        ctx.fillRect(targetX + grid * 0.36, targetY + grid * 0.04, grid * 0.28, grid * 0.92);
+        ctx.fillRect(targetX + grid * 0.04, targetY + grid * 0.36, grid * 0.92, grid * 0.28);
+        ctx.fillStyle = targetCoreColor;
+        ctx.fillRect(targetX + grid * 0.4, targetY + grid * 0.4, grid * 0.2, grid * 0.2);
+        targetPulse += 0.14;
+      }
+
+      snake.forEach((part, index) => {
+        const opacity = Math.max(0.12, 0.32 - index * 0.006);
+        ctx.fillStyle = index === 0 ? headColor : `${bodyColor} ${opacity})`;
+        ctx.fillRect(part.x * grid + gap / 2, part.y * grid + gap / 2, size, size);
+      });
+
+      const head = snake[0];
+      ctx.fillStyle = isDark ? 'rgba(15, 15, 15, 0.8)' : 'rgba(255, 255, 255, 0.86)';
+      ctx.fillRect(
+        head.x * grid + grid * 0.36 + direction.x * grid * 0.18,
+        head.y * grid + grid * 0.36 + direction.y * grid * 0.18,
+        grid * 0.28,
+        grid * 0.28
+      );
+    }
+
+    function setup() {
+      snakeLength = Math.max(9, Math.min(secondary ? 13 : 34, Math.floor(cols * rows * (secondary ? 0.009 : 0.012))));
+      maxSnakeLength = secondary ? 15 : Math.min(44, snakeLength + 9);
+      resetSnake();
+    }
+
+    return { setup, move: moveSnake, draw: drawSnake };
+  }
+
+  const primary = createSnake(false);
+  const secondary = createSnake(true);
 
   function setupSnake() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     grid = window.innerWidth < 700 ? 16 : 18;
     cols = Math.ceil(window.innerWidth / grid);
     rows = Math.ceil(window.innerHeight / grid);
-    snakeLength = Math.min(42, Math.max(18, Math.floor(cols * rows * 0.012)));
-    maxSnakeLength = Math.min(54, Math.max(snakeLength, Math.floor(cols * rows * 0.05)));
-
     snakeCanvas.width = Math.ceil(window.innerWidth * dpr);
     snakeCanvas.height = Math.ceil(window.innerHeight * dpr);
     snakeCanvas.style.width = `${window.innerWidth}px`;
     snakeCanvas.style.height = `${window.innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const start = {
-      x: Math.floor(cols * 0.18),
-      y: Math.floor(rows * 0.28),
-    };
-    snake = Array.from({ length: snakeLength }, (_, index) => ({
-      x: wrap(start.x - index, cols),
-      y: start.y,
-    }));
-    direction = directions[0];
-    stuckSteps = 0;
+    primary.setup();
     lastStep = 0;
-    chooseTarget();
-  }
-
-  function wrap(value, max) {
-    return (value + max) % max;
-  }
-
-  function cellKey(cell) {
-    return `${cell.x},${cell.y}`;
-  }
-
-  function chooseTarget() {
-    const occupied = new Set(snake.map(part => `${part.x},${part.y}`));
-    const head = snake[0] || { x: 0, y: 0 };
-    let nextTarget = target;
-    let bestDistance = -1;
-
-    for (let attempts = 0; attempts < 90; attempts++) {
-      const candidate = {
-        x: Math.floor(Math.random() * cols),
-        y: Math.floor(Math.random() * rows),
-      };
-      const key = cellKey(candidate);
-      const distance = wrappedDistance(head, candidate);
-
-      if (!occupied.has(key) && distance > bestDistance) {
-        nextTarget = candidate;
-        bestDistance = distance;
-      }
-
-      if (bestDistance > Math.max(cols, rows) * 0.45) break;
-    }
-
-    target = nextTarget;
-    targetPulse = 1;
-  }
-
-  function nextCell(from, move) {
-    return {
-      x: wrap(from.x + move.x, cols),
-      y: wrap(from.y + move.y, rows),
-    };
-  }
-
-  function isOpposite(a, b) {
-    return a.x + b.x === 0 && a.y + b.y === 0;
-  }
-
-  function wrappedDistance(a, b) {
-    const dx = Math.min(Math.abs(a.x - b.x), cols - Math.abs(a.x - b.x));
-    const dy = Math.min(Math.abs(a.y - b.y), rows - Math.abs(a.y - b.y));
-    return dx + dy;
-  }
-
-  function findPathToTarget() {
-    const head = snake[0];
-    const startKey = cellKey(head);
-    const targetKey = cellKey(target);
-    const blocked = new Set(snake.slice(0, -1).map(cellKey));
-    const queue = [head];
-    const visited = new Set([startKey]);
-    const cameFrom = new Map([[startKey, null]]);
-
-    for (let index = 0; index < queue.length; index++) {
-      const current = queue[index];
-      const currentKey = cellKey(current);
-
-      if (currentKey === targetKey) break;
-
-      directions.forEach(move => {
-        if (currentKey === startKey && isOpposite(move, direction)) return;
-
-        const cell = nextCell(current, move);
-        const key = cellKey(cell);
-        if (visited.has(key) || blocked.has(key)) return;
-
-        visited.add(key);
-        cameFrom.set(key, { prev: currentKey, move });
-        queue.push(cell);
-      });
-    }
-
-    if (!cameFrom.has(targetKey)) return null;
-
-    let stepKey = targetKey;
-    let step = cameFrom.get(stepKey);
-
-    while (step && step.prev !== startKey) {
-      stepKey = step.prev;
-      step = cameFrom.get(stepKey);
-    }
-
-    return step ? step.move : null;
-  }
-
-  function bodyClearance(cell) {
-    const body = snake.slice(0, -1);
-    if (!body.length) return cols + rows;
-
-    return body.reduce((best, part) => {
-      return Math.min(best, wrappedDistance(cell, part));
-    }, cols + rows);
-  }
-
-  function chooseSafeMove() {
-    const head = snake[0];
-    const body = new Set(snake.slice(0, -1).map(cellKey));
-    const choices = directions
-      .filter(move => !isOpposite(move, direction))
-      .map(move => ({ move, cell: nextCell(head, move) }))
-      .filter(choice => !body.has(cellKey(choice.cell)));
-
-    if (!choices.length) return null;
-
-    return choices.sort((a, b) => {
-      const targetScore = wrappedDistance(a.cell, target) - wrappedDistance(b.cell, target);
-      const clearanceScore = bodyClearance(b.cell) - bodyClearance(a.cell);
-      return targetScore || clearanceScore;
-    })[0].move;
-  }
-
-  function resetSnake() {
-    const start = {
-      x: Math.floor(cols * (0.2 + Math.random() * 0.35)),
-      y: Math.floor(rows * (0.2 + Math.random() * 0.35)),
-    };
-
-    direction = directions[Math.floor(Math.random() * directions.length)];
-    snake = Array.from({ length: snakeLength }, (_, index) => ({
-      x: wrap(start.x - direction.x * index, cols),
-      y: wrap(start.y - direction.y * index, rows),
-    }));
-    stuckSteps = 0;
-    chooseTarget();
-  }
-
-  function moveSnake() {
-    if (!snake.length) resetSnake();
-
-    const head = snake[0];
-    const body = new Set(snake.slice(0, -1).map(cellKey));
-    const plannedMove = findPathToTarget() || chooseSafeMove();
-
-    if (!plannedMove) {
-      stuckSteps++;
-      if (stuckSteps > 2) resetSnake();
-      return;
-    }
-
-    direction = plannedMove;
-    const nextHead = nextCell(head, direction);
-
-    if (body.has(cellKey(nextHead))) {
-      stuckSteps++;
-      if (stuckSteps > 2) resetSnake();
-      return;
-    }
-
-    snake.unshift(nextHead);
-    stuckSteps = 0;
-
-    if (snake[0].x === target.x && snake[0].y === target.y) {
-      snakeLength = Math.min(maxSnakeLength, snakeLength + 1);
-      chooseTarget();
-    }
-    while (snake.length > snakeLength) snake.pop();
-  }
-
-  function drawSnake() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const bodyColor = isDark ? 'rgba(120, 255, 142,' : 'rgba(0, 198, 1,';
-    const headColor = isDark ? 'rgba(170, 255, 185, 0.45)' : 'rgba(0, 153, 0, 0.38)';
-    const targetColor = isDark ? 'rgba(155, 255, 170, 0.48)' : 'rgba(0, 198, 1, 0.34)';
-    const targetCoreColor = isDark ? 'rgba(230, 255, 235, 0.78)' : 'rgba(255, 255, 255, 0.82)';
-    const targetGlowColor = isDark ? 'rgba(120, 255, 142, 0.14)' : 'rgba(0, 198, 1, 0.12)';
-    const gap = Math.max(3, Math.floor(grid * 0.18));
-    const size = grid - gap;
-
-    const pulse = (Math.sin(targetPulse) + 1) / 2;
-    const pulseSize = grid * (1.25 + pulse * 0.42);
-    const targetX = target.x * grid;
-    const targetY = target.y * grid;
-    ctx.fillStyle = targetGlowColor;
-    ctx.fillRect(targetX + (grid - pulseSize) / 2, targetY + grid * 0.34, pulseSize, grid * 0.32);
-    ctx.fillRect(targetX + grid * 0.34, targetY + (grid - pulseSize) / 2, grid * 0.32, pulseSize);
-
-    ctx.fillStyle = targetColor;
-    ctx.fillRect(targetX + grid * 0.36, targetY + grid * 0.04, grid * 0.28, grid * 0.92);
-    ctx.fillRect(targetX + grid * 0.04, targetY + grid * 0.36, grid * 0.92, grid * 0.28);
-    ctx.fillStyle = targetCoreColor;
-    ctx.fillRect(targetX + grid * 0.4, targetY + grid * 0.4, grid * 0.2, grid * 0.2);
-    targetPulse += 0.14;
-
-    snake.forEach((part, index) => {
-      const opacity = Math.max(0.12, 0.32 - index * 0.006);
-      ctx.fillStyle = index === 0 ? headColor : `${bodyColor} ${opacity})`;
-      ctx.fillRect(part.x * grid + gap / 2, part.y * grid + gap / 2, size, size);
-    });
-
-    const head = snake[0];
-    ctx.fillStyle = isDark ? 'rgba(15, 15, 15, 0.8)' : 'rgba(255, 255, 255, 0.86)';
-    ctx.fillRect(
-      head.x * grid + grid * 0.36 + direction.x * grid * 0.18,
-      head.y * grid + grid * 0.36 + direction.y * grid * 0.18,
-      grid * 0.28,
-      grid * 0.28
-    );
+    startedAt = null;
+    secondaryVisible = false;
   }
 
   function animateSnake(timestamp) {
-    if (timestamp - lastStep > 92) {
-      moveSnake();
-      drawSnake();
+    startedAt ??= timestamp;
+    if (timestamp - lastStep > 105) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      primary.move();
+      primary.draw(true);
+
+      // Brief appearances add activity without a permanent second trail.
+      const phase = (timestamp - startedAt) % 16000;
+      if (phase >= 4500 && phase < 10000) {
+        if (!secondaryVisible) secondary.setup();
+        secondary.move();
+        ctx.globalAlpha = 0.65 * Math.min(1, (phase - 4500) / 600, (10000 - phase) / 600);
+        secondary.draw(false);
+        ctx.globalAlpha = 1;
+        secondaryVisible = true;
+      } else {
+        secondaryVisible = false;
+      }
       lastStep = timestamp;
     }
     snakeFrame = requestAnimationFrame(animateSnake);
   }
 
   function startSnake() {
-    setupSnake();
     cancelAnimationFrame(snakeFrame);
+    if (reduceMotion.matches || document.hidden) return;
+    setupSnake();
     snakeFrame = requestAnimationFrame(animateSnake);
   }
 
