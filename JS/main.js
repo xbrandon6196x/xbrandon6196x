@@ -1,16 +1,3 @@
-// ── PORTFOLIO ENTRY ─────────────────────────────
-if (!window.location.hash && 'scrollRestoration' in window.history) {
-  window.history.scrollRestoration = 'manual';
-}
-
-window.addEventListener('pageshow', () => {
-  window.requestAnimationFrame(() => {
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-  });
-});
-
 // ── MODAL MONSTERMON ──────────────────────────
 const modalJuego = document.getElementById('modal-juego');
 const modalClose = document.querySelector('.modal-close');
@@ -288,6 +275,8 @@ function applyLang(lang) {
   const mAudio = document.getElementById('bg-music');
   if (mBtn && mAudio) mBtn.setAttribute('aria-label', ariaText(mAudio.paused ? 'play' : 'pause'));
 
+  updateMusicExpansion();
+
   // Re-sync theme label
   updateThemeUI(html.getAttribute('data-theme'));
 }
@@ -301,15 +290,24 @@ function revelarDestino() {
   const destino = document.getElementById(id);
   if (!destino) return;
   let detalle = destino.closest('details');
-  let revelado = false;
   while (detalle) {
-    if (!detalle.open) { detalle.open = true; revelado = true; }
+    detalle.open = true;
     detalle = detalle.parentElement.closest('details');
   }
-  if (revelado) destino.scrollIntoView({ block: 'start' });
+  destino.scrollIntoView({ block: 'start', behavior: 'instant' });
+  highlightSection();
 }
 window.addEventListener('hashchange', revelarDestino);
-revelarDestino();
+window.history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => {
+  requestAnimationFrame(() => {
+    if (window.location.hash) revelarDestino();
+    else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      highlightSection();
+    }
+  });
+});
 
 
 // ── MUSIC PLAYER ──────────────────────────────
@@ -321,6 +319,24 @@ const volumeSlider = document.getElementById('musicVolume');
 
 let isPlaying = false;
 music.volume  = 0.1;
+
+function updateMusicExpansion() {
+  const button = document.getElementById('musicExpand');
+  const expanded = button.getAttribute('aria-expanded') === 'true';
+  const label = button.querySelector('.i18n');
+  label.dataset.es = expanded ? 'Contraer' : 'Expandir';
+  label.dataset.en = expanded ? 'Collapse' : 'Expand';
+  label.textContent = label.dataset[currentLang];
+}
+
+document.getElementById('musicExpand').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const expanded = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(expanded));
+  document.getElementById('musicControls').hidden = !expanded;
+  document.documentElement.classList.toggle('player-expanded', expanded);
+  updateMusicExpansion();
+});
 
 playBtn.addEventListener('click', togglePlay);
 function setMusicButton(playing) {
@@ -687,9 +703,9 @@ const destinations = [...mainNav.querySelectorAll('a')].map(link => ({
 function highlightSection() {
   header.classList.toggle('scrolled', window.scrollY > 4);
   let current = destinations[0];
+  const activationLine = header.getBoundingClientRect().bottom + 18;
   for (const item of destinations) {
-    const bounds = item.section.getBoundingClientRect();
-    if (bounds.top <= 110 && bounds.bottom > 110) current = item;
+    if (item.section.getBoundingClientRect().top <= activationLine) current = item;
   }
   for (const item of destinations) {
     if (item === current) item.link.setAttribute('aria-current', 'location');

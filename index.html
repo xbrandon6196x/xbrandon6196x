@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=musica-cursos">
+  <link rel="stylesheet" href="styles.css?v=navegacion-ux">
 </head>
 <body>
 <canvas class="ambient-snake" id="ambientSnake" aria-hidden="true"></canvas>
@@ -97,6 +97,16 @@
 <header class="site-header">
   <div class="topbar">
     <a href="#hero" class="bk-icon" aria-label="Inicio" data-aria-es="Inicio" data-aria-en="Home"><img src="bk_icon.png" alt="BK"></a>
+    <nav id="main-nav" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
+      <a href="#hero"><span aria-hidden="true">⌂</span><span class="i18n" data-es="Inicio" data-en="Home">Inicio</span></a>
+      <a href="#figou"><span aria-hidden="true">▤</span><span class="i18n" data-es="Caso Figou" data-en="Figou case">Caso Figou</span></a>
+      <a href="#projects"><span aria-hidden="true">▦</span><span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></a>
+      <a href="#skills"><span aria-hidden="true">◇</span><span class="i18n" data-es="Cómo trabajo" data-en="How I work">Cómo trabajo</span></a>
+      <a href="#experience"><span aria-hidden="true">▣</span><span class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</span></a>
+      <a href="#historia"><span aria-hidden="true">◷</span><span class="i18n" data-es="Mi historia" data-en="My story">Mi historia</span></a>
+      <a href="#certifications"><span aria-hidden="true">▤</span><span class="i18n" data-es="Formación" data-en="Education">Formación</span></a>
+      <a href="#contact"><span aria-hidden="true">✉</span><span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span></a>
+    </nav>
     <div class="quick-actions" role="group" aria-label="Preferencias" data-aria-es="Preferencias" data-aria-en="Preferences">
       <button type="button" class="quick-action" id="langToggle" aria-label="Cambiar idioma a inglés">
         <img src="translate_icon.png" alt="" aria-hidden="true">
@@ -108,16 +118,6 @@
       </button>
     </div>
     <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
-    <nav id="main-nav" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
-      <a href="#hero"><span aria-hidden="true">⌂</span><span class="i18n" data-es="Inicio" data-en="Home">Inicio</span></a>
-      <a href="#projects"><span aria-hidden="true">▦</span><span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></a>
-      <a href="#experience"><span aria-hidden="true">▣</span><span class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</span></a>
-      <a href="#historia"><span aria-hidden="true">◷</span><span class="i18n" data-es="Mi historia" data-en="My story">Mi historia</span></a>
-      <a href="#skills"><span aria-hidden="true">◇</span><span class="i18n" data-es="Filosofía" data-en="Philosophy">Filosofía</span></a>
-      <a href="#certifications"><span aria-hidden="true">▤</span><span class="i18n" data-es="Formación" data-en="Education">Formación</span></a>
-      <a href="#juegos"><span aria-hidden="true">⚄</span><span class="i18n" data-es="Juegos" data-en="Games">Juegos</span></a>
-      <a href="#contact"><span aria-hidden="true">✉</span><span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span></a>
-    </nav>
   </div>
 </header>
 
@@ -126,11 +126,11 @@
     <span class="music-icon" aria-hidden="true">🎵</span>
     <div class="music-meta">
       <span class="music-title">When The Music Drops</span>
-      <span class="music-artist">Brand's Pick 🎧</span>
     </div>
   </div>
-  <div class="music-controls">
-    <button class="music-ctrl-btn" id="musicPlayBtn" type="button" aria-label="Reproducir música">▶</button>
+  <button class="music-ctrl-btn" id="musicPlayBtn" type="button" aria-label="Reproducir música">▶</button>
+  <button type="button" class="music-expand" id="musicExpand" aria-expanded="false" aria-controls="musicControls"><span class="i18n" data-es="Expandir" data-en="Expand">Expandir</span></button>
+  <div class="music-controls" id="musicControls" hidden>
     <input type="range" id="musicProgress" class="music-progress" value="0" min="0" max="100" step="0.1" aria-label="Progreso de la canción" data-aria-es="Progreso de la canción" data-aria-en="Song progress">
     <span class="music-time" id="musicTime">0:00</span>
     <input type="range" id="musicVolume" class="music-volume" value="10" min="0" max="100" aria-label="Volumen de la música" data-aria-es="Volumen de la música" data-aria-en="Music volume">
@@ -181,7 +181,7 @@
     </div>
     <article class="reading-card">
       <h3 class="role-period i18n" data-es="Gerente de Operaciones y Transformación Digital" data-en="Operations and Digital Transformation Manager">Gerente de Operaciones y Transformación Digital</h3>
-      <p class="case-lead i18n" data-es="Como gerente de Operaciones y Transformación Digital, dirigí un equipo de 10 personas en una operación de más de 10,000 líneas activas. El volumen de trabajo alcanzó picos de hasta 150 tickets al mes." data-en="As Operations and Digital Transformation Manager, I led a team of 10 in an operation serving more than 10,000 active lines. Ticket volume peaked at 150 per month.">Como gerente de Operaciones y Transformación Digital, dirigí un equipo de 10 personas en una operación de más de 10,000 líneas activas. El volumen de trabajo alcanzó picos de hasta 150 tickets al mes.</p>
+      <p class="case-lead i18n" data-es="Al reemplazar las plataformas heredadas de Figou, prioricé recuperar la trazabilidad de los incidentes para que el equipo pudiera seguirlos desde el reporte hasta su resolución." data-en="When replacing Figou’s legacy platforms, I prioritized restoring incident traceability so the team could track each issue from initial report through resolution.">Al reemplazar las plataformas heredadas de Figou, prioricé recuperar la trazabilidad de los incidentes para que el equipo pudiera seguirlos desde el reporte hasta su resolución.</p>
       <section id="stats" class="compact-stats case-metrics">
         <h3 class="i18n" data-es="Resultados en la operación que dirigí en Figou" data-en="Results from the operation I led at Figou">Resultados en la operación que dirigí en Figou</h3>
         <div class="stats-bar">
@@ -190,7 +190,6 @@
           <div class="stat-item"><span class="stat-number">150</span><span class="stat-label i18n" data-es="Tickets al mes en periodos de mayor demanda" data-en="Tickets per month at peak demand">Tickets al mes en periodos de mayor demanda</span></div>
         </div>
       </section>
-      <p class="section-intro i18n" data-es="Integré agentes de inteligencia artificial en los flujos de atención y prioricé recuperar la trazabilidad de los incidentes al reemplazar las plataformas heredadas." data-en="I integrated AI agents into support workflows and prioritized restoring incident traceability as we replaced legacy platforms.">Integré agentes de inteligencia artificial en los flujos de atención y prioricé recuperar la trazabilidad de los incidentes al reemplazar las plataformas heredadas.</p>
       <p class="section-intro i18n" data-es="Coordiné a los equipos de Tecnología, Comercial y Soporte para llevar a producción la aplicación para iOS y Android y la plataforma web." data-en="I coordinated Technology, Commercial, and Support teams to launch the iOS and Android app and the web platform.">Coordiné a los equipos de Tecnología, Comercial y Soporte para llevar a producción la aplicación para iOS y Android y la plataforma web.</p>
       <p class="section-intro i18n" data-es="También desarrollé herramientas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad, y contribuí al desarrollo de tableros de seguimiento operativo." data-en="I also developed internal tools for document scanning, customer relationship management (CRM), enterprise resource planning (ERP), and identity recognition, and contributed to operational monitoring dashboards.">También desarrollé herramientas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad, y contribuí al desarrollo de tableros de seguimiento operativo.</p>
       <div class="it-result">
@@ -214,6 +213,7 @@
 
   <section id="projects" class="reading-section" tabindex="-1">
     <div class="section-heading"><div><h2 class="i18n" data-es="Productos de NEXO BK y proyectos propios" data-en="NEXO BK products and personal projects">Productos de NEXO BK y proyectos propios</h2></div></div>
+    <a class="text-link projects-games-link" href="#juegos"><span class="i18n" data-es="Ir a Juegos" data-en="Jump to Games">Ir a Juegos</span></a>
     <div class="featured-grid">
       <article class="reading-card featured-project">
         <div class="project-label">
@@ -656,6 +656,6 @@
   </div>
 </div>
 
-<script src="JS/main.js?v=musica-cursos"></script>
+<script src="JS/main.js?v=navegacion-ux"></script>
 </body>
 </html>
