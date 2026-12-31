@@ -6,27 +6,25 @@
 //  vive estado de PRESENTACIÓN (qué carta está seleccionada, modo descarte…).
 // =============================================================================
 
-import { coleccion, mazoRecomendado, clonar } from "../data/cards.js";
-import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=20261222b";
-import {
-  borrarPartidaEnCurso, comprarProducto, guardarPartidaEnCurso,
-  leerPartidaEnCurso, leerPerfil, registrarPartida,
-} from "../data/progreso.js?v=20261222b";
-import { resumirJugada, resumirPartida } from "../data/estadisticas.js";
+import { efectivoBateador, efectivoPitcher } from "../engine/rules.js?v=estadio1";
+import { coleccion, mazoRecomendado, clonar } from "../data/cards.js?v=estadio1";
+import { cartasDisponibles, mazoTematico } from "../data/tienda.js?v=estadio1";
+import { leerPartidaEnCurso, guardarPartidaEnCurso, borrarPartidaEnCurso, comprarProducto, leerPerfil, registrarPartida } from "../data/progreso.js?v=estadio1";
+import { resumirJugada, resumirPartida } from "../data/estadisticas.js?v=estadio1";
 import {
   adaptarManosGuardadas, iniciarPartida, prepararTurno, ejecutarTurno, descartarYRobar,
   partidaTerminada, tipoCartaJugador, ladoActivo, manoActiva, nombreLado,
   confirmarJugadaLocal,
-} from "../engine/gameEngine.js?v=20261222b";
+} from "../engine/gameEngine.js?v=estadio1";
 import {
   renderMarcador, renderDiamante, renderPista, renderMano, renderControles, renderHistorial, rotuloRol,
-} from "./render.js?v=20261222b";
-import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=20261221";
-import { initAudio, reproducirTurno } from "./audio.js";
-import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=20261222b";
-import { mostrarCartel, lanzarBola, ocultarCartel } from "./efectos.js";
-import { renderTienda, textoFichas } from "./tienda.js?v=20261222b";
-import { initRecords } from "./records.js?v=20261222b";
+} from "./render.js?v=estadio1";
+import { crearCarta, crearDorso, el, ROTULO_RESULTADO } from "./components.js?v=estadio1";
+import { initAudio, reproducirTurno } from "./audio.js?v=estadio1";
+import { mostrarPantalla, renderDeckBuilder, mazoValido, renderFin } from "./screens.js?v=estadio1";
+import { animarBases, mostrarCartel, lanzarBola, ocultarCartel, tiempoContacto } from "./efectos.js?v=estadio1";
+import { renderTienda, textoFichas } from "./tienda.js?v=estadio1";
+import { initRecords } from "./records.js?v=estadio1";
 
 // --- Estado de presentación (NO es el estado de juego) -----------------------
 let state = null;                       // estado del motor (la "verdad")
@@ -95,13 +93,13 @@ function initInicio() {
     });
   }
   $("btn-jugar-rapido").addEventListener("click", () => empezarPartida(mazoRecomendado()));
-  $("btn-tutorial").addEventListener("click", () => empezarPartida(mazoRecomendado(), false, true));
   $("btn-continuar-partida").addEventListener("click", continuarPartida);
   actualizarContinuar();
+  $("btn-tutorial").addEventListener("click", () => empezarPartida(mazoRecomendado(), false, true));
   $("btn-omitir-guia").addEventListener("click", () => {
     guiaActiva = false;
-    pintarGuia();
     guardarAvance(faseResultado);
+    pintarGuia();
     const destino = faseResultado ? dom.btnSiguiente : dom.mano.querySelector('[role="button"]');
     destino?.focus({ preventScroll: true });
   });
@@ -113,7 +111,18 @@ function initInicio() {
     mostrarPantalla(origenTienda?.id === "btn-fin-tienda" ? "fin" : "inicio");
     origenTienda?.focus();
   });
-  $("tienda-filtro").addEventListener("change", pintarTienda);
+  $("tienda-productos").addEventListener("click", mostrarPremioTienda);
+  for (const boton of $("tienda-filtro").children) {
+    boton.addEventListener("click", () => {
+      for (const seccion of $("tienda-filtro").children) {
+        seccion.setAttribute("aria-pressed", seccion === boton);
+      }
+      pintarTienda();
+      $("tienda-productos").scrollTop = 0;
+      $("tienda-productos").scrollLeft = 0;
+      mostrarPremioTienda();
+    });
+  }
   leerPerfil().then(actualizarPerfil);
 }
 
@@ -125,6 +134,7 @@ async function abrirDeckBuilder(producto) {
     deckSeleccion.clear();
     mazoTematico(producto).forEach(carta => deckSeleccion.add(carta.id));
   }
+  aplicarFiltroDeck("");
   const comprasVisibles = perfil.compras.join(",");
   pintarDeck();
   mostrarPantalla("deck");
@@ -135,12 +145,26 @@ async function abrirDeckBuilder(producto) {
 }
 function pintarDeck() {
   renderDeckBuilder({ rejilla: dom.rejilla, contador: dom.contador }, cartasDisponibles(perfil.compras), deckSeleccion, revalidarDeck);
+  aplicarFiltroDeck(document.querySelector('[data-tipo-filtro][aria-pressed="true"]').dataset.tipoFiltro);
   revalidarDeck();
+}
+
+function aplicarFiltroDeck(tipo) {
+  for (const boton of document.querySelectorAll("[data-tipo-filtro]")) {
+    boton.setAttribute("aria-pressed", boton.dataset.tipoFiltro === tipo);
+  }
+  for (const item of dom.rejilla.children) {
+    item.hidden = Boolean(tipo && item.querySelector(".carta").dataset.tipo !== tipo);
+  }
+  dom.rejilla.scrollTop = 0;
 }
 function revalidarDeck() {
   $("btn-deck-jugar").disabled = !mazoValido(cartasDisponibles(perfil.compras), deckSeleccion);
 }
 function initDeck() {
+  for (const boton of document.querySelectorAll("[data-tipo-filtro]")) {
+    boton.addEventListener("click", () => aplicarFiltroDeck(boton.dataset.tipoFiltro));
+  }
   $("btn-deck-completo").addEventListener("click", () => {
     cartasDisponibles(perfil.compras).forEach((c) => deckSeleccion.add(c.id));
     pintarDeck();
@@ -158,17 +182,26 @@ function initDeck() {
 //  TIENDA
 // =============================================================================
 function pintarTienda() {
-  renderTienda({ saldo: $("fichas-tienda"), productos: $("tienda-productos") }, perfil, comprar, abrirDeckBuilder, $("tienda-filtro").value);
+  const seccion = $("tienda-filtro").querySelector('[aria-pressed="true"]').dataset.seccion;
+  renderTienda({
+    saldo: $("fichas-tienda"), productos: $("tienda-productos"), detalle: $("tienda-detalle"),
+  }, perfil, comprar, abrirDeckBuilder, seccion);
+}
+
+function mostrarPremioTienda() {
+  $("tienda-estado").textContent = perfil.disponible
+    ? "Cada victoria contra La Casa te da una ficha."
+    : "El navegador no permite guardar las compras.";
 }
 
 async function abrirTienda(evento) {
   origenTienda = evento.currentTarget;
   $("tienda-estado").textContent = "Cargando fichas…";
   mostrarPantalla("tienda");
-  $("tienda-titulo").focus();
+  $("tienda-titulo").focus({ preventScroll: true });
   actualizarPerfil(await leerPerfil());
   pintarTienda();
-  $("tienda-estado").textContent = perfil.disponible ? "" : "El navegador no permite guardar las compras.";
+  mostrarPremioTienda();
 }
 
 async function comprar(id) {
@@ -184,7 +217,7 @@ async function comprar(id) {
     }[compra.estado];
     const tiendaActiva = $("pantalla-tienda").classList.contains("pantalla--activa");
     pintarTienda();
-    if (tiendaActiva) document.querySelector(`[data-producto="${id}"]`)?.focus({ preventScroll: true });
+    if (tiendaActiva) $("tienda-productos").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   } catch {
     $("tienda-estado").textContent = "No se pudo guardar la compra. Inténtalo de nuevo.";
   } finally {
@@ -288,7 +321,16 @@ function dibujarTurno(cartasCasa) {
   limpiarMesa(cartasCasa);
   renderPista(cartasCasa, dom);
   pintarTodo();
+  repartirMano();
   pintarGuia();
+}
+
+function repartirMano() {
+  if (reduceMov()) return;
+  for (const [i, carta] of [...dom.mano.children].entries()) {
+    carta.style.animationDelay = `${i * 45}ms`;
+    carta.classList.add("anim-deal");
+  }
 }
 
 function pintarGuia(ronda = state) {
@@ -347,6 +389,7 @@ function verManoLocal() {
   const rival = ladoActivo(state) === "jugador" ? "casa" : "jugador";
   renderPista(cartasComprometidas, dom, nombreLado(state, rival));
   pintarTodo();
+  repartirMano();
   dom.mano.querySelector('[role="button"]')?.focus({ preventScroll: true });
 }
 
@@ -409,7 +452,35 @@ function onDescartarCarta(carta) {
 }
 
 // --- Botones de acción -------------------------------------------------------
+function actualizarNavegacion() {
+  const mano = dom.mano;
+  const maximo = mano.scrollWidth - mano.clientWidth;
+  const navegacion = $("mano-navegacion");
+  navegacion.hidden = !mano.clientWidth || maximo <= 1;
+  if (navegacion.hidden) return;
+  const limites = mano.getBoundingClientRect();
+  const cartas = [...mano.children];
+  const visibles = cartas.filter(carta => {
+    const rect = carta.getBoundingClientRect();
+    const centro = rect.left + rect.width / 2;
+    return centro >= limites.left && centro <= limites.right;
+  });
+  const inicio = cartas.indexOf(visibles[0]) + 1;
+  $("mano-rango").textContent = `Cartas ${inicio}–${inicio + visibles.length - 1} de ${mano.children.length}`;
+  $("mano-anterior").disabled = mano.scrollLeft <= 1;
+  $("mano-siguiente").disabled = mano.scrollLeft >= maximo - 1;
+}
+
 function initControles() {
+  dom.mano.addEventListener("scroll", actualizarNavegacion, { passive: true });
+  new ResizeObserver(actualizarNavegacion).observe(dom.mano);
+  new MutationObserver(actualizarNavegacion).observe(dom.mano, { childList: true });
+  for (const [id, direccion] of [["mano-anterior", -1], ["mano-siguiente", 1]]) {
+    $(id).addEventListener("click", () => {
+      dom.mano.scrollBy({ left: direccion * dom.mano.clientWidth * .8, behavior: reduceMov() ? "instant" : "smooth" });
+      actualizarNavegacion();
+    });
+  }
   dom.btnJugar.addEventListener("click", onJugar);
   dom.btnDescartar.addEventListener("click", () => {
     if (faseResultado) return;
@@ -447,20 +518,11 @@ function salirPartida() {
   $(regreso).focus();
 }
 
-function registrarResultado() {
-  const id = partidaId;
-  registroPartida = registrarPartida(resumirPartida(state, id, jugadasPartida)).then(resultado => {
-    actualizarPerfil(resultado.perfil);
-    borrarPartidaEnCurso(id);
-    actualizarContinuar();
-    return resultado.ficha ? "+1 ficha por la victoria" : "";
-  }).catch(() => "No se pudo guardar el resultado de esta partida.");
-}
-
 function onJugar() {
   if (!state || !seleccion.cartaId || modoDescarte || faseResultado) return;
   const { fase, bateadorActual, maxBateadores, descartesRestantes } = state;
   const { cartaId, tacticaId } = seleccion;
+  const basesPrevias = state.bases;
   let res;
   if (state.local) {
     const confirmacion = confirmarJugadaLocal(state, cartaId, tacticaId);
@@ -486,14 +548,23 @@ function onJugar() {
   renderMano(state, dom, ctxRender());
   renderControles(state, dom, ctxRender());
   renderPista(0, dom);
-  revelarMesa(res, () => {
+  ocultarCartel();
+  revelarMesa(res, basesPrevias, () => {
     const ronda = partidaTerminada(state)
       ? state
       : { ...state, fase, bateadorActual, maxBateadores, descartesRestantes };
     renderMarcador(ronda, dom, true);
     renderDiamante({ bases: res.nuevasBases }, dom);
+    if (res.carreras && !reduceMov()) {
+      const marcador = res.jugadorBateaAhora ? dom.carrerasJugador : dom.carrerasCasa;
+      marcador.animate?.([
+        { transform: "scale(1.35)", backgroundColor: "#813624" },
+        { transform: "scale(1)", backgroundColor: "#080806" },
+      ], { duration: 450 });
+    }
     renderHistorial(state, dom);
     revelando = false;
+    if (guiaActiva && fase === "pitcheo") guiaCompleta = true;
     pintarGuia({ fase });
     renderControles(state, dom, ctxRender());
     dom.btnSiguiente.focus({ preventScroll: true });
@@ -505,7 +576,9 @@ function cancelarRevelado() {
   clearTimeout(reveladoTimer);
   reveladoTimer = null;
   revelando = false;
-  dom.mesa.querySelector(".bola")?.remove();
+  dom.mesa.querySelectorAll(".bola, .impacto").forEach(nodo => nodo.remove());
+  dom.diamante.classList.remove("en-carrera");
+  dom.diamante.querySelectorAll(":scope > .ficha-corredor").forEach(nodo => nodo.remove());
   dom.mesa.classList.remove("mesa--lanzamiento");
 }
 
@@ -544,47 +617,65 @@ function mostrarSeleccion() {
     zona.replaceChildren();
   } else if (carta) {
     const nombre = tactica ? `${carta.nombre} con ${tactica.nombre}` : carta.nombre;
-    dom.mesaSub.textContent = `${nombre}. Confirma tu jugada cuando estés listo.`;
+    const batea = carta.tipo === "bateador";
+    const valores = batea ? efectivoBateador(carta, tactica) : efectivoPitcher(carta, tactica);
+    const resumen = batea
+      ? `Swing ${valores.swing} · Velocidad ${valores.velocidad}`
+      : `Pitch ${valores.pitch} · Fildeo ${valores.fildeo}`;
+    dom.mesaSub.textContent = `${nombre} · ${resumen}`;
     zona.replaceChildren(envolverConTactica(carta, tactica, "carta--en-espera"));
   } else {
     const tipo = tipoCartaJugador(state, lado) === "bateador" ? "un bateador" : "un pitcher";
-    dom.mesaSub.textContent = `Elige ${tipo}. La táctica es opcional.`;
+    dom.mesaSub.textContent = tactica
+      ? `${tactica.nombre} (+${tactica.valor} ${tactica.efecto}) · Elige ${tipo}.`
+      : `Elige ${tipo}. La táctica es opcional.`;
     zona.replaceChildren();
   }
 }
 
-function revelarMesa(res, alRevelar) {
+function revelarMesa(res, basesPrevias, alRevelar) {
   const cartaJugador = res.jugadorBateaAhora ? res.bateadorCard : res.pitcherCard;
   const cartaCasa = res.jugadorBateaAhora ? res.pitcherCard : res.bateadorCard;
   const tacJugador = res.jugadorBateaAhora ? res.tacticaBat : res.tacticaPit;
   const tacCasa = res.jugadorBateaAhora ? res.tacticaPit : res.tacticaBat;
 
   const etiqueta = ROTULO_RESULTADO[res.resultado];
+  dom.mesaJugador.replaceChildren(envolverConTactica(cartaJugador, tacJugador, "anim-flip"));
+  dom.mesaCasa.replaceChildren(envolverConTactica(cartaCasa, tacCasa, "anim-flip"));
   const mostrarBanner = () => {
     reveladoTimer = null;
     dom.mesa.classList.remove("mesa--lanzamiento");
-    dom.mesaJugador.replaceChildren(envolverConTactica(cartaJugador, tacJugador, "anim-deal"));
-    dom.mesaCasa.replaceChildren(envolverConTactica(cartaCasa, tacCasa, "anim-flip"));
     dom.mesaBanner.textContent = res.resultado === "jonron" ? `¡${etiqueta}!` : etiqueta;
     dom.mesaBanner.className = `mesa__banner mesa__banner--${res.resultado} visible`;
-    const volado = res.volado ? " · Volado de moneda" : "";
-    const carreras = res.carreras ? ` · +${res.carreras} ${res.carreras === 1 ? "carrera" : "carreras"}` : "";
-    dom.mesaSub.textContent = `${etiqueta} · Swing ${res.swingFinal} vs Pitch ${res.pitchFinal}${volado}${carreras}`;
+    const volado = res.volado ? "Empate decidido por volado" : "";
+    const carreras = res.carreras ? `+${res.carreras} ${res.carreras === 1 ? "carrera" : "carreras"}` : "";
+    const duelo = el("span", { class: "duelo" }, [
+      el("span", { text: `${res.bateadorCard.nombre} · Swing ${res.swingFinal}` }),
+      el("span", { class: "duelo__vs", text: "VS" }),
+      el("span", { text: `${res.pitcherCard.nombre} · Pitch ${res.pitchFinal}` }),
+    ]);
+    dom.mesaSub.replaceChildren(duelo);
+    const detalleDuelo = [volado, carreras].filter(Boolean).join(" · ");
+    if (detalleDuelo) dom.mesaSub.append(el("strong", { class: "duelo__resultado", text: detalleDuelo }));
     const detalle = res.resultado === "jonron"
       ? ["Anotan el bateador y todos los corredores en base."]
       : res.detalle;
     dom.movimientos.replaceChildren(...detalle.map(texto => el("li", { text: texto })));
     dom.movimientos.hidden = detalle.length === 0;
     reproducirTurno(res.resultado, res.volado);
-    alRevelar();
+    const espera = reduceMov() || !dom.mesa.animate ? 0 : animarBases(dom.diamante, basesPrevias, res);
+    if (espera) {
+      reveladoTimer = setTimeout(() => {
+        dom.diamante.classList.remove("en-carrera");
+        alRevelar();
+      }, espera);
+    } else alRevelar();
   };
-  if (reduceMov()) mostrarBanner();
+  if (reduceMov() || !dom.mesa.animate) mostrarBanner();
   else {
-    dom.mesaJugador.replaceChildren(crearDorso(state.local ? "Carta de Jugador 1" : "Tu carta"));
-    dom.mesaCasa.replaceChildren(crearDorso(`Carta de ${nombreLado(state, "casa")}`));
     dom.mesa.classList.add("mesa--lanzamiento");
-    lanzarBola(dom.mesa, !res.jugadorBateaAhora);
-    reveladoTimer = setTimeout(mostrarBanner, 420);
+    lanzarBola(dom.mesa, res.resultado);
+    reveladoTimer = setTimeout(mostrarBanner, tiempoContacto);
   }
 }
 
@@ -602,8 +693,12 @@ function envolverConTactica(carta, tactica, clase) {
     const imagen = tactica.sprite
       ? el("img", { src: tactica.sprite, alt: "", decoding: "async", onerror: evento => evento.currentTarget.remove() })
       : null;
-    const etiqueta = `${tactica.nombre} (+${tactica.valor} ${tactica.efecto[0].toUpperCase()}${tactica.efecto.slice(1)})`;
-    hijos.push(el("div", { class: "mesa__tactica" }, [imagen, el("span", { text: etiqueta })]));
+    const efecto = tactica.efecto === "velocidad" ? "Vel." : tactica.efecto;
+    hijos.push(el("div", { class: "mesa__tactica" }, [
+      imagen,
+      el("span", { text: tactica.nombre }),
+      el("strong", { text: `+${tactica.valor} ${efecto}` }),
+    ]));
   }
   return el("div", { class: "mesa__slot" }, hijos);
 }
@@ -650,7 +745,20 @@ function init() {
   initDeck();
   initControles();
   initFin();
+  for (const id of ["btn-jugar-rapido", "btn-jugar-local", "btn-tutorial"]) {
+    $(id).disabled = false;
+  }
   mostrarPantalla("inicio");
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+function registrarResultado() {
+  const id = partidaId;
+  registroPartida = registrarPartida(resumirPartida(state, id, jugadasPartida)).then(resultado => {
+    actualizarPerfil(resultado.perfil);
+    borrarPartidaEnCurso(id);
+    actualizarContinuar();
+    return resultado.ficha ? "+1 ficha por la victoria" : "";
+  }).catch(() => "No se pudo guardar el resultado de esta partida.");
+}

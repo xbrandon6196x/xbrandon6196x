@@ -1236,7 +1236,7 @@ function updatePanel() {
 
 function updateControls() {
   const c = current(G);
-  document.getElementById('btn-lanzar').disabled = !(G.phase === 'roll' && !c.isAI && !G.winner);
+  document.getElementById('btn-lanzar-flot').disabled = document.getElementById('btn-lanzar').disabled = !(G.phase === 'roll' && !c.isAI && !G.winner);
 
   // Chips de dados (solo turno humano en fase de mover).
   const zona = document.getElementById('zona-dados-chips');
@@ -1568,6 +1568,37 @@ function renderFilas() {
   });
 }
 
+function conectarGuia() {
+  const guia = document.getElementById('guia-reglas');
+  const selector = document.getElementById('mesa-guia');
+  const opcionAnterior = selector.querySelector('option[value="anterior"]');
+  const comun = document.getElementById('guia-mexicana');
+  const casosPolicia = document.getElementById('guia-casos-policia');
+  const variantes = guia.querySelectorAll('[data-guia-variante]');
+
+  function mostrarMesa() {
+    const mesa = selector.value;
+    comun.hidden = mesa === 'anterior';
+    casosPolicia.hidden = mesa !== 'policias';
+    for (const variante of variantes) variante.hidden = variante.dataset.guiaVariante !== mesa;
+  }
+
+  selector.onchange = mostrarMesa;
+  document.querySelectorAll('[data-abrir-guia]').forEach(boton => {
+    boton.onclick = () => {
+      const mesa = G ? G.rules || 'anterior' : inicio.rules;
+      opcionAnterior.hidden = mesa !== 'anterior';
+      selector.value = mesa;
+      mostrarMesa();
+      guia.showModal();
+      clearTimeout(turnoTimer);
+    };
+  });
+  guia.addEventListener('close', () => {
+    if (G) continuarTurno();
+  });
+}
+
 function wireInicio() {
   // El juego conserva el idioma de la ficha para las etiquetas de navegación.
   let idioma = 'es';
@@ -1576,6 +1607,7 @@ function wireInicio() {
     elemento.textContent = elemento.dataset[idioma];
     elemento.lang = idioma;
   });
+
 
   document.querySelectorAll('.btn-modo').forEach(b => b.onclick = () => {
     document.querySelectorAll('.btn-modo').forEach(x => x.classList.remove('activo'));
@@ -1605,6 +1637,7 @@ function wireInicio() {
   }
   selectorReglas.onchange = mostrarReglas;
   mostrarReglas();
+  conectarGuia();
 
   function actualizarContinuar() {
     const botones = [[SAVE_KEY, 'btn-continuar'], [SAVE_KEY_LEGACY, 'btn-continuar-anterior']];
@@ -1618,6 +1651,9 @@ function wireInicio() {
   actualizarContinuar();
 
   document.getElementById('btn-lanzar').onclick = onRoll;
+  // Botonera flotante (spec 001): mismos handlers que el panel lateral.
+  document.getElementById('btn-lanzar-flot').onclick = onRoll;
+  document.getElementById('btn-menu-flot').onclick = () => document.getElementById('btn-menu').click();
   document.getElementById('btn-menu').onclick = () => {
     document.getElementById('pantalla-juego').classList.add('oculto');
     document.getElementById('pantalla-inicio').classList.remove('oculto');

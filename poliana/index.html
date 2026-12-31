@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poliana Mexicana — Juego de mesa</title>
-  <link rel="stylesheet" href="style.css?v=jugadas">
+  <link rel="stylesheet" href="style.css?v=guia1" />
 </head>
 <body>
 
@@ -12,27 +12,27 @@
   <section id="pantalla-inicio" class="pantalla">
     <div class="cuadro-inicio">
       <header class="encabezado-inicio">
+        <a class="enlace-portafolio i18n" href="../index.html#poliana-mexicana" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
         <span class="emblema-solar" aria-hidden="true"></span>
         <h1 class="titulo">Poliana <span>Mexicana</span></h1>
         <p class="subtitulo">Juego de mesa para 2 a 4 jugadores</p>
-        <a class="enlace-portafolio i18n" href="../index.html#poliana-mexicana" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
       </header>
 
       <div class="config-inicio">
         <div class="campo">
           <label>Modo de juego</label>
           <div class="botones-modo">
-            <button type="button" class="btn-modo activo" data-modo="hotseat">👥 Local (2-4 jugadores)</button>
-            <button type="button" class="btn-modo" data-modo="ai">🤖 Contra la máquina</button>
+            <button class="btn-modo activo" data-modo="hotseat">👥 Local (2-4 jugadores)</button>
+            <button class="btn-modo" data-modo="ai">🤖 Contra la máquina</button>
           </div>
         </div>
 
         <div class="campo">
           <label>Número de jugadores</label>
           <div class="botones-num">
-            <button type="button" class="btn-num activo" data-num="2">2</button>
-            <button type="button" class="btn-num" data-num="3">3</button>
-            <button type="button" class="btn-num" data-num="4">4</button>
+            <button class="btn-num activo" data-num="2">2</button>
+            <button class="btn-num" data-num="3">3</button>
+            <button class="btn-num" data-num="4">4</button>
           </div>
         </div>
 
@@ -50,39 +50,43 @@
           <p id="detalle-reglas" class="nota"></p>
         </div>
         <div class="campo botones-inicio">
-          <button type="button" id="btn-comenzar" class="btn-primario">¡A jugar!</button>
-          <button type="button" id="btn-continuar" class="btn-secundario oculto">Continuar partida</button>
-          <button type="button" id="btn-continuar-anterior" class="btn-secundario oculto">Continuar en el tablero anterior</button>
+          <button id="btn-comenzar" class="btn-primario">¡A jugar!</button>
+          <button id="btn-continuar" class="btn-secundario oculto">Continuar partida</button>
+          <button id="btn-continuar-anterior" class="btn-secundario oculto">Continuar en el tablero anterior</button>
         </div>
+        <button type="button" class="btn-guia" data-abrir-guia aria-haspopup="dialog">Cómo jugar</button>
       </div>
     </div>
   </section>
 
   <!-- ============ PANTALLA DE JUEGO ============ -->
   <section id="pantalla-juego" class="pantalla oculto">
+    <div class="navegacion-partida"><a class="enlace-portafolio i18n" href="../index.html#poliana-mexicana" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a></div>
     <div class="contenedor-juego">
       <!-- Tablero SVG -->
       <div class="zona-tablero">
-        <div class="navegacion-partida">
-          <a class="enlace-portafolio i18n" href="../index.html#poliana-mexicana" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
-          <button id="btn-menu" type="button" class="btn-secundario">Menú principal</button>
-        </div>
         <svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tablero de Poleana"></svg>
+        <!-- Botonera flotante sobre el tablero (spec 001) -->
+        <div class="botonera-flotante">
+          <button id="btn-menu-flot" class="btn-flot" title="Menú principal">↩</button>
+          <button id="btn-lanzar-flot" class="btn-flot primario">🎲 Lanzar</button>
+        </div>
       </div>
 
       <!-- Panel lateral -->
       <aside class="panel">
-        <div class="estado-turno">
+        <div class="panel-cabecera">
           <div id="variante-activa" class="variante-activa"></div>
-          <div id="turno-actual" class="turno-actual">Turno: <span></span></div>
+          <button type="button" class="btn-guia" data-abrir-guia aria-haspopup="dialog">Cómo jugar</button>
         </div>
+        <div id="turno-actual" class="turno-actual">Turno: <span></span></div>
 
         <div class="panel-dados">
           <div class="dados-num">
             <span id="dado-a">–</span>
             <span id="dado-b">–</span>
           </div>
-          <button type="button" id="btn-lanzar" class="btn-primario">🎲 Lanzar dados</button>
+          <button id="btn-lanzar" class="btn-primario">🎲 Lanzar dados</button>
         </div>
 
         <section class="jugadas" id="jugadas" aria-labelledby="titulo-jugadas" hidden>
@@ -103,19 +107,109 @@
           <ul id="log"></ul>
         </div>
 
+        <button id="btn-menu" class="btn-secundario">↩ Menú principal</button>
       </aside>
     </div>
 
     <!-- Overlay ganador -->
     <div id="overlay-ganador" class="overlay oculto">
       <div class="cuadro-ganador" role="dialog" aria-modal="true" aria-labelledby="texto-ganador">
+        <a class="enlace-portafolio i18n" href="../index.html#poliana-mexicana" data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</a>
         <span class="emblema-solar" aria-hidden="true"></span>
         <h2 id="texto-ganador">¡Ganó!</h2>
-        <button type="button" id="btn-revancha" class="btn-primario">Revancha</button>
+        <button id="btn-revancha" class="btn-primario">Revancha</button>
       </div>
     </div>
   </section>
 
-  <script src="game.js?v=jugadas"></script>
+  <dialog id="guia-reglas" class="guia-reglas" aria-labelledby="titulo-guia">
+    <header class="guia-cabecera">
+        <span class="emblema-solar" aria-hidden="true"></span>
+      <div>
+        <h2 id="titulo-guia">Cómo jugar</h2>
+        <p>Reglas de la Poliana Mexicana</p>
+      </div>
+      <form method="dialog" class="guia-cerrar">
+        <button type="submit" class="btn-guia" autofocus>Cerrar</button>
+      </form>
+    </header>
+
+    <div class="guia-contenido">
+      <div class="guia-selector">
+        <label for="mesa-guia">Reglas de la mesa</label>
+        <select id="mesa-guia">
+          <option value="policias">Cinco fichas con policías</option>
+          <option value="familiar">Cuatro fichas</option>
+          <option value="anterior" hidden>Tablero anterior</option>
+        </select>
+      </div>
+
+      <div id="guia-mexicana">
+        <p class="guia-objetivo">Gana quien dé la vuelta al tablero y lleve todas sus fichas a la meta.</p>
+
+        <div class="guia-recorrido">
+          <section>
+            <p class="guia-casillas" aria-hidden="true"><span>14</span><span class="guia-jade">•</span><span>1</span></p>
+            <h3>Sal de la celda</h3>
+            <p>Si tus dados suman 6, saca una ficha a la salida entre el 14 y el 1. Con 6 + 3, sácala directamente al 3 de tu color.</p>
+          </section>
+          <section>
+            <p class="guia-casillas" aria-hidden="true"><span>2</span><span>4</span><span class="guia-jade">6</span></p>
+            <h3>Avanza con los dados</h3>
+            <p>Suma los dos dados para mover una ficha, o usa un dado con cada una de dos fichas. En el juego, toca una ficha para ver sus jugadas.</p>
+          </section>
+          <section>
+            <p class="guia-casillas" aria-hidden="true"><span>9</span><span class="guia-zigzag">1</span><span class="guia-jade">7</span></p>
+            <h3>Entra al zigzag</h3>
+            <p>Al completar la vuelta, entra al zigzag por el 9 de tu color. Avanza en fila y usa la cuenta exacta para terminar.</p>
+          </section>
+        </div>
+
+        <section class="guia-variante" data-guia-variante="policias" aria-labelledby="guia-policias-titulo">
+          <h3 id="guia-policias-titulo">Cinco fichas con policías</h3>
+          <dl class="guia-reglas-lista">
+            <div><dt>Doble 6</dt><dd>Cada 6 puede sacar una ficha. También puedes usar uno para sacar y el otro para mover.</dd></div>
+            <div><dt>Policía desde el 3</dt><dd>En tu tirada puedes capturar una ficha rival en el perímetro, hacia delante o hacia atrás, si la distancia coincide con un dado o con la suma. La captura policial no da bono. Si usas un solo dado, el otro queda disponible.</dd></div>
+            <div><dt>Bonos de 20 y 10</dt><dd>Capturar con tu ficha da 20 pasos. Después del 7 del zigzag, un paso exacto completa el recorrido y da 10. Puedes repartir los pasos de bono entre tus fichas durante esa tirada.</dd></div>
+            <div><dt>Tres dobles seguidos</dt><dd>El tercer doble acaba el turno y manda a la celda las fichas que sacaste durante ese turno y que todavía están en juego.</dd></div>
+          </dl>
+        </section>
+
+        <section class="guia-variante" data-guia-variante="familiar" aria-labelledby="guia-familiar-titulo" hidden>
+          <h3 id="guia-familiar-titulo">Cuatro fichas</h3>
+          <dl class="guia-reglas-lista">
+            <div><dt>Doble 6</dt><dd>Saca dos fichas juntas a la salida o una directamente al 6 de tu color.</dd></div>
+            <div><dt>Captura</dt><dd>Si caes justo sobre una ficha rival sola en el perímetro, vuelve a su celda. El turno extra se obtiene con dobles.</dd></div>
+            <div><dt>Meta en el 7</dt><dd>Completa cada ficha al llegar con el número exacto al 7 del zigzag.</dd></div>
+          </dl>
+        </section>
+
+        <div class="guia-detalles">
+          <details>
+            <summary>Quién empieza y cuándo se vuelve a tirar</summary>
+            <p>El juego sortea con dos dados quién empieza. Gana la suma más alta y, si hay empate, solo vuelven a tirar los empatados. El turno sigue hacia la derecha. Un doble te da otra tirada, salvo el castigo del tercer doble en la mesa de cinco.</p>
+          </details>
+          <details>
+            <summary>Inmunidad, topes y torres</summary>
+            <p>Después del 14 puedes seguir por el perímetro o tomar el refugio numerado del 1 al 7, que vuelve a la pista por el 4. El refugio es más largo, pero ahí las fichas avanzan en fila y están a salvo de capturas.</p>
+            <p>Dos fichas del mismo color en una casilla del perímetro forman una torre que bloquea el paso. Puedes moverlas juntas con un doble, usando el valor de un dado, o desarmar la torre moviendo una ficha. En la mesa de cinco, una ficha puede frenarse antes de un tope si el dado lo alcanza o lo rebasa.</p>
+          </details>
+          <details id="guia-casos-policia">
+            <summary>Casos especiales de la mesa con policías</summary>
+            <p>Si tu policía y tu ficha pueden capturar al mismo rival con la tirada, la policía tiene prioridad. Con 6 + 3, si el 3 policial despeja tu salida natural, el juego puede ofrecer capturar y sacar una ficha en la misma jugada.</p>
+            <p>Un bono también puede capturar si termina exactamente en la casilla rival. Tras hacer una jugada puedes usar <strong>Terminar tirada</strong> para dejar dados o pasos de bono sin gastar.</p>
+          </details>
+        </div>
+      </div>
+
+      <section class="guia-variante" data-guia-variante="anterior" aria-labelledby="guia-anterior-titulo" hidden>
+        <h3 id="guia-anterior-titulo">Tablero anterior</h3>
+        <p>Esta modalidad aparece al retomar un guardado anterior. Saca con suma de 6 o hasta dos fichas con doble 6. Suma o reparte los dados para avanzar por la pista de 48 casillas. Lleva las cuatro fichas por el pasillo final a la meta con la cuenta exacta.</p>
+        <p>Los dobles y las capturas dan otra tirada. Al tercer doble seguido, la última ficha que moviste vuelve a casa. Algunas casillas son seguras y las casillas de policía te hacen retroceder cinco.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="game.js?v=guia1"></script>
 </body>
 </html>

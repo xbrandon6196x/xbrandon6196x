@@ -180,21 +180,30 @@ function ariaText(key) {
 
 // ── HAMBURGER MENU ────────────────────────────
 const hamburger = document.getElementById('hamburger');
-const sidebar   = document.getElementById('sidebar');
+const mainNav   = document.getElementById('main-nav');
+
+const compactMenu = window.matchMedia('(max-width: 1100px)');
+const header = document.querySelector('.site-header');
+compactMenu.addEventListener('change', () => abrirMenu(false));
+function cerrarFuera(event) {
+  if (mainNav.classList.contains('active') && !header.contains(event.target)) abrirMenu(false);
+}
+document.addEventListener('pointerdown', cerrarFuera);
+document.addEventListener('focusin', cerrarFuera);
 
 function abrirMenu(isOpen) {
-  sidebar.classList.toggle('active', isOpen);
+  mainNav.classList.toggle('active', isOpen);
   hamburger.setAttribute('aria-expanded', String(isOpen));
   hamburger.setAttribute('aria-label', ariaText(isOpen ? 'menuOpen' : 'menuClosed'));
 }
 
 hamburger.addEventListener('click', () => {
-  abrirMenu(!sidebar.classList.contains('active'));
+  abrirMenu(!mainNav.classList.contains('active'));
 });
 
-sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
+document.querySelectorAll('.topbar a').forEach(link => {
   link.addEventListener('click', () => {
-    if (window.innerWidth <= 900) {
+    if (compactMenu.matches) {
       abrirMenu(false);
       document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
     }
@@ -202,7 +211,7 @@ sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && window.innerWidth <= 900 && sidebar.classList.contains('active')) {
+  if (event.key === 'Escape' && compactMenu.matches && mainNav.classList.contains('active')) {
     abrirMenu(false);
     hamburger.focus();
   }
@@ -257,7 +266,7 @@ langToggle.addEventListener('click', () => {
 function applyLang(lang) {
   document.documentElement.lang = lang;
   document.documentElement.setAttribute('data-lang', lang);
-  langLabel.textContent = lang === 'es' ? 'English' : 'Español';
+  langLabel.textContent = lang === 'es' ? 'EN' : 'ES';
   langToggle.setAttribute('aria-label', lang === 'es'
     ? 'Cambiar idioma a inglés'
     : 'Switch language to Spanish');
@@ -274,7 +283,7 @@ function applyLang(lang) {
 
   // aria-labels dinámicos: conservan su estado en el idioma nuevo
   hamburger.setAttribute('aria-label',
-    ariaText(sidebar.classList.contains('active') ? 'menuOpen' : 'menuClosed'));
+    ariaText(mainNav.classList.contains('active') ? 'menuOpen' : 'menuClosed'));
   const mBtn = document.getElementById('musicPlayBtn');
   const mAudio = document.getElementById('bg-music');
   if (mBtn && mAudio) mBtn.setAttribute('aria-label', ariaText(mAudio.paused ? 'play' : 'pause'));
@@ -676,20 +685,22 @@ const footerYear = document.getElementById('footerYear');
 if (footerYear) footerYear.textContent = new Date().getFullYear();
 
 
-// ── SIDEBAR HIGHLIGHT ON SCROLL ───────────────
-const allSections = document.querySelectorAll('.page-content > section[id], .page-content > .about-choice[id]');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-
-  allSections.forEach(section => {
-    if (window.scrollY >= section.offsetTop - 100) current = section.id;
-  });
-
-  sidebar.querySelectorAll('a[href^="#"]').forEach(a => {
-    const href = a.getAttribute('href');
-    const active = href === '#' + current;
-    a.style.borderLeftColor = active ? '#fff' : 'transparent';
-    a.style.background      = active ? 'rgba(255,255,255,0.15)' : '';
-  });
-});
+// Follow the section in view, including the games nested in Projects.
+const destinations = [...mainNav.querySelectorAll('a')].map(link => ({
+  link, section: document.querySelector(link.hash)
+}));
+function highlightSection() {
+  header.classList.toggle('scrolled', window.scrollY > 4);
+  let current = destinations[0];
+  for (const item of destinations) {
+    const bounds = item.section.getBoundingClientRect();
+    if (bounds.top <= 110 && bounds.bottom > 110) current = item;
+  }
+  for (const item of destinations) {
+    if (item === current) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
+highlightSection();

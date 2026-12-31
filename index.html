@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=juegos-destacados">
+  <link rel="stylesheet" href="styles.css?v=ejecutivo-14">
 </head>
 <body>
 <canvas class="ambient-snake" id="ambientSnake" aria-hidden="true"></canvas>
@@ -94,31 +94,32 @@
   <source src="when-the-music-drops.mp3" type="audio/mp3">
 </audio>
 
-<!-- Hamburger -->
-<button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
-  <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-</button>
-
-<!-- Sidebar -->
-<nav class="sidebar" id="sidebar" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation"><ul>
-<li><a href="#hero" class="bk-icon" aria-label="Inicio" data-aria-es="Inicio" data-aria-en="Home"><img src="bk_icon.png" alt="BK"></a></li>
-<li><a href="#projects" class="sidebar-logos"><img src="proyects_icon.png" alt=""><span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></a></li>
-<li><a href="#experience" class="sidebar-logos"><img src="contacto_icon.png" alt=""><span class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</span></a></li>
-<li><a href="#skills" class="sidebar-logos"><img src="work_icon.png" alt=""><span class="i18n" data-es="Cómo trabajo" data-en="How I work">Cómo trabajo</span></a></li>
-<li><a href="#certifications" class="sidebar-logos"><img src="platzi_logo_icon.png" alt=""><span class="i18n" data-es="Formación" data-en="Education">Formación</span></a></li>
-<li><a href="#contact" class="sidebar-logos"><img src="contact_icon.png" alt=""><span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span></a></li>
-</ul></nav>
-
-<div class="quick-actions" role="group" aria-label="Preferencias" data-aria-es="Preferencias" data-aria-en="Preferences">
-  <button type="button" class="quick-action" id="langToggle" aria-label="Cambiar idioma a inglés">
-    <img src="translate_icon.png" alt="" aria-hidden="true">
-    <span id="langLabel">English</span>
-  </button>
-  <button type="button" class="quick-action" id="themeToggle" aria-label="Activar modo oscuro">
-    <span id="themeIcon" aria-hidden="true">🌙</span>
-    <span id="themeLabel" class="i18n" data-es="Oscuro" data-en="Dark">Oscuro</span>
-  </button>
-</div>
+<header class="site-header">
+  <div class="topbar">
+    <a href="#hero" class="bk-icon" aria-label="Inicio" data-aria-es="Inicio" data-aria-en="Home"><img src="bk_icon.png" alt="BK"></a>
+    <div class="quick-actions" role="group" aria-label="Preferencias" data-aria-es="Preferencias" data-aria-en="Preferences">
+      <button type="button" class="quick-action" id="langToggle" aria-label="Cambiar idioma a inglés">
+        <img src="translate_icon.png" alt="" aria-hidden="true">
+        <span id="langLabel">EN</span>
+      </button>
+      <button type="button" class="quick-action" id="themeToggle" aria-label="Activar modo oscuro">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+        <span id="themeLabel" class="i18n" data-es="Oscuro" data-en="Dark">Oscuro</span>
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+    <nav id="main-nav" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
+      <a href="#hero"><span aria-hidden="true">⌂</span><span class="i18n" data-es="Inicio" data-en="Home">Inicio</span></a>
+      <a href="#projects"><span aria-hidden="true">▦</span><span class="i18n" data-es="Proyectos" data-en="Projects">Proyectos</span></a>
+      <a href="#experience"><span aria-hidden="true">▣</span><span class="i18n" data-es="Experiencia" data-en="Experience">Experiencia</span></a>
+      <a href="#historia"><span aria-hidden="true">◷</span><span class="i18n" data-es="Mi historia" data-en="My story">Mi historia</span></a>
+      <a href="#skills"><span aria-hidden="true">◇</span><span class="i18n" data-es="Filosofía" data-en="Philosophy">Filosofía</span></a>
+      <a href="#certifications"><span aria-hidden="true">▤</span><span class="i18n" data-es="Formación" data-en="Education">Formación</span></a>
+      <a href="#juegos"><span aria-hidden="true">⚄</span><span class="i18n" data-es="Juegos" data-en="Games">Juegos</span></a>
+      <a href="#contact"><span aria-hidden="true">✉</span><span class="i18n" data-es="Contacto" data-en="Contact">Contacto</span></a>
+    </nav>
+  </div>
+</header>
 
 <!-- ── PAGE ── -->
 <div class="page-content">
@@ -130,7 +131,7 @@
         <p class="hero-role i18n" data-es="Fundador de NEXO BK" data-en="Founder of NEXO BK">Fundador de NEXO BK</p>
       </div>
       <p class="hero-experience i18n" data-es="Más de 9 años de trayectoria en tecnología, telecomunicaciones y operaciones." data-en="Over 9 years in technology, telecommunications and operations.">Más de 9 años de trayectoria en tecnología, telecomunicaciones y operaciones.</p>
-      <p class="hero-lead i18n" data-es="Lidero equipos de distintas disciplinas e integro agentes de IA para desarrollar aplicaciones, videojuegos y soluciones digitales." data-en="I lead cross-functional teams and integrate AI agents to build apps, video games and digital solutions.">Lidero equipos de distintas disciplinas e integro agentes de IA para desarrollar aplicaciones, videojuegos y soluciones digitales.</p>
+      <p class="hero-lead i18n" data-es="En NEXO BK lidero equipos multidisciplinarios e integro agentes de IA para desarrollar aplicaciones, videojuegos y plataformas digitales." data-en="At NEXO BK, I lead multidisciplinary teams and integrate AI agents to develop apps, video games and digital platforms.">En NEXO BK lidero equipos multidisciplinarios e integro agentes de IA para desarrollar aplicaciones, videojuegos y plataformas digitales.</p>
       <div id="achievements" class="achievement-inline hero-recognition" aria-labelledby="platzi-heading" role="group">
         <img src="platzi_top_student_2026.webp" alt="" decoding="async" width="96" height="96">
         <div>
@@ -142,7 +143,7 @@
       <div class="hero-actions">
         <a href="#figou" class="btn-primary"><span class="i18n" data-es="Ver caso Figou" data-en="View Figou case">Ver caso Figou</span></a>
         <a href="#projects" class="btn-outline"><span class="i18n" data-es="Explorar proyectos" data-en="Explore projects">Explorar proyectos</span></a>
-        <a href="CV_Brandon_Keymolent.pdf?v=20261222-figou" class="btn-outline" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
+        <a href="CV_Brandon_Keymolent.pdf?v=ejecutivo-14" class="btn-outline" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
         <a href="#juegos" class="text-link"><span class="i18n" data-es="Juegos" data-en="Games">Juegos</span></a>
         <a href="#press" class="text-link"><span class="i18n" data-es="Prensa" data-en="Press">Prensa</span></a>
       </div>
@@ -154,40 +155,31 @@
         <p class="hero-motto i18n" data-es="Conecta ideas, crea soluciones" data-en="Connect ideas, create solutions">Conecta ideas, crea soluciones</p>
       </div>
     </div>
-    <div class="hero-image"><img src="brand_perfil.webp" alt="Brandon Keymolent" fetchpriority="high" decoding="async"></div>
+    <div class="hero-image"><img src="brand_perfil.webp" alt="Brand Keymolent" fetchpriority="high" decoding="async"></div>
   </section>
 
   <section id="figou" class="reading-section executive-case" tabindex="-1">
     <div class="section-heading">
-      <h2 class="i18n" data-es="Figou Telecom · Liderazgo de operaciones y producto" data-en="Figou Telecom · Operations and product leadership">Figou Telecom · Liderazgo de operaciones y producto</h2>
+      <h2 class="i18n" data-es="Figou Telecom · Liderazgo de operaciones y transformación digital" data-en="Figou Telecom · Operations and Digital Transformation Leadership">Figou Telecom · Liderazgo de operaciones y transformación digital</h2>
     </div>
     <article class="reading-card">
-      <span class="role-period i18n" data-es="Experiencia previa · Gerente de Operaciones y Transformación Digital" data-en="Previous role · Operations &amp; Digital Transformation Manager">Experiencia previa · Gerente de Operaciones y Transformación Digital</span>
-      <p class="case-lead i18n" data-es="Las plataformas heredadas dificultaban seguir los incidentes. Prioricé recuperar la trazabilidad al reemplazarlas." data-en="Legacy platforms made incidents hard to track. I prioritized restoring traceability as we replaced them.">Las plataformas heredadas dificultaban seguir los incidentes. Prioricé recuperar la trazabilidad al reemplazarlas.</p>
-      <p class="section-intro i18n" data-es="Dirigí un equipo de 10 personas e integré agentes de IA en la operación. Coordiné a Tecnología, Comercial y Soporte para definir requisitos, integrar APIs y migrar datos." data-en="I led a team of 10 and integrated AI agents into operations. I coordinated Technology, Commercial and Support to define requirements, integrate APIs and migrate data.">Dirigí un equipo de 10 personas e integré agentes de IA en la operación. Coordiné a Tecnología, Comercial y Soporte para definir requisitos, integrar APIs y migrar datos.</p>
-      <p class="section-intro i18n" data-es="Desarrollé plataformas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad. También contribuí a los tableros de seguimiento operativo. Estas herramientas respaldaron la operación diaria y ayudaron a mejorar la infraestructura digital de trabajo en Figou." data-en="I built internal platforms for document scanning, customer relationship management (CRM), enterprise resource planning (ERP) and identity recognition. I also contributed to operational dashboards. These tools supported day-to-day operations and helped improve Figou’s digital work infrastructure.">Desarrollé plataformas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad. También contribuí a los tableros de seguimiento operativo. Estas herramientas respaldaron la operación diaria y ayudaron a mejorar la infraestructura digital de trabajo en Figou.</p>
-      <p class="section-intro i18n" data-es="La app para iOS y Android y la plataforma web llegaron a producción con documentación y seguimiento de incidentes." data-en="The iOS and Android app and web platform went live with documentation and incident tracking.">La app para iOS y Android y la plataforma web llegaron a producción con documentación y seguimiento de incidentes.</p>
-      <section id="stats" class="compact-stats case-metrics" aria-labelledby="figou-results-heading">
-        <h3 class="i18n" data-es="Resultados en la operación que dirigí en Figou" data-en="Results from the operation I led at Figou" id="figou-results-heading">Resultados en la operación que dirigí en Figou</h3>
+      <h3 class="role-period i18n" data-es="Gerente de Operaciones y Transformación Digital" data-en="Operations and Digital Transformation Manager">Gerente de Operaciones y Transformación Digital</h3>
+      <p class="case-lead i18n" data-es="Como gerente de Operaciones y Transformación Digital, dirigí un equipo de 10 personas en una operación de más de 10,000 líneas activas. El volumen de trabajo alcanzó picos de hasta 150 tickets al mes." data-en="As Operations and Digital Transformation Manager, I led a team of 10 in an operation serving more than 10,000 active lines. Ticket volume peaked at 150 per month.">Como gerente de Operaciones y Transformación Digital, dirigí un equipo de 10 personas en una operación de más de 10,000 líneas activas. El volumen de trabajo alcanzó picos de hasta 150 tickets al mes.</p>
+      <section id="stats" class="compact-stats case-metrics">
+        <h3 class="i18n" data-es="Resultados en la operación que dirigí en Figou" data-en="Results from the operation I led at Figou">Resultados en la operación que dirigí en Figou</h3>
         <div class="stats-bar">
-          <div class="stat-item">
-            <span class="stat-number">+10,000</span>
-            <span class="stat-label i18n" data-es="líneas activas" data-en="active lines">líneas activas</span>
-            <p class="stat-context i18n" data-es="Alcance de la operación a mi cargo como gerente de Operaciones y Transformación Digital." data-en="Scope of the operation I led as Operations and Digital Transformation Manager.">Alcance de la operación a mi cargo como gerente de Operaciones y Transformación Digital.</p>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">97 %</span>
-            <span class="stat-label i18n" data-es="de resolución de casos" data-en="case resolution rate">de resolución de casos</span>
-            <p class="stat-context i18n" data-es="Resultado reportado para la operación que dirigí en Figou, con picos de hasta 150 tickets al mes." data-en="Reported for the Figou operation I led, with peaks of up to 150 tickets per month.">Resultado reportado para la operación que dirigí en Figou, con picos de hasta 150 tickets al mes.</p>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">+40 %</span>
-            <span class="stat-label i18n" data-es="en velocidad de respuesta" data-en="in response speed">en velocidad de respuesta</span>
-            <p class="stat-context i18n" data-es="En Operaciones y Transformación Digital se reportó esta mejora en el contexto de los flujos automatizados con IA." data-en="This improvement was reported during my Operations and Digital Transformation role in connection with AI-automated workflows.">En Operaciones y Transformación Digital se reportó esta mejora en el contexto de los flujos automatizados con IA.</p>
-          </div>
+          <div class="stat-item"><span class="stat-number">+10,000</span><span class="stat-label i18n" data-es="Líneas activas" data-en="Active lines">Líneas activas</span></div>
+          <div class="stat-item"><span class="stat-number">10</span><span class="stat-label i18n" data-es="Personas a mi cargo" data-en="People I managed">Personas a mi cargo</span></div>
+          <div class="stat-item"><span class="stat-number">150</span><span class="stat-label i18n" data-es="Tickets al mes en periodos de mayor demanda" data-en="Tickets per month at peak demand">Tickets al mes en periodos de mayor demanda</span></div>
         </div>
-        <p class="stat-context support-metric i18n" data-es="En mi etapa anterior de Soporte TI (febrero a junio de 2025), la automatización de tickets con IA redujo los tiempos de atención en un 40 %." data-en="In my earlier IT Support role (February to June 2025), AI ticket automation reduced handling times by 40%.">En mi etapa anterior de Soporte TI (febrero a junio de 2025), la automatización de tickets con IA redujo los tiempos de atención en un 40 %.</p>
       </section>
+      <p class="section-intro i18n" data-es="Integré agentes de inteligencia artificial en los flujos de atención y prioricé recuperar la trazabilidad de los incidentes al reemplazar las plataformas heredadas." data-en="I integrated AI agents into support workflows and prioritized restoring incident traceability as we replaced legacy platforms.">Integré agentes de inteligencia artificial en los flujos de atención y prioricé recuperar la trazabilidad de los incidentes al reemplazar las plataformas heredadas.</p>
+      <p class="section-intro i18n" data-es="Coordiné a los equipos de Tecnología, Comercial y Soporte para llevar a producción la aplicación para iOS y Android y la plataforma web." data-en="I coordinated Technology, Commercial, and Support teams to launch the iOS and Android app and the web platform.">Coordiné a los equipos de Tecnología, Comercial y Soporte para llevar a producción la aplicación para iOS y Android y la plataforma web.</p>
+      <p class="section-intro i18n" data-es="También desarrollé herramientas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad, y contribuí al desarrollo de tableros de seguimiento operativo." data-en="I also developed internal tools for document scanning, customer relationship management (CRM), enterprise resource planning (ERP), and identity recognition, and contributed to operational monitoring dashboards.">También desarrollé herramientas internas de escaneo de documentos, gestión de clientes (CRM), gestión de recursos empresariales (ERP) y reconocimiento de identidad, y contribuí al desarrollo de tableros de seguimiento operativo.</p>
+      <div class="it-result">
+        <h3 class="i18n" data-es="Gerente de Soporte Técnico de TI · Febrero a junio de 2025" data-en="IT Technical Support Manager · February to June 2025">Gerente de Soporte Técnico de TI · Febrero a junio de 2025</h3>
+        <p class="i18n" data-es="Durante mi etapa como gerente de Soporte TI, la automatización de tickets con inteligencia artificial se asoció con una reducción reportada del 40 % en los tiempos de atención." data-en="During my time as IT Technical Support Manager, AI-powered ticket automation was associated with a reported 40% reduction in handling times.">Durante mi etapa como gerente de Soporte TI, la automatización de tickets con inteligencia artificial se asoció con una reducción reportada del 40 % en los tiempos de atención.</p>
+      </div>
       <a href="https://figou.mx" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Visitar Figou Telecom" data-en="Visit Figou Telecom">Visitar Figou Telecom</span></a>
       <details class="disclosure" id="figou-case">
           <summary>
@@ -205,48 +197,6 @@
 
   <section id="projects" class="reading-section" tabindex="-1">
     <div class="section-heading"><div><h2 class="i18n" data-es="Productos de NEXO BK y proyectos propios" data-en="NEXO BK products and personal projects">Productos de NEXO BK y proyectos propios</h2></div></div>
-    <section id="juegos" class="featured-games" aria-labelledby="juegos-heading">
-      <h3 id="juegos-heading" class="i18n" data-es="Juegos" data-en="Games">Juegos</h3>
-      <div class="featured-grid games-grid">
-        <article class="reading-card featured-project">
-          <div class="project-label">
-            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
-            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
-          </div>
-          <h4 id="monstermon-batallas" class="i18n" data-es="Monstermon Batallas" data-en="Monstermon Battles">Monstermon Batallas</h4>
-          <p class="i18n" data-es="Elige tu monstruo y juega piedra, papel o tijera en el portafolio." data-en="Choose your monster and play rock, paper, scissors in the portfolio.">Elige tu monstruo y juega piedra, papel o tijera en el portafolio.</p>
-          <div class="executive-links">
-            <button type="button" class="btn-primary" aria-haspopup="dialog" onclick="abrirJuego()"><span class="i18n" data-es="Jugar Monstermon Batallas" data-en="Play Monstermon Battles">Jugar Monstermon Batallas</span></button>
-          </div>
-          <a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
-        </article>
-        <article class="reading-card featured-project">
-          <div class="project-label">
-            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
-            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
-          </div>
-          <h4 id="poliana-mexicana">Poliana Mexicana</h4>
-          <p class="i18n" data-es="Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora." data-en="A digital adaptation of Mexican Poliana for two to four players on the same device or against computer opponents.">Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora.</p>
-          <p class="i18n" data-es="Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar." data-en="It includes two rule sets: four pieces, or five pieces with police pieces. The board shows legal moves and preserves tabletop decisions such as splitting the dice, forming blockades and deciding when to capture.">Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar.</p>
-          <p class="i18n" data-es="Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno." data-en="When adapting the board, I prioritized familiar rules for people who already play Poliana and clear turns for new players.">Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno.</p>
-          <div class="executive-links">
-            <a href="./poliana/index.html" class="btn-primary"><span class="i18n" data-es="Jugar ahora" data-en="Play now">Jugar ahora</span></a>
-          </div>
-        </article>
-        <article class="reading-card featured-project">
-          <div class="project-label">
-            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
-            <span class="status-label i18n" data-es="Demo web jugable" data-en="Playable web demo">Demo web jugable</span>
-          </div>
-          <h4 id="monstermon-card-game">Monstermon Card Game</h4>
-          <p class="i18n" data-es="Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada." data-en="A baseball card game for one player against the House. Build a deck of hitters, pitchers and tactics to compete for runs in each inning.">Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada.</p>
-          <p class="i18n" data-es="Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas." data-en="I worked on a prototype that separates the rules engine from the interface so moves can be tested and card balance refined.">Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas.</p>
-          <div class="executive-links">
-            <a href="./juegos/monstermon/index.html" class="btn-primary"><span class="i18n" data-es="Jugar Monstermon Card Game" data-en="Play Monstermon Card Game">Jugar Monstermon Card Game</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
     <div class="featured-grid">
       <article class="reading-card featured-project">
         <div class="project-label">
@@ -275,6 +225,48 @@
         <a href="https://github.com/xbrandon6196x/Punto-de-Venta-Abarrotes" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver el proyecto en GitHub" data-en="View the project on GitHub">Ver el proyecto en GitHub</span></a>
       </article>
     </div>
+    <section id="juegos" tabindex="-1" class="featured-games" aria-labelledby="juegos-heading">
+      <h3 id="juegos-heading" class="i18n" data-es="Juegos" data-en="Games">Juegos</h3>
+      <div class="featured-grid games-grid">
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
+          </div>
+          <h4 id="poliana-mexicana">Poliana Mexicana</h4>
+          <p class="i18n" data-es="Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora." data-en="A digital adaptation of Mexican Poliana for two to four players on the same device or against computer opponents.">Adaptación digital de la Poliana mexicana para partidas de dos a cuatro jugadores en el mismo dispositivo o contra la computadora.</p>
+          <p class="i18n" data-es="Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar." data-en="It includes two rule sets: four pieces, or five pieces with police pieces. The board shows legal moves and preserves tabletop decisions such as splitting the dice, forming blockades and deciding when to capture.">Incluye dos variantes, con cuatro fichas o cinco con policías. El tablero señala las jugadas válidas y conserva decisiones del juego de mesa como repartir los dados, formar topes y elegir cuándo capturar.</p>
+          <p class="i18n" data-es="Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno." data-en="When adapting the board, I prioritized familiar rules for people who already play Poliana and clear turns for new players.">Al adaptar el tablero, di prioridad a que las personas que conocen la Poliana puedan reconocer sus reglas y que quienes están aprendiendo puedan seguir cada turno.</p>
+          <div class="executive-links">
+            <a href="./poliana/index.html" class="btn-primary"><span class="i18n" data-es="Jugar ahora" data-en="Play now">Jugar ahora</span></a>
+          </div>
+        </article>
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Demo web jugable" data-en="Playable web demo">Demo web jugable</span>
+          </div>
+          <h4 id="monstermon-card-game">Monstermon Card Game</h4>
+          <p class="i18n" data-es="Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada." data-en="A baseball card game for one player against the House. Build a deck of hitters, pitchers and tactics to compete for runs in each inning.">Juego de cartas de béisbol para una persona contra La Casa. Armas un mazo de bateadores, lanzadores y tácticas para disputar carreras en cada entrada.</p>
+          <p class="i18n" data-es="Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas." data-en="I worked on a prototype that separates the rules engine from the interface so moves can be tested and card balance refined.">Trabajé en un prototipo que separa las reglas de la interfaz para poder probar las jugadas y ajustar el balance de las cartas.</p>
+          <div class="executive-links">
+            <a href="./juegos/monstermon/index.html" class="btn-primary"><span class="i18n" data-es="Jugar Monstermon Card Game" data-en="Play Monstermon Card Game">Jugar Monstermon Card Game</span></a>
+          </div>
+        </article>
+        <article class="reading-card featured-project">
+          <div class="project-label">
+            <span class="i18n" data-es="Videojuego" data-en="Video game">Videojuego</span>
+            <span class="status-label i18n" data-es="Versión web jugable" data-en="Playable web version">Versión web jugable</span>
+          </div>
+          <h4 id="monstermon-batallas" class="i18n" data-es="Monstermon Batallas" data-en="Monstermon Battles">Monstermon Batallas</h4>
+          <p class="i18n" data-es="Elige tu monstruo y juega piedra, papel o tijera en el portafolio." data-en="Choose your monster and play rock, paper, scissors in the portfolio.">Elige tu monstruo y juega piedra, papel o tijera en el portafolio.</p>
+          <div class="executive-links">
+            <button type="button" class="btn-primary" aria-haspopup="dialog" onclick="abrirJuego()"><span class="i18n" data-es="Jugar Monstermon Batallas" data-en="Play Monstermon Battles">Jugar Monstermon Batallas</span></button>
+          </div>
+          <a href="https://github.com/xbrandon6196x/Monstermon" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+        </article>
+      </div>
+    </section>
     <details class="disclosure" id="lab"><summary><span class="i18n" data-es="Explorar 2 proyectos personales" data-en="Explore 2 personal projects">Explorar 2 proyectos personales</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary><div class="disclosure-content"><div class="lab-projects"><article class="lab-project"><h3 class="i18n" data-es="Portafolio Web" data-en="Web Portfolio">Portafolio Web</h3><p class="i18n" data-es="Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript." data-en="This site: responsive design, two languages and JavaScript interactions.">Este sitio: diseño adaptable, dos idiomas e interacciones en JavaScript.</p><span class="project-tech">HTML · CSS · JavaScript</span><a href="https://github.com/xbrandon6196x/xbrandon6196x" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Ver código" data-en="View code">Ver código</span></a></article>
 <article class="lab-project"><h3 class="i18n" data-es="Batatabit" data-en="Batatabit">Batatabit</h3><p class="i18n" data-es="Una página de producto diseñada primero para celular." data-en="A product landing page designed for mobile first.">Una página de producto diseñada primero para celular.</p><span class="project-tech">HTML · CSS</span><a href="https://batatabit-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="text-link"><span class="i18n" data-es="Visitar sitio" data-en="Visit site">Visitar sitio</span></a><a href="https://github.com/xbrandon6196x/batatabit" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a></article>
 </div></div></details>
@@ -317,7 +309,7 @@
       </ul>
       <div class="executive-links">
         <a href="#projects" class="btn-primary"><span class="i18n" data-es="Explorar productos" data-en="Explore products">Explorar productos</span></a>
-        <a href="CV_Brandon_Keymolent.pdf?v=20261222-figou" class="text-link" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
+        <a href="CV_Brandon_Keymolent.pdf?v=ejecutivo-14" class="text-link" type="application/pdf" hreflang="es" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver CV" data-en="View résumé">Ver CV</span></a>
       </div>
     </article>
 
@@ -338,7 +330,8 @@
           <span class="role-period"><span class="i18n" data-es="Febrero – junio de 2025" data-en="February – June 2025">Febrero – junio de 2025</span></span>
         </div>
         <h4 class="i18n" data-es="Gerente de Soporte Técnico de TI" data-en="IT Technical Support Manager">Gerente de Soporte Técnico de TI</h4>
-        <p class="i18n" data-es="Automaticé flujos de atención con IA, coordiné a personal técnico y asistentes virtuales y diseñé reportes operativos. Los flujos redujeron los tiempos de atención en un 40 %. Tras cuatro meses ascendí a Operaciones y Transformación Digital." data-en="I used AI to automate support workflows, coordinated technical staff and virtual assistants, and designed operational reports. The workflows reduced handling times by 40%. After four months, I was promoted to Operations and Digital Transformation.">Automaticé flujos de atención con IA, coordiné a personal técnico y asistentes virtuales y diseñé reportes operativos. Los flujos redujeron los tiempos de atención en un 40 %. Tras cuatro meses ascendí a Operaciones y Transformación Digital.</p>
+        <p class="i18n" data-es="Durante mi etapa como gerente de Soporte TI, la automatización de tickets con inteligencia artificial se asoció con una reducción reportada del 40 % en los tiempos de atención." data-en="During my time as IT Technical Support Manager, AI-powered ticket automation was associated with a reported 40% reduction in handling times.">Durante mi etapa como gerente de Soporte TI, la automatización de tickets con inteligencia artificial se asoció con una reducción reportada del 40 % en los tiempos de atención.</p>
+        <p class="i18n" data-es="Coordiné al personal técnico y a los asistentes virtuales y diseñé reportes operativos. Tras cuatro meses ascendí a Operaciones y Transformación Digital." data-en="I coordinated technical staff and virtual assistants and designed operational reports. After four months, I was promoted to Operations and Digital Transformation.">Coordiné al personal técnico y a los asistentes virtuales y diseñé reportes operativos. Tras cuatro meses ascendí a Operaciones y Transformación Digital.</p>
       </article>
       <article class="reading-card">
         <div class="role-meta">
@@ -665,6 +658,6 @@
   </div>
 </div>
 
-<script src="JS/main.js?v=entrada-portafolio-v1"></script>
+<script src="JS/main.js?v=ejecutivo-14"></script>
 </body>
 </html>

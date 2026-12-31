@@ -30,13 +30,6 @@ export const ROTULO_TIPO = { bateador: "Bateador", pitcher: "Pitcher", tactica: 
 
 export const ROTULO_RESULTADO = { hit: "HIT", out: "OUT", jonron: "HOME RUN" };
 
-/** Valor que va en la insignia circular de la esquina. */
-function insigniaCarta(carta) {
-  if (carta.tipo === "bateador") return String(carta.swing);
-  if (carta.tipo === "pitcher") return String(carta.pitch);
-  return "+" + carta.valor;
-}
-
 /** Texto de estadísticas según el tipo de carta. */
 function statsCarta(carta) {
   if (carta.tipo === "bateador") {
@@ -59,16 +52,28 @@ export function crearCarta(carta, opts = {}) {
   if (opts.deshabilitada) clases.push("carta--deshabilitada");
   if (opts.mini) clases.push("carta--mini");
 
-  // Arte con imagen + fallback (marco con la inicial si la imagen no carga).
-  const fallback = el("div", { class: "carta__fallback visible", "aria-hidden": "true", text: inicial(carta) });
-  const arte = el("div", { class: "carta__arte" }, [fallback]);
-  if (carta.sprite && !carta.arteCompleto) {
-    const img = el("img", { class: "carta__img", alt: "", loading: "lazy" });
-    img.addEventListener("load", () => fallback.classList.remove("visible"), { once: true });
-    img.addEventListener("error", () => img.remove(), { once: true });
-    img.src = carta.sprite;
-    arte.prepend(img);
+  const tipo = ROTULO_TIPO[carta.tipo];
+  const ilustracion = el("div", { class: "carta__frente", "aria-hidden": "true" });
+  const imagen = el("img", {
+    class: "carta__img", alt: "", decoding: "async", loading: opts.mini ? "lazy" : "eager",
+  });
+  const nombre = el("div", { class: "carta__nombre", text: carta.nombre });
+  const rotulo = el("div", { class: "carta__rotulo", text: tipo });
+  const retrato = el("div", { class: "carta__retrato" });
+  const mostrarMarco = () => ilustracion.replaceChildren(rotulo, retrato, nombre);
+  if (carta.arteCompleto) {
+    ilustracion.append(imagen);
+  } else {
+    mostrarMarco();
+    retrato.append(imagen);
   }
+  const mostrarInicial = () => {
+    retrato.textContent = inicial(carta);
+    mostrarMarco();
+  };
+  imagen.addEventListener("error", mostrarInicial, { once: true });
+  if (carta.sprite) imagen.src = carta.sprite;
+  else mostrarInicial();
 
   const stats = el("div", { class: "carta__stats" },
     statsCarta(carta).map(([etq, val]) =>
@@ -76,18 +81,11 @@ export function crearCarta(carta, opts = {}) {
     )
   );
 
-  const marco = el("div", { class: "carta__marco" }, [
-    el("div", { class: "carta__rotulo", text: ROTULO_TIPO[carta.tipo] || carta.tipo }),
-    el("div", { class: "carta__nombre", text: carta.nombre }),
-    arte,
-    stats,
-    el("div", { class: "carta__lema", text: carta.lema || carta.descripcion || "" }),
-  ]);
-
-  // Insignia circular de esquina (estilo cartas de la referencia).
-  const insignia = el("div", { class: "carta__insignia", "aria-hidden": "true", text: insigniaCarta(carta) });
-
-  const props = { class: clases.join(" "), dataset: { id: carta.id, tipo: carta.tipo } };
+  const valores = statsCarta(carta).map(([etq, val]) => `${etq} ${val}`).join(", ");
+  const props = {
+    class: clases.join(" "), dataset: { id: carta.id, tipo: carta.tipo },
+    "aria-label": `${carta.nombre}, ${tipo}, ${valores}`,
+  };
   if (opts.seleccionable && !opts.deshabilitada) {
     props.role = "button";
     props.tabindex = "0";
@@ -98,26 +96,22 @@ export function crearCarta(carta, opts = {}) {
     };
   }
 
-  const node = el("div", props, [insignia, marco]);
+  return el("div", props, [ilustracion, stats]);
+}
 
-  // ARTE COMPLETO (mejora progresiva): la imagen YA es una carta entera (banner,
-  // marco y nombre). Por defecto se muestra el marco CSS normal; SOLO si la
-  // imagen carga bien la carta "sube" a arte completo (imagen a sangre + stats
-  // superpuestos). Si la imagen falta, se queda el marco normal: nunca se rompe.
-  if (carta.arteCompleto && carta.sprite) {
-    const imgFull = el("img", { class: "carta__full", alt: "", decoding: "async", loading: opts.mini ? "lazy" : "eager" });
-    const overlay = el("div", { class: "carta__stats-overlay", "aria-hidden": "true" },
-      statsCarta(carta).map(([etq, val]) =>
-        el("span", { class: "chip" }, [el("span", { class: "chip__etq", text: etq }), el("span", { class: "chip__val", text: String(val) })])
-      )
-    );
-    imgFull.addEventListener("load", () => node.classList.add("carta--arte-completa"), { once: true });
-    imgFull.addEventListener("error", () => { imgFull.remove(); overlay.remove(); }, { once: true });
-    imgFull.src = carta.sprite;
-    node.append(imgFull, overlay);
-    if (imgFull.complete && imgFull.naturalWidth > 0) node.classList.add("carta--arte-completa");
-  }
-  return node;
+/** Ver la ilustración y su descripción sin seleccionar ni comprar la carta. */
+export function botonAmpliar(carta) {
+  return el("button", {
+    class: "ampliar", type: "button", text: "Ampliar",
+    "aria-label": `Ampliar ${carta.nombre}`, "aria-haspopup": "dialog",
+    onclick: () => {
+      const dialogo = document.getElementById("vista-carta");
+      dialogo.querySelector("h2").textContent = carta.nombre;
+      dialogo.querySelector("p").textContent = carta.descripcion || carta.lema;
+      dialogo.querySelector(".vista-arte").replaceChildren(crearCarta(carta));
+      dialogo.showModal();
+    },
+  });
 }
 
 /** Carta "dorso" (boca abajo) para la Casa antes de revelar (emblema de bates cruzados). */
@@ -133,17 +127,17 @@ export function crearDorso(etiqueta = "Carta de La Casa") {
 }
 
 /**
- * Construye el diamante de bases. Ilumina la base ocupada y muestra la inicial
- * del corredor. `bases` es { primera, segunda, tercera } (objeto corredor o null).
+ * Medallones de los corredores sobre el diamante. `bases` es { primera, segunda, tercera } (objeto corredor o null).
  */
 export function crearDiamante(bases) {
-  const nodo = (clase, corredor, etiqueta) => {
+  const nodo = (clase, corredor, etiqueta, numero) => {
     const ocupada = !!corredor;
     return el("div", {
       class: `base ${clase} ${ocupada ? "base--ocupada" : ""}`,
       "aria-label": `${etiqueta}: ${ocupada ? corredor.nombre : "vacía"}`,
       title: ocupada ? corredor.nombre : etiqueta,
-    }, [el("span", { class: "base__marca", text: ocupada ? inicial(corredor) : "" })]);
+    }, [el("span", { class: "base__marca", text: numero }), ocupada && crearFicha(corredor)]);
+
   };
   const estado = [
     `Primera: ${bases.primera?.nombre ?? "vacía"}`,
@@ -151,9 +145,17 @@ export function crearDiamante(bases) {
     `Tercera: ${bases.tercera?.nombre ?? "vacía"}`,
   ].join(". ");
   return el("div", { class: "diamante", role: "img", "aria-label": estado }, [
-    nodo("base--segunda", bases.segunda, "Segunda base"),
-    nodo("base--tercera", bases.tercera, "Tercera base"),
-    nodo("base--primera", bases.primera, "Primera base"),
-    el("div", { class: "base base--home", "aria-hidden": "true" }, [el("span", { class: "base__marca", text: "H" })]),
+    nodo("base--segunda", bases.segunda, "Segunda base", "2"),
+    nodo("base--tercera", bases.tercera, "Tercera base", "3"),
+    nodo("base--primera", bases.primera, "Primera base", "1"),
+    el("div", { class: "base base--home", "aria-hidden": "true" }, [el("span", { class: "base__marca", text: "M" })]),
   ]);
+}
+
+export function crearFicha(carta) {
+  const ficha = el("span", { class: "ficha-corredor", "aria-hidden": "true", text: inicial(carta) });
+  if (carta.sprite) {
+    ficha.append(el("img", { src: carta.sprite, alt: "", onerror: e => e.target.remove() }));
+  }
+  return ficha;
 }

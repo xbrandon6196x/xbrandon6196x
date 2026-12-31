@@ -2,8 +2,8 @@
 //  PANTALLAS — navegación e interfaz de Deck Builder y fin de partida
 // =============================================================================
 
-import { crearCarta, el } from "./components.js?v=20261221";
-import { nombreLado } from "../engine/gameEngine.js?v=20261222b";
+import { botonAmpliar, crearCarta, el } from "./components.js?v=estadio1";
+import { nombreLado } from "../engine/gameEngine.js?v=estadio1";
 
 /** Muestra una pantalla por su nombre y oculta las demás. */
 export function mostrarPantalla(nombre) {
@@ -37,7 +37,7 @@ export function renderDeckBuilder(dom, coleccion, seleccion, onCambio) {
         onCambio();
       },
     });
-    const wrap = el("div", { class: "deck__item" }, [tarjeta]);
+    const wrap = el("div", { class: "deck__item" }, [tarjeta, botonAmpliar(carta)]);
     dom.rejilla.appendChild(wrap);
   }
   actualizarContador(dom, coleccion, seleccion);

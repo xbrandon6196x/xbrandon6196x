@@ -5,11 +5,11 @@
 //  reenviar las interacciones del usuario a app.js (que llama al motor).
 // =============================================================================
 
-import { crearCarta, crearDiamante, ROTULO_RESULTADO } from "./components.js?v=20261221";
-import { jugadorBatea, tacticaAplicable } from "../engine/rules.js";
+import { crearCarta, crearDiamante, ROTULO_RESULTADO } from "./components.js?v=estadio1";
+import { jugadorBatea, tacticaAplicable } from "../engine/rules.js?v=estadio1";
 import {
   tipoCartaJugador, faseTacticaJugador, ladoActivo, manoActiva, descartesActivos, nombreLado,
-} from "../engine/gameEngine.js?v=20261222b";
+} from "../engine/gameEngine.js?v=estadio1";
 
 export function rotuloRol(tipo) {
   return tipo === "pitcher" ? "PITCHER" : "BATEADOR";
@@ -79,7 +79,9 @@ export function renderMano(state, dom, ctx) {
   const cartaConFoco = dom.mano.contains(document.activeElement) ? document.activeElement.dataset.id : null;
   const desplazamiento = dom.mano.scrollLeft;
   dom.mano.replaceChildren();
-  if (state.local && ctx.faseResultado) return;
+  dom.mano.hidden = ctx.faseResultado;
+  dom.mano.classList.toggle("mano--descarte", ctx.modoDescarte);
+  if (ctx.faseResultado) return;
   const nombreMano = state.local ? `Mano de ${nombreLado(state, lado)}` : "Tu mano";
   dom.mano.setAttribute("aria-label", `${nombreMano} · ${rotuloRol(tipoJugador)}`);
 
@@ -88,10 +90,7 @@ export function renderMano(state, dom, ctx) {
     const esTacticaValida = carta.tipo === "tactica" && tacticaAplicable(carta, faseTac);
 
     let seleccionable, seleccionada, deshabilitada, onClick;
-    if (ctx.faseResultado) {
-      seleccionable = false;
-      deshabilitada = true;
-    } else if (ctx.modoDescarte) {
+    if (ctx.modoDescarte) {
       // En modo descarte cualquier carta es clicable para descartarla.
       seleccionable = true;
       deshabilitada = false;
@@ -115,7 +114,11 @@ export function renderMano(state, dom, ctx) {
 export function renderControles(state, dom, ctx) {
   const haySeleccion = !!ctx.seleccion.cartaId;
   const descartes = descartesActivos(state);
-  dom.btnJugar.hidden = ctx.faseResultado;
+  dom.btnDescartar.parentElement.hidden = ctx.faseResultado;
+  dom.btnDescartar.setAttribute("aria-pressed", String(ctx.modoDescarte));
+  dom.btnJugar.hidden = ctx.faseResultado || ctx.modoDescarte;
+  dom.btnJugar.parentElement.hidden = ctx.modoDescarte;
+  dom.btnJugar.textContent = tipoCartaJugador(state, ladoActivo(state)) === "bateador" ? "Confirmar bateo" : "Confirmar pitcheo";
   dom.btnJugar.disabled = !haySeleccion || ctx.modoDescarte || ctx.faseResultado;
   dom.btnDescartar.disabled = descartes <= 0 || ctx.faseResultado;
   dom.btnDescartar.textContent = ctx.modoDescarte
@@ -123,7 +126,9 @@ export function renderControles(state, dom, ctx) {
     : `Descartar (${descartes})`;
   dom.btnSiguiente.hidden = !ctx.faseResultado;
   dom.btnSiguiente.disabled = !ctx.faseResultado || ctx.revelando;
-  dom.btnSiguiente.textContent = state.fase === "fin" ? "Ver resultado" : "Siguiente turno";
+  const nuevaEntrada = state.bateadorActual === 1 && !state.desempate;
+  dom.btnSiguiente.textContent = state.fase === "fin" ? "Ver resultado"
+    : nuevaEntrada ? "Segunda entrada" : state.desempate ? "Seguir al desempate" : "Siguiente turno";
 }
 
 /** Vuelca el historial completo de jugadas (turnos y notas). */

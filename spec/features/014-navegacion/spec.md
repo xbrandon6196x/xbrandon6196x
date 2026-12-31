@@ -1,0 +1,2 @@
+# Navegación y juegos
+Barra superior adaptable con ocho destinos y preferencias bilingües. Abrir la portada sin ancla y respetar enlaces directos. Presentar productos antes de juegos. Alinear Figou y CV con el alcance operativo aprobado y el resultado reportado de Soporte TI. Integrar la guía de Poliana y la nueva interfaz de Monstermon conservando los controles, el regreso y las partidas individuales.

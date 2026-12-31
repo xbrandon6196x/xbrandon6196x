@@ -39,3 +39,4 @@ trabaja con `/nueva-feature` y vive en `spec/features/NNN-*`.
 | 011 | Formación universitaria y Poliana | Destacar la carrera e integrar la versión web de Poliana en la ficha existente. Ver spec/features/011-formacion-poliana. | Bajo | En verificación |
 | 012 | Poliana móvil y métricas de Figou | Acercar las jugadas al tablero y contextualizar las métricas con la evidencia disponible. Ver spec/features/012-poliana-movil-figou. | Bajo | En verificación |
 | 013 | Demo web de Monstermon | Publicar el juego de cartas en el portafolio con una partida individual reanudable. Ver spec/features/013-monstermon-demo. | Bajo | En verificación |
+| 014 | Navegación superior y juegos | Ver spec/features/014-navegacion. | Medio | En verificación |

@@ -7,12 +7,12 @@ El sitio presenta Mi Ruta MX, Punto de Venta Periquita y Poliana Mexicana, adem�
 ## Vista General
 
 - Página estática construida con HTML, CSS y JavaScript vanilla.
-- Diseño responsive con sidebar, menú móvil y modo claro/oscuro.
+- Diseño responsive con navegación superior, menú móvil y modo claro/oscuro.
 - Soporte bilingüe español/inglés.
 - Reproductor de música controlado por el usuario.
 - Serpiente ambiental translúcida con objetivo en cruz que recorre la página sin bloquear la lectura.
 - Secciones de proyectos, habilidades, certificaciones y contacto.
-- Modal interactivo con el juego Monstermon.
+- Juegos en `#juegos` con Poliana Mexicana, Monstermon Card Game y el modal de Monstermon Batallas. Las partidas individuales de cartas se reanudan en el mismo navegador.
 
 ## Tecnologías
 
