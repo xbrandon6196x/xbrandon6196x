@@ -84,14 +84,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@300;400;600;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ejecutivo-14">
+  <link rel="stylesheet" href="styles.css?v=musica-cursos">
 </head>
 <body>
 <canvas class="ambient-snake" id="ambientSnake" aria-hidden="true"></canvas>
 
 <!-- Audio -->
 <audio id="bg-music" loop preload="none">
-  <source src="when-the-music-drops.mp3" type="audio/mp3">
+  <source src="when-the-music-drops.mp3" type="audio/mpeg">
 </audio>
 
 <header class="site-header">
@@ -120,6 +120,23 @@
     </nav>
   </div>
 </header>
+
+<div class="music-player" id="musicPlayer" role="region" aria-label="Reproductor de música" data-aria-es="Reproductor de música" data-aria-en="Music player">
+  <div class="music-info">
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <div class="music-meta">
+      <span class="music-title">When The Music Drops</span>
+      <span class="music-artist">Brand's Pick 🎧</span>
+    </div>
+  </div>
+  <div class="music-controls">
+    <button class="music-ctrl-btn" id="musicPlayBtn" type="button" aria-label="Reproducir música">▶</button>
+    <input type="range" id="musicProgress" class="music-progress" value="0" min="0" max="100" step="0.1" aria-label="Progreso de la canción" data-aria-es="Progreso de la canción" data-aria-en="Song progress">
+    <span class="music-time" id="musicTime">0:00</span>
+    <input type="range" id="musicVolume" class="music-volume" value="10" min="0" max="100" aria-label="Volumen de la música" data-aria-es="Volumen de la música" data-aria-en="Music volume">
+    <span class="music-icon" aria-hidden="true">🔊</span>
+  </div>
+</div>
 
 <!-- ── PAGE ── -->
 <div class="page-content">
@@ -473,60 +490,57 @@
     <div class="reading-card course-card" id="platzi-courses">
       <h3 class="i18n" data-es="Platzi · 34 cursos aprobados" data-en="Platzi · 34 courses completed">Platzi · 34 cursos aprobados</h3>
       <a href="https://platzi.com/p/xbrandon6196x/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Ver perfil de Platzi" data-en="View Platzi profile">Ver perfil de Platzi</span></a>
-      <details class="disclosure" id="platzi-catalog">
-        <summary><span class="i18n" data-es="Ver otros 29 cursos de Platzi" data-en="View 29 more Platzi courses">Ver otros 29 cursos de Platzi</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary>
-        <div class="disclosure-content">
-          <section class="course-group">
-            <h4 class="i18n" data-es="Liderazgo y desarrollo de equipos" data-en="Leadership and team development">Liderazgo y desarrollo de equipos</h4>
-            <ul class="course-list">
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2482-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Audiocurso de Cómo Recibir Feedback" data-en="How to Receive Feedback">Audiocurso de Cómo Recibir Feedback</span></a><time class="i18n" data-es="abr 2023" data-en="Apr 2023" datetime="2023-04">abr 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2481-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Audiocurso sobre la Neurociencia del Feedback" data-en="The Neuroscience of Feedback">Audiocurso sobre la Neurociencia del Feedback</span></a><time class="i18n" data-es="mar 2023" data-en="Mar 2023" datetime="2023-03">mar 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2806-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Herramientas Prácticas para la Inteligencia Emocional" data-en="Practical Tools for Emotional Intelligence">Curso Herramientas Prácticas para la Inteligencia Emocional</span></a><time class="i18n" data-es="dic 2022" data-en="Dec 2022" datetime="2022-12">dic 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1614-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Inteligencia Emocional" data-en="Emotional Intelligence">Curso de Inteligencia Emocional</span></a><time class="i18n" data-es="nov 2022" data-en="Nov 2022" datetime="2022-11">nov 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2795-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso para Desarrollar la Empatía" data-en="Developing Empathy">Curso para Desarrollar la Empatía</span></a><time class="i18n" data-es="nov 2022" data-en="Nov 2022" datetime="2022-11">nov 2022</time></li>
-            </ul>
-          </section>
-          <section class="course-group">
-            <h4 class="i18n" data-es="Desarrollo de software y calidad" data-en="Software development and quality">Desarrollo de software y calidad</h4>
-            <ul class="course-list">
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/4656-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción al Desarrollo Backend" data-en="Introduction to Backend Development">Curso de Introducción al Desarrollo Backend</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1503-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Testing en Java" data-en="Java Testing Basics">Curso Básico de Testing en Java</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/12199-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Java" data-en="Java">Curso de Java</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2477-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Práctico de Frontend Developer" data-en="Hands-On Frontend Development">Curso Práctico de Frontend Developer</span></a><time class="i18n" data-es="ago 2022" data-en="Aug 2022" datetime="2022-08">ago 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2467-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Frontend Developer" data-en="Frontend Development">Curso de Frontend Developer</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1557-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Profesional de Git y GitHub" data-en="Professional Git and GitHub">Curso Profesional de Git y GitHub</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2157-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Flujo de Desarrollo Moderno CodeStream" data-en="Modern Development Workflow with CodeStream">Curso de Flujo de Desarrollo Moderno CodeStream</span></a><time class="i18n" data-es="jul 2022" data-en="Jul 2022" datetime="2022-07">jul 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/3222-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Manejo de Datos, Estructuras y Funciones" data-en="Logical Thinking: Data, Structures and Functions">Curso de Pensamiento Lógico: Manejo de Datos, Estructuras y Funciones</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/3223-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Lenguajes de Programación" data-en="Logical Thinking: Programming Languages">Curso de Pensamiento Lógico: Lenguajes de Programación</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/3221-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Algoritmos y Diagramas de Flujo" data-en="Logical Thinking: Algorithms and Flowcharts">Curso de Pensamiento Lógico: Algoritmos y Diagramas de Flujo</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2218-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Algoritmos y Pensamiento Lógico" data-en="Algorithms and Logical Thinking Basics">Curso Básico de Algoritmos y Pensamiento Lógico</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1050-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Programación" data-en="Programming Basics">Curso Básico de Programación</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-            </ul>
-          </section>
-          <section class="course-group">
-            <h4 class="i18n" data-es="Web, redes y herramientas" data-en="Web, networking and tools">Web, redes y herramientas</h4>
-            <ul class="course-list">
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2225-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Redes Informáticas de Internet" data-en="Internet Computer Networks">Curso de Redes Informáticas de Internet</span></a><time class="i18n" data-es="oct 2023" data-en="Oct 2023" datetime="2023-10">oct 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2030-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Responsive Design: Maquetación Mobile First" data-en="Responsive Design: Mobile-First Layout">Curso de Responsive Design: Maquetación Mobile First</span></a><time class="i18n" data-es="jun 2023" data-en="Jun 2023" datetime="2023-06">jun 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1758-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Práctico de HTML y CSS" data-en="Hands-On HTML and CSS">Curso Práctico de HTML y CSS</span></a><time class="i18n" data-es="sept 2022" data-en="Sep 2022" datetime="2022-09">sept 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2008-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Definitivo de HTML y CSS" data-en="HTML and CSS">Curso Definitivo de HTML y CSS</span></a><time class="i18n" data-es="ago 2022" data-en="Aug 2022" datetime="2022-08">ago 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2214-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Configuración de Entorno de Desarrollo en macOS" data-en="Setting Up a Development Environment on macOS">Curso de Configuración de Entorno de Desarrollo en macOS</span></a><time class="i18n" data-es="oct 2023" data-en="Oct 2023" datetime="2023-10">oct 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2042-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Prework: Configuración de Entorno de Desarrollo en Windows" data-en="Prework: Setting Up a Development Environment on Windows">Curso de Prework: Configuración de Entorno de Desarrollo en Windows</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2292-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a la Terminal y Línea de Comandos" data-en="Introduction to the Terminal and Command Line">Curso de Introducción a la Terminal y Línea de Comandos</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2053-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a la Web: Historia y Funcionamiento de Internet" data-en="Introduction to the Web: History and How the Internet Works">Curso de Introducción a la Web: Historia y Funcionamiento de Internet</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2793-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Computadores e Informática" data-en="Computer and Computing Basics">Curso Básico de Computadores e Informática</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
-            </ul>
-          </section>
-          <section class="course-group">
-            <h4 class="i18n" data-es="Idiomas y aprendizaje" data-en="Languages and learning">Idiomas y aprendizaje</h4>
-            <ul class="course-list">
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/1945-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Inglés Básico A1: Conversaciones Cortas y Habituales (2020)" data-en="A1 English: Short Everyday Conversations (2020)">Curso de Inglés Básico A1: Conversaciones Cortas y Habituales (2020)</span></a><time class="i18n" data-es="sept 2023" data-en="Sep 2023" datetime="2023-09">sept 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/2633-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Gratis de Estrategias para Aprender Inglés en Línea" data-en="Strategies for Learning English Online">Curso Gratis de Estrategias para Aprender Inglés en Línea</span></a><time class="i18n" data-es="ago 2023" data-en="Aug 2023" datetime="2023-08">ago 2023</time></li>
-              <li><a href="https://platzi.com/p/xbrandon6196x/curso/3865-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a Platzi" data-en="Introduction to Platzi">Curso de Introducción a Platzi</span></a><time class="i18n" data-es="sept 2022" data-en="Sep 2022" datetime="2022-09">sept 2022</time></li>
-            </ul>
-          </section>
-        </div>
-      </details>
+      <div class="course-grid" id="platzi-catalog">
+      <div class="course-group">
+        <h4 class="i18n" data-es="Liderazgo y desarrollo de equipos" data-en="Leadership and team development">Liderazgo y desarrollo de equipos</h4>
+        <ul class="course-list">
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2482-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Audiocurso de Cómo Recibir Feedback" data-en="How to Receive Feedback">Audiocurso de Cómo Recibir Feedback</span></a><time class="i18n" data-es="abr 2023" data-en="Apr 2023" datetime="2023-04">abr 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2481-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Audiocurso sobre la Neurociencia del Feedback" data-en="The Neuroscience of Feedback">Audiocurso sobre la Neurociencia del Feedback</span></a><time class="i18n" data-es="mar 2023" data-en="Mar 2023" datetime="2023-03">mar 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2806-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Herramientas Prácticas para la Inteligencia Emocional" data-en="Practical Tools for Emotional Intelligence">Curso Herramientas Prácticas para la Inteligencia Emocional</span></a><time class="i18n" data-es="dic 2022" data-en="Dec 2022" datetime="2022-12">dic 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1614-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Inteligencia Emocional" data-en="Emotional Intelligence">Curso de Inteligencia Emocional</span></a><time class="i18n" data-es="nov 2022" data-en="Nov 2022" datetime="2022-11">nov 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2795-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso para Desarrollar la Empatía" data-en="Developing Empathy">Curso para Desarrollar la Empatía</span></a><time class="i18n" data-es="nov 2022" data-en="Nov 2022" datetime="2022-11">nov 2022</time></li>
+        </ul>
+      </div>
+      <div class="course-group">
+        <h4 class="i18n" data-es="Desarrollo de software y calidad" data-en="Software development and quality">Desarrollo de software y calidad</h4>
+        <ul class="course-list">
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/4656-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción al Desarrollo Backend" data-en="Introduction to Backend Development">Curso de Introducción al Desarrollo Backend</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1503-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Testing en Java" data-en="Java Testing Basics">Curso Básico de Testing en Java</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/12199-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Java" data-en="Java">Curso de Java</span></a><time class="i18n" data-es="dic 2025" data-en="Dec 2025" datetime="2025-12">dic 2025</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2477-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Práctico de Frontend Developer" data-en="Hands-On Frontend Development">Curso Práctico de Frontend Developer</span></a><time class="i18n" data-es="ago 2022" data-en="Aug 2022" datetime="2022-08">ago 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2467-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Frontend Developer" data-en="Frontend Development">Curso de Frontend Developer</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1557-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Profesional de Git y GitHub" data-en="Professional Git and GitHub">Curso Profesional de Git y GitHub</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2157-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Flujo de Desarrollo Moderno CodeStream" data-en="Modern Development Workflow with CodeStream">Curso de Flujo de Desarrollo Moderno CodeStream</span></a><time class="i18n" data-es="jul 2022" data-en="Jul 2022" datetime="2022-07">jul 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/3222-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Manejo de Datos, Estructuras y Funciones" data-en="Logical Thinking: Data, Structures and Functions">Curso de Pensamiento Lógico: Manejo de Datos, Estructuras y Funciones</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/3223-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Lenguajes de Programación" data-en="Logical Thinking: Programming Languages">Curso de Pensamiento Lógico: Lenguajes de Programación</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/3221-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Pensamiento Lógico: Algoritmos y Diagramas de Flujo" data-en="Logical Thinking: Algorithms and Flowcharts">Curso de Pensamiento Lógico: Algoritmos y Diagramas de Flujo</span></a><time class="i18n" data-es="oct 2022" data-en="Oct 2022" datetime="2022-10">oct 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2218-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Algoritmos y Pensamiento Lógico" data-en="Algorithms and Logical Thinking Basics">Curso Básico de Algoritmos y Pensamiento Lógico</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1050-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Programación" data-en="Programming Basics">Curso Básico de Programación</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+        </ul>
+      </div>
+      <div class="course-group">
+        <h4 class="i18n" data-es="Web, redes y herramientas" data-en="Web, networking and tools">Web, redes y herramientas</h4>
+        <ul class="course-list">
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2225-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Redes Informáticas de Internet" data-en="Internet Computer Networks">Curso de Redes Informáticas de Internet</span></a><time class="i18n" data-es="oct 2023" data-en="Oct 2023" datetime="2023-10">oct 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2030-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Responsive Design: Maquetación Mobile First" data-en="Responsive Design: Mobile-First Layout">Curso de Responsive Design: Maquetación Mobile First</span></a><time class="i18n" data-es="jun 2023" data-en="Jun 2023" datetime="2023-06">jun 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1758-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Práctico de HTML y CSS" data-en="Hands-On HTML and CSS">Curso Práctico de HTML y CSS</span></a><time class="i18n" data-es="sept 2022" data-en="Sep 2022" datetime="2022-09">sept 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2008-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Definitivo de HTML y CSS" data-en="HTML and CSS">Curso Definitivo de HTML y CSS</span></a><time class="i18n" data-es="ago 2022" data-en="Aug 2022" datetime="2022-08">ago 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2214-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Configuración de Entorno de Desarrollo en macOS" data-en="Setting Up a Development Environment on macOS">Curso de Configuración de Entorno de Desarrollo en macOS</span></a><time class="i18n" data-es="oct 2023" data-en="Oct 2023" datetime="2023-10">oct 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2042-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Prework: Configuración de Entorno de Desarrollo en Windows" data-en="Prework: Setting Up a Development Environment on Windows">Curso de Prework: Configuración de Entorno de Desarrollo en Windows</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2292-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a la Terminal y Línea de Comandos" data-en="Introduction to the Terminal and Command Line">Curso de Introducción a la Terminal y Línea de Comandos</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2053-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a la Web: Historia y Funcionamiento de Internet" data-en="Introduction to the Web: History and How the Internet Works">Curso de Introducción a la Web: Historia y Funcionamiento de Internet</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2793-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Básico de Computadores e Informática" data-en="Computer and Computing Basics">Curso Básico de Computadores e Informática</span></a><time class="i18n" data-es="may 2022" data-en="May 2022" datetime="2022-05">may 2022</time></li>
+        </ul>
+      </div>
+      <div class="course-group">
+        <h4 class="i18n" data-es="Idiomas y aprendizaje" data-en="Languages and learning">Idiomas y aprendizaje</h4>
+        <ul class="course-list">
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/1945-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Inglés Básico A1: Conversaciones Cortas y Habituales (2020)" data-en="A1 English: Short Everyday Conversations (2020)">Curso de Inglés Básico A1: Conversaciones Cortas y Habituales (2020)</span></a><time class="i18n" data-es="sept 2023" data-en="Sep 2023" datetime="2023-09">sept 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/2633-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso Gratis de Estrategias para Aprender Inglés en Línea" data-en="Strategies for Learning English Online">Curso Gratis de Estrategias para Aprender Inglés en Línea</span></a><time class="i18n" data-es="ago 2023" data-en="Aug 2023" datetime="2023-08">ago 2023</time></li>
+          <li><a href="https://platzi.com/p/xbrandon6196x/curso/3865-course/diploma/detalle/" class="text-link" target="_blank" rel="noopener noreferrer"><span class="i18n" data-es="Curso de Introducción a Platzi" data-en="Introduction to Platzi">Curso de Introducción a Platzi</span></a><time class="i18n" data-es="sept 2022" data-en="Sep 2022" datetime="2022-09">sept 2022</time></li>
+        </ul>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -548,22 +562,6 @@
       <summary><span class="i18n" data-es="Un poco más sobre mí" data-en="A little more about me">Un poco más sobre mí</span><span class="disclosure-indicator" aria-hidden="true">+</span></summary>
       <div class="disclosure-content">
         <div class="personal-profile"><div><p class="i18n" data-es="Soy de CDMX. Me gustan la música, los videojuegos, Harry Potter, Batman y el Real Madrid. Mi compañero de aventuras es Voldy, mi perro." data-en="I’m from Mexico City. I enjoy music, video games, Harry Potter, Batman and Real Madrid. My adventure companion is my dog Voldy.">Soy de CDMX. Me gustan la música, los videojuegos, Harry Potter, Batman y el Real Madrid. Mi compañero de aventuras es Voldy, mi perro.</p></div><img src="fotos_collage.webp" alt="Brandon Keymolent · Voldy" loading="lazy" decoding="async"></div>
-        <div class="music-player" id="musicPlayer">
-          <div class="music-info">
-            <span class="music-icon">🎵</span>
-            <div class="music-meta">
-              <span class="music-title">When The Music Drops</span>
-              <span class="music-artist">Brand's Pick 🎧</span>
-            </div>
-          </div>
-          <div class="music-controls">
-            <button class="music-ctrl-btn" id="musicPlayBtn" type="button" aria-label="Reproducir música">▶</button>
-            <input type="range" id="musicProgress" class="music-progress" value="0" min="0" max="100" step="0.1" aria-label="Progreso de la canción" data-aria-es="Progreso de la canción" data-aria-en="Song progress">
-            <span class="music-time" id="musicTime">0:00</span>
-            <input type="range" id="musicVolume" class="music-volume" value="10" min="0" max="100" aria-label="Volumen de la música" data-aria-es="Volumen de la música" data-aria-en="Music volume">
-            <span class="music-icon">🔊</span>
-          </div>
-        </div>
       </div>
     </details>
   </section>
@@ -658,6 +656,6 @@
   </div>
 </div>
 
-<script src="JS/main.js?v=ejecutivo-14"></script>
+<script src="JS/main.js?v=musica-cursos"></script>
 </body>
 </html>

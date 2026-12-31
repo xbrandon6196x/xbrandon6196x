@@ -2135,3 +2135,52 @@ footer span { color: var(--green-bright); font-weight: 700; } /* fondo #111 fijo
   .compact-hero .hero-actions .text-link { padding-inline: 0; }
 }
 .featured-games { padding: 0; }
+
+:root { --player-height: 64px; }
+html { scroll-padding-bottom: calc(var(--player-height) + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(var(--player-height) + env(safe-area-inset-bottom)); }
+
+.music-player {
+  position: fixed;
+  z-index: 998;
+  inset: auto 0 0;
+  height: calc(var(--player-height) + env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 6px max(16px, calc((100% - 1216px) / 2)) calc(6px + env(safe-area-inset-bottom));
+  background: var(--player-bg);
+  box-shadow: var(--player-shadow);
+  border: 0;
+  border-top: 2px solid var(--green);
+  border-radius: 0;
+  flex-wrap: nowrap;
+}
+.music-ctrl-btn { width: 44px; height: 44px; background: #008000; }
+.music-progress, .music-volume { height: 26px; }
+.music-progress { min-width: 0; }
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 20px;
+  scroll-margin-top: 88px;
+}
+.course-grid .course-group {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--bg);
+}
+.course-group h4 { color: var(--green); }
+.course-group .course-list li:last-child { border-bottom: 0; }
+
+@media (max-width: 640px) {
+  :root { --player-height: 84px; }
+  .music-player { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 3px; }
+  .music-info { gap: 6px; }
+  .music-meta { flex-direction: row; align-items: baseline; gap: 8px; }
+  .music-controls { flex-wrap: nowrap; gap: 8px; }
+  .music-volume { width: 50px; }
+  .course-grid { grid-template-columns: 1fr; }
+}
